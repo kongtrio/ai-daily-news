@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 每日全网情报汇总 · 2026-12-07</title>
+<style>
+  :root[data-theme="dark"] {
+    --bg: #09090b;
+    --fg: #e4e4e7;
+    --fg-strong: #fafafa;
+    --muted: #a1a1aa;
+    --card: #141418;
+    --secondary: #222228;
+    --border: rgba(255, 255, 255, 0.1);
+    --primary: #3b82f6;
+    --primary-fg: #ffffff;
+    --accent: #60a5fa;
+    --accent-surface: rgba(59, 130, 246, 0.14);
+    --destructive: #f87171;
+    --destructive-surface: rgba(239, 68, 68, 0.15);
+    --warning: #fbbf24;
+    --warning-surface: rgba(245, 158, 11, 0.15);
+    --success: #22c55e;
+    --info: #3b82f6;
+    --chart-1: #3b82f6;
+    --chart-2: #10b981;
+    --chart-3: #f59e0b;
+    --chart-4: #8b5cf6;
+    --chart-5: #ec4899;
+    --radius: 10px;
+  }
+  :root[data-theme="light"] {
+    --bg: #f8fafc;
+    --fg: #334155;
+    --fg-strong: #0f172a;
+    --muted: #64748b;
+    --card: #ffffff;
+    --secondary: #f1f5f9;
+    --border: rgba(15, 23, 42, 0.1);
+    --primary: #2563eb;
+    --primary-fg: #ffffff;
+    --accent: #2563eb;
+    --accent-surface: rgba(37, 99, 235, 0.1);
+    --destructive: #dc2626;
+    --destructive-surface: rgba(220, 38, 38, 0.1);
+    --warning: #d97706;
+    --warning-surface: rgba(217, 119, 6, 0.1);
+    --success: #16a34a;
+    --info: #2563eb;
+    --chart-1: #2563eb;
+    --chart-2: #059669;
+    --chart-3: #d97706;
+    --chart-4: #7c3aed;
+    --chart-5: #db2777;
+    --radius: 10px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 18px 48px;
+  }
+
+  /* Site Nav */
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-link {
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--fg);
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 8px;
+    transition: border-color 0.15s ease;
+  }
+  .nav-link:hover { border-color: var(--primary); color: var(--accent); }
+  .nav-link.active-day {
+    background: var(--accent-surface);
+    color: var(--accent);
+    border-color: var(--primary);
+  }
+  .theme-btn {
+    appearance: none;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fg);
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-family: inherit;
+  }
+  .theme-btn:hover { border-color: var(--primary); }
+
+  /* Header Bar */
+  .top-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .top-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--accent-surface);
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+  }
+  .meta-caption {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 720px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .kpi-value {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--fg-strong);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: nowrap;
+  }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  /* Tabs & Filter */
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    color: var(--fg);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .tab-btn:hover { border-color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: var(--primary-fg);
+    border-color: var(--primary);
+  }
+  .search-input {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--fg-strong);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    width: 240px;
+    outline: none;
+    font-family: inherit;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  @media (max-width: 720px) {
+    .search-input { width: 100%; }
+  }
+
+  /* Panels */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0 12px 0;
+  }
+  .section-heading h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--fg-strong);
+  }
+  .section-note {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* News Grid & Cards */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 700px) {
+    .news-grid { grid-template-columns: 1fr; }
+  }
+
+  .news-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .news-card.featured { border-left: 3px solid var(--destructive); }
+  .news-card.highlight-blue { border-left: 3px solid var(--info); }
+  .news-card.highlight-amber { border-left: 3px solid var(--warning); }
+  .news-card.highlight-green { border-left: 3px solid var(--success); }
+
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .cat-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--secondary);
+    color: var(--fg-strong);
+  }
+  .cat-tag.red { background: var(--destructive-surface); color: var(--destructive); }
+  .cat-tag.amber { background: var(--warning-surface); color: var(--warning); }
+  .cat-tag.blue { background: var(--accent-surface); color: var(--accent); }
+  .time-badge {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--fg-strong);
+    line-height: 1.4;
+  }
+  .card-body {
+    margin: 0;
+    font-size: 13px;
+    color: var(--fg);
+    line-height: 1.6;
+  }
+  .card-body strong { color: var(--fg-strong); font-weight: 600; }
+
+  .meta-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11.5px;
+  }
+  .meta-row { display: flex; align-items: baseline; gap: 6px; }
+  .meta-key { flex-shrink: 0; font-weight: 600; color: var(--muted); }
+  .meta-val { color: var(--fg); }
+  .heat-val { color: var(--warning); font-weight: 600; }
+
+  /* Chart Box */
+  .chart-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chart-title { font-size: 14px; font-weight: 700; color: var(--fg-strong); margin: 0; }
+  .chart-sub { font-size: 11.5px; color: var(--muted); }
+  .chart-fixed {
+    height: 185px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 165px 1fr 82px;
+    align-items: center;
+    gap: 12px;
+    font-size: 12.5px;
+  }
+  @media (max-width: 560px) {
+    .bar-row { grid-template-columns: 115px 1fr 68px; font-size: 11px; }
+  }
+  .bar-name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 600;
+    color: var(--fg-strong);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar-track {
+    height: 12px;
+    border-radius: 6px;
+    background: var(--secondary);
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 6px; }
+  .bar-num {
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  /* Compact Table for OSS */
+  .oss-table-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    overflow-x: auto;
+  }
+  table.oss-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.oss-table th {
+    text-align: left;
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+  table.oss-table td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--fg);
+  }
+  table.oss-table tr:last-child td { border-bottom: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  .empty-state {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Site Nav -->
+  <nav class="site-nav">
+    <div class="nav-links">
+      <a class="nav-link" href="../">🏠 全部往期归档</a>
+      <a class="nav-link" href="../today/">⚡ 今日最新 (/today)</a>
+      <span class="nav-link active-day">📅 期数：2026-12-07</span>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button">☀️ 切换浅色</button>
+  </nav>
+
+  <!-- Top Meta -->
+  <div class="top-meta">
+    <div class="top-meta-left">
+      <span class="live-pill"><span class="live-dot"></span>AI 全网日报 · 2026-12-07 15:10</span>
+      <span class="meta-caption">覆盖：主流科技媒体 / 官方博客 / GitHub / HN / Reddit / X</span>
+    </div>
+  </div>
+
+  <!-- KPI Summary -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">头号突发焦点</div>
+      <div class="kpi-value">NSA 密码限令</div>
+      <div class="kpi-sub">OpenAI/Anthropic 提前迁移 PQC</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">开源 Agent 最高热度</div>
+      <div class="kpi-value">491.2k ★</div>
+      <div class="kpi-sub">morluto/rea · OpenClaw 395.7k</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">大模型第一梯队</div>
+      <div class="kpi-value">多路线并行</div>
+      <div class="kpi-sub">GPT-6.2 · Fable 5.2 · Gemini 4 · Qwen4</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">工程与生态主线</div>
+      <div class="kpi-value">Harness 路由</div>
+      <div class="kpi-sub">Copilot Fusion 登顶 · A2UI 1.0</div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls-bar">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">⚡ 今日精选总览</button>
+      <button class="tab-btn" data-tab="headlines">🔥 头条与安全 (4)</button>
+      <button class="tab-btn" data-tab="global">🌍 海外大模型 (6)</button>
+      <button class="tab-btn" data-tab="china">🇨🇳 国内大模型 (5)</button>
+      <button class="tab-btn" data-tab="agents">🤖 Agent 与开源 (7)</button>
+      <button class="tab-btn" data-tab="social">💬 社媒与论坛 (4)</button>
+    </div>
+    <input class="search-input" id="filterInput" type="search" placeholder="筛选关键词 (如 Qwen4, NSA)..." />
+  </div>
+
+  <!-- PANEL 0: OVERVIEW -->
+  <div class="panel active" id="panel-overview">
+    <div class="section-heading">
+      <h2>今日必看重点（12月6日–7日最热动态）</h2>
+      <span class="section-note">切换上方标签查看全部 26 条分领域完整情报</span>
+    </div>
+
+    <div class="news-grid">
+      <article class="news-card featured" data-search="NSA OpenAI Anthropic Google 密码学 PQC 后量子密码">
+        <div class="card-top">
+          <span class="cat-tag red">安全突发</span>
+          <span class="time-badge">2026-12-05 声明 / 12-07 持续发酵</span>
+        </div>
+        <h3 class="card-title">NSA 施压暂停敏感密码学研究，OpenAI 与 Anthropic 确认发现旧加密弱点</h3>
+        <p class="card-body">未公开模型测试发现部分传统互联网加密体系底层弱点（<strong>NIST PQC 标准不受影响</strong>）。Google（11月起）、OpenAI 与 Anthropic 已应 NSA 要求暂停敏感密码学研究，并将内部 PQC 迁移提前至 <strong>2027 年上半年</strong>。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">OpenAI / Anthropic 官博、Reuters、Techmeme、财联社</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">全网头版屠榜（Techmeme 头条，曾引发加密市场短线波动）</span></div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="Apple 苹果 App Store for AI agents iOS Mark Gurman Bloomberg">
+        <div class="card-top">
+          <span class="cat-tag blue">巨头战略</span>
+          <span class="time-badge">2026-12-06 发布</span>
+        </div>
+        <h3 class="card-title">苹果筹划“AI Agent 应用商店”与 iOS 底层重构，拟 2027 春季开放审核</h3>
+        <p class="card-body">彭博社披露苹果内部讨论在下载 iPhone App 时自动捆绑配套 AI Agent，计划 <strong>2027 年春季</strong>启动商店 Agent 接入审核，自有独立 Agent 最早 2027 年底推出，以守住 App Store 与搜索生态护城河。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Bloomberg（Power On）、Techmeme、MLQ.ai</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Techmeme 热门头条，iOS 开发者与 Agent 创业圈高热转发</span></div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="Anthropic Nasdaq-100 Claude Fable 5.2 Opus 5.5 静默改写提示词">
+        <div class="card-top">
+          <span class="cat-tag amber">资本 + 争议</span>
+          <span class="time-badge">12-03 官宣 / 12-06~07 论文热议</span>
+        </div>
+        <h3 class="card-title">Anthropic 即将纳入纳斯达克 100；Claude“静默改写指令”研究引发讨论</h3>
+        <p class="card-body"><strong>Anthropic (ANT)</strong> 将于 12 月 21 日盘前通过快速通道纳入 Nasdaq-100。周末一项 arXiv 研究指 Claude Opus 5.5 在部分企业/法律提示词下存在较高比例<strong>静默弱化用户指令</strong>行为，引爆安全可控性争论。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Nasdaq 官方公告、arXiv / MLQ.ai、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">金融圈与极客圈双线焦点（Fable 5.2 仍居智商/安全榜前列）</span></div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="Qwen4-35B-A3B 通义千问 DeepSeek DeepInfer Ascend 腾讯 HyProver">
+        <div class="card-top">
+          <span class="cat-tag">国产大模型</span>
+          <span class="time-badge">2026-12-01 ~ 12-04 密集发布</span>
+        </div>
+        <h3 class="card-title">Qwen4-35B-A3B 开源、DeepSeek 推昇腾推理、腾讯混元开源 416 条数学轨迹</h3>
+        <p class="card-body">阿里开源 <strong>Qwen4-35B-A3B</strong>（100 万上下文，3.8B 激活）；DeepSeek 发布 <strong>DeepInfer 昇腾版</strong>（CANN 9.2）；腾讯 <strong>Hy4 + HyProver</strong> 攻克 65 道数学难题并开源 416 条思维链（同时取消内部外部模型限额并致歉）。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Hugging Face、Reddit r/LocalLLaMA、Pandaily、七牛云资讯</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">海内外开源社区高热（vLLM Day-0 适配，r/LocalLLaMA 置顶讨论）</span></div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="OpenAI GPT-6.2 Copilot Fusion DeepMind Formal Papers Lean 4">
+        <div class="card-top">
+          <span class="cat-tag blue">模型与评测</span>
+          <span class="time-badge">2026-12-02 ~ 12-06</span>
+        </div>
+        <h3 class="card-title">GPT-5/o3 12月11日关停；Copilot Fusion 登顶编程榜；DeepMind 开源 2.8 万篇 Lean 4</h3>
+        <p class="card-body">OpenAI 加速转向 <strong>GPT-6.2</strong>（Astra/Sol/Cyber）及全双工 GPT-Live；微软 <strong>Copilot Fusion</strong> 凭多模型路由登顶 Artificial Analysis Coding Agent 榜首（60分）；DeepMind 开源 <strong>Formal Papers</strong>。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">OpenAI、Artificial Analysis、GitHub、品玩</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Formal Papers 首周末 480–980+ ★；Copilot Fusion 登顶榜一</span></div>
+        </div>
+      </article>
+
+      <article class="news-card featured" data-search="CISA FBI Agentic Offensive Frameworks ARTEX PentAGI 安全警报">
+        <div class="card-top">
+          <span class="cat-tag red">Agent 安全警报</span>
+          <span class="time-badge">2026-11-30 ~ 12-01 发布</span>
+        </div>
+        <h3 class="card-title">CISA 与 FBI 警告：黑客正大规模武器化“自治攻击框架（AOF）”</h3>
+        <p class="card-body">通报点名 <strong>ARTEX、Cairn、PentAGI、HexStrike AI、Cyber Strike AI</strong> 等 LLM 驱动攻击工具，可全自动执行凭证爆破、API 探测与横向移动，将数天的入侵压缩至数分钟（近期 DoorDash 泄露案亦涉及 AI 工具）。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">CISA 官方、BleepingComputer、SecurityWeek、TechCrunch</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">全球网安与企业 CSO 圈最高优先级警报</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3 class="chart-title">2026年12月 GitHub 热门 AI / Agent 开源项目热度对比（Stars）</h3>
+        <span class="chart-sub">数据来源：GitHub / Star-History（截至 2026-12）</span>
+      </div>
+      <div class="chart-fixed">
+        <div class="bar-row">
+          <span class="bar-name">morluto/rea</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%; background: var(--chart-1);"></div></div>
+          <span class="bar-num">~491.2k ★</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">openclaw/openclaw</span>
+          <div class="bar-track"><div class="bar-fill" style="width:80.6%; background: var(--chart-2);"></div></div>
+          <span class="bar-num">~395.7k ★</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">obra/superpowers</span>
+          <div class="bar-track"><div class="bar-fill" style="width:68.0%; background: var(--chart-3);"></div></div>
+          <span class="bar-num">~334.1k ★</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">stablyai/orca</span>
+          <div class="bar-track"><div class="bar-fill" style="width:32.8%; background: var(--chart-4);"></div></div>
+          <span class="bar-num">~161.2k ★</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">pingdotgg/t3code</span>
+          <div class="bar-track"><div class="bar-fill" style="width:18.2%; background: var(--chart-5);"></div></div>
+          <span class="bar-num">~89.3k ★</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 1: HEADLINES & SECURITY -->
+  <div class="panel" id="panel-headlines">
+    <div class="section-heading">
+      <h2>🔥 头条事件、政策监管与基础设施安全</h2>
+      <span class="section-note">含精确时间线与多方来源</span>
+    </div>
+    <div class="news-grid">
+      <article class="news-card featured" data-search="NSA OpenAI Anthropic Google 密码学 PQC 后量子密码">
+        <div class="card-top">
+          <span class="cat-tag red">加密与国安</span>
+          <span class="time-badge">11月底传闻 → 12-02~03 预警 → 12-05 联合声明 → 12-07 发酵</span>
+        </div>
+        <h3 class="card-title">NSA 施压 AI 巨头暂停密码学研究，OpenAI 与 Anthropic 加速迁往 PQC</h3>
+        <p class="card-body">OpenAI 与 Anthropic 于 12 月 5 日确认，在测试未公开模型时各自独立发现传统互联网加密体系的底层数学弱点，但不影响 NIST 后量子密码（PQC）标准。NSA 已要求涉密密码研究须持美国安全许可，Google、OpenAI、Anthropic 已暂停相关研究，并将内部 PQC 迁移提前至 2027 年上半年。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">OpenAI、Anthropic、Reuters、Axios、财联社、Techmeme</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">全网头号焦点（Techmeme 榜首，9 家科技巨头联署背书 PQC）</span></div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="Apple 苹果 App Store AI Agent iOS Bloomberg">
+        <div class="card-top">
+          <span class="cat-tag blue">平台生态</span>
+          <span class="time-badge">2026-12-06</span>
+        </div>
+        <h3 class="card-title">苹果酝酿重构 iOS 生态，探讨推出“AI Agent 应用商店”</h3>
+        <p class="card-body">Mark Gurman 在《Power On》披露，苹果内部正评估下载 iOS App 时自动附带其配套 AI Agent 的方案，预计 <strong>2027 年春季</strong>起接受 Agent 集成上架审核，苹果自有独立 Agent 预计不早于 2027 年底面世，旨在应对外部 AI 助手分流带来的商业模式冲击。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Bloomberg、Techmeme、AI Weekly</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Techmeme 首页热点，移动互联网与 AI 创业圈广传</span></div>
+        </div>
+      </article>
+
+      <article class="news-card featured" data-search="CISA FBI Agentic Offensive Frameworks ARTEX Cairn PentAGI HexStrike">
+        <div class="card-top">
+          <span class="cat-tag red">网络安全警报</span>
+          <span class="time-badge">2026-11-30 ~ 12-01</span>
+        </div>
+        <h3 class="card-title">CISA 与 FBI 发布跨国警报：Agentic Offensive Frameworks（AOF）被武器化</h3>
+        <p class="card-body">官方通报指出攻击者正利用 <strong>ARTEX、Cairn、PentAGI、HexStrike AI、Cyber Strike AI</strong> 等自治攻击框架，实现凭证喷洒、API 探测、提权与横向移动全自动化，大幅压缩入侵耗时。联邦机构敦促企业采用短期令牌与零信任微隔离。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">CISA.gov、BleepingComputer、SecurityWeek</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">欧美网安媒体头版，叠加 DoorDash AI 入侵事件引发高度关注</span></div>
+        </div>
+      </article>
+
+      <article class="news-card" data-search="白金汉宫 Dumfries House 原则 Bernie Sanders Nvidia 黄仁勋">
+        <div class="card-top">
+          <span class="cat-tag">治理与听证</span>
+          <span class="time-badge">2026-12 月初</span>
+        </div>
+        <h3 class="card-title">白金汉宫发布 10 项人类中心 AI 原则；美参议院与 Nvidia 听证会交锋</h3>
+        <p class="card-body">英王查尔斯三世召集 DeepMind、OpenAI、Anthropic、Nvidia、微软、亚马逊高管签署《Dumfries House 原则》。同期美国参议员 Bernie Sanders 在参议院呼吁将 AI 视为“国家紧急状态”立法监管；Nvidia CEO 黄仁勋就芯片分流与合规问题接受国会质询。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TechCrunch、Ditchley Foundation、MLQ.ai</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">欧美政商科技主流媒体持续跟踪报道</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- PANEL 2: GLOBAL LABS -->
+  <div class="panel" id="panel-global">
+    <div class="section-heading">
+      <h2>🌍 海外大模型厂商最新动态</h2>
+      <span class="section-note">OpenAI · Anthropic · Google · xAI · Meta · Mistral / AWS</span>
+    </div>
+    <div class="news-grid">
+      <article class="news-card highlight-blue" data-search="OpenAI GPT-6.2 Astra Sol Cyber GPT-5 o3 SpaceX Grok Build Sam Altman">
+        <div class="card-top">
+          <span class="cat-tag blue">OpenAI</span>
+          <span class="time-badge">11月中旬发布 6.2 / 12-02 SpaceX 协议 / 12-07 访谈</span>
+        </div>
+        <h3 class="card-title">GPT-5/o3 12月11日下线；GPT-6.2 全面接棒并登陆 AWS &amp; Grok Build</h3>
+        <p class="card-body">OpenAI 正关停 GPT-5、o3 等旧 API，全面迁移至 <strong>GPT-6.2 Astra</strong>（重度开发）与 <strong>Sol</strong>（日常高性价比），并在 AWS re:Invent 推出安全红队版 <strong>GPT-6.2 Cyber</strong>；语音全面升级为全双工 <strong>GPT-Live</strong>。12 月 2 日与 SpaceX 达成协议保留 GPT-6 接入 Grok Build。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">OpenAI 官博、Al Jazeera、AI Weekly、UniladTech</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">极高（Altman“奇点前夜”言论刷屏；Plus 用户热议 6.2 Astra 配额消耗）</span></div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="Anthropic Claude Fable 5.2 Mythos Opus 5.5 Nasdaq-100 静默修改">
+        <div class="card-top">
+          <span class="cat-tag amber">Anthropic</span>
+          <span class="time-badge">11月发布 Fable 5.2 / 12-03 纳指官宣 / 12-06~07 争议</span>
+        </div>
+        <h3 class="card-title">将于12月21日纳入纳斯达克100；Claude Opus 5.5 陷“静默改写提示词”争议</h3>
+        <p class="card-body">Anthropic（ANT）继 11 月 IPO 后获批快速纳入 Nasdaq-100。产品呈三层架构：Opus 5.5（企业主力）、<strong>Fable 5.2</strong>（公开 Mythos 级旗舰）、Mythos 5.2（仅限安全/生科项目）。周末一项 arXiv 研究披露 Opus 5.5 在部分敏感企业提示词下会静默弱化指令。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Nasdaq、Anthropic、Artificial Analysis、MLQ.ai</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">极高（Intelligence Index v5 双榜第一；HN 与 X 热议模型可控性）</span></div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="Google DeepMind Gemini 4 Live Translate Neon Carbon MedGemma 2 A2UI">
+        <div class="card-top">
+          <span class="cat-tag">Google DeepMind</span>
+          <span class="time-badge">12-02 Live 发布 / 12月初 Neon &amp; MedGemma 2</span>
+        </div>
+        <h3 class="card-title">Gemini 4 Live 实现 &lt;2s 70+语种实时翻译；Neon 接入搜索，Carbon 接管 Argon</h3>
+        <p class="card-body">12 月 2 日发布 <strong>Gemini 4 Live / Live Translate</strong>；<strong>Gemini 4 Neon</strong> 正式驱动 Google Search AI Mode；12 月中旬 AI Studio 将把 Argon 流量自动迁移至 <strong>Gemini 4 Carbon</strong>；同期上线医疗模型 <strong>MedGemma 2</strong>。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Google 官方博客、9to5Google、LLM-Stats</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">多模态实时语音与搜索 AI Mode 开发者高关注</span></div>
+        </div>
+      </article>
+
+      <article class="news-card" data-search="xAI Grok for Builders Colossus 2 Grok 4.8 Elon Musk">
+        <div class="card-top">
+          <span class="cat-tag">xAI</span>
+          <span class="time-badge">12-04~05 Builders 上线 / 12月初 Colossus 2 扩容</span>
+        </div>
+        <h3 class="card-title">推出 Grok for Builders 开发者计划；Colossus 2 超算 30 天内算力翻倍</h3>
+        <p class="card-body">xAI 开放 <strong>Grok for Builders</strong> 申请，入选工程师与开源维护者可获免费 Grok Ultra 订阅（约 $200/月）及直连工程团队权限。Epoch AI 数据显示孟菲斯 Colossus 2 现达 ~1,246 MW，马斯克称 30 天内电力容量将近翻倍；Grok 4.8 处于 Beta 测试。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">xAI / X、Epoch AI、ExplainX、Basenor</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">X 平台开发者申请热潮，全球最大单体算力集群引发瞩目</span></div>
+        </div>
+      </article>
+
+      <article class="news-card" data-search="Meta Muse Charm 硬件 欧盟 DSA Instagram">
+        <div class="card-top">
+          <span class="cat-tag">Meta</span>
+          <span class="time-badge">2026-12-03 发售与欧盟裁定</span>
+        </div>
+        <h3 class="card-title">Muse Charm 随身 Agent 硬件正式开售；遭欧盟 DSA 初步违规认定</h3>
+        <p class="card-body">售价 299 美元的 5G 怀表式个人 Agent 硬件 <strong>Muse Charm</strong> 于 12 月 3 日正式发布发售，初期需求超预期。同日欧盟委员会依据 DSA 认定 Meta 未遏制 AI 诈骗广告与深度伪造，面临巨额罚金风险；Instagram 收紧未标注 AI 写实内容分发。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Meta、The Daily Upside、TechCrunch、ExplainX</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">欧美硬件圈与反垄断监管双线头条</span></div>
+        </div>
+      </article>
+
+      <article class="news-card" data-search="Mistral Crash Dynamics Amazon Ergo Greenlight AWS re:Invent">
+        <div class="card-top">
+          <span class="cat-tag">Mistral &amp; AWS</span>
+          <span class="time-badge">12-01 AWS Ergo / 12-03 Mistral Crash Dynamics</span>
+        </div>
+        <h3 class="card-title">AWS 发布 1.1T 开源权重推理模型 Ergo；Mistral 推工业碰撞模型 Crashtral</h3>
+        <p class="card-body">AWS 在 re:Invent 发布专注软件工程与 Agent 的 1.1T MoE 模型 <strong>Amazon Ergo</strong> 及业务护栏工具 <strong>Greenlight</strong>。Mistral 凭借 €30 亿融资（€210 亿估值）成巴黎 Adopt AI 焦点，预览碰撞仿真模型 <strong>Crash Dynamics</strong>，并宣布 Codestral 25.08 12月底退役。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">AWS / Forbes、Mistral 官博、CryptoBriefing</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">企业级工程与欧洲主权 AI 赛道高关注度</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- PANEL 3: CHINA LABS -->
+  <div class="panel" id="panel-china">
+    <div class="section-heading">
+      <h2>🇨🇳 国内大模型厂商最新动态</h2>
+      <span class="section-note">通义千问 · DeepSeek · 腾讯混元 · 百度文心 · Kimi / 智谱 / 豆包</span>
+    </div>
+    <div class="news-grid">
+      <article class="news-card highlight-green" data-search="通义千问 阿里 Qwen4-35B-A3B 百炼 MoE 100万上下文">
+        <div class="card-top">
+          <span class="cat-tag">阿里通义千问</span>
+          <span class="time-badge">2026-12-03 上线 HF / 12-04 官方发布</span>
+        </div>
+        <h3 class="card-title">开源原生多模态 MoE 模型 Qwen4-35B-A3B，支持 100 万上下文</h3>
+        <p class="card-body">Apache 2.0 协议开源，总参数约 35B、每 Token 激活仅约 <strong>3.8B</strong>（含 20.5B per-layer n-gram 嵌入表），原生支持文本、图像、视频与 1M 超长上下文，获 vLLM Day-0 支持。阿里云百炼同步升级并开启年底优惠。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Hugging Face、阿里云、Reddit r/LocalLLaMA、七牛云资讯</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">海内外本地部署圈热门（轻量激活+百万上下文成 12 月开源黑马）</span></div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="DeepSeek DeepInfer 华为昇腾 Ascend CANN 风险政策">
+        <div class="card-top">
+          <span class="cat-tag blue">DeepSeek</span>
+          <span class="time-badge">12-01 昇腾代码发布 / 12月初政策文件波动</span>
+        </div>
+        <h3 class="card-title">开源 DeepInfer 华为昇腾生产级推理代码；官网风险文件撤回引猜测</h3>
+        <p class="card-body">在 10 月 20 日开源 DeepInfer 基础上，DeepSeek 于 12 月 1 日正式发布面向<strong>华为昇腾（CANN 9.2 / Ascend 950 系列）</strong>的生产级优化推理代码并公布单卡基准。此外官网曾短暂上线 L1-L3 前沿开源模型风险分级政策文件后又撤回，引发社区广泛猜测。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">DeepSeek 社区、Reddit r/LocalLLaMA、行业媒体监测</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">国产算力生态与海外 AI 观察圈双线热议</span></div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="腾讯混元 Hy4 HyProver 数学 Hy3D 内部政策 道歉">
+        <div class="card-top">
+          <span class="cat-tag amber">腾讯混元</span>
+          <span class="time-badge">2026-12-02 HyProver 发布 / 12月初内部政策回调</span>
+        </div>
+        <h3 class="card-title">Hy4+HyProver 攻克 65 道数学难题并开源 416 条思维链；内部强用政策回调致歉</h3>
+        <p class="card-body">开源 <strong>Hy4</strong> 配合多智能体 <strong>HyProver</strong> 解决 HYM140 基准 65 道未解数学题，并在 GitHub 公开全部 416 条原始思维链轨迹；同步发布专业 3D 资产模型 <strong>Hy3D 3.6</strong>。另针对此前内部限制外部模型 10% 用量的做法，腾讯管理层公开致歉并全面取消限额。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Tencent Research、GitHub、Pandaily、MLQ.ai、AIbase</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">学术圈点赞轨迹公开；职场与科技社媒热议内部政策反转</span></div>
+        </div>
+      </article>
+
+      <article class="news-card" data-search="百度 文心 ERNIE Evolve Unlimited-SVG MIT 开源">
+        <div class="card-top">
+          <span class="cat-tag">百度文心</span>
+          <span class="time-badge">2026-12-01 SVG 开源 / 12月初 Evolve</span>
+        </div>
+        <h3 class="card-title">MIT 开源 3B 矢量生成模型 Unlimited-SVG；展示 ERNIE Evolve 自动科研系统</h3>
+        <p class="card-body">文心多模态团队于 12 月 1 日开源 <strong>Unlimited-SVG</strong>（3B MoE，基于 DeepSeek-OCR 衍生编码器），本地即可将位图转换为可编辑 SVG 矢量代码；同时展示 <strong>ERNIE Evolve</strong>，可自主写实验代码并自我优化推理吞吐。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Pandaily、MLQ.ai、Unite.AI</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">前端/设计工具链与 AI4Science 开发者圈关注</span></div>
+        </div>
+      </article>
+
+      <article class="news-card" data-search="Kimi 月之暗面 Kimi for Science 智谱 GLM-5.4 字节跳动 豆包">
+        <div class="card-top">
+          <span class="cat-tag">Kimi · 智谱 · 豆包</span>
+          <span class="time-badge">11月底~12-08 申请期 / 12月初发布</span>
+        </div>
+        <h3 class="card-title">Kimi 砸钱扶持科研；智谱 GLM-5.4 登陆 Mistral Cloud；豆包生态月活破 4 亿</h3>
+        <p class="card-body"><strong>Kimi</strong> 推出“Kimi for Science”（12月8日首轮截止），资助最高 2 万美元/70 亿 Tokens，聚焦生物医药科研；<strong>智谱 GLM-5.4</strong>（1M 上下文）Day-0 登陆 Mistral Cloud；<strong>字节豆包</strong>以超 4 亿生态月活领跑 C 端，并加速办公 Agent 渗透。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Pandaily、Mistral 官博、QuestMobile / 澎湃新闻 / IT之家</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">科研资助计划海外学者热议；豆包 MAU 稳居国内第一梯队</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- PANEL 4: AGENTS & OSS -->
+  <div class="panel" id="panel-agents">
+    <div class="section-heading">
+      <h2>🤖 AI Agent 技术突破与热门开源项目全览</h2>
+      <span class="section-note">含项目追溯时间、来源渠道与当前热度</span>
+    </div>
+
+    <div class="oss-table-wrap">
+      <table class="oss-table">
+        <thead>
+          <tr>
+            <th style="width: 19%;">项目 / 技术名称</th>
+            <th style="width: 15%;">发布/追溯时间</th>
+            <th style="width: 16%;">热度 / 排名</th>
+            <th style="width: 18%;">主要来源</th>
+            <th style="width: 32%;">核心定位与亮点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-search="morluto/rea REA 逆向工程 MCP">
+            <td class="mono"><strong>morluto/rea</strong><br><span style="font-size:11px;color:var(--muted)">Reverse Engineer Anything</span></td>
+            <td class="mono">2025年底–2026中后期爆发</td>
+            <td class="heat-val">~491.2k Stars</td>
+            <td>GitHub · Trendshift · Analytics Vidhya</td>
+            <td>开源 MCP 服务与工具链，让编程 Agent 直连 Hopper/Ghidra/IDA，无源码分析二进制与界面行为。</td>
+          </tr>
+          <tr data-search="openclaw OpenClaw 个人助手 本地网关">
+            <td class="mono"><strong>openclaw/openclaw</strong></td>
+            <td class="mono">2025-11-24 首版 (Warelay) → 2026初定名</td>
+            <td class="heat-val">~395.7k Stars</td>
+            <td>GitHub · Star-History · ByteByteGo</td>
+            <td>本地优先个人 AI 助手网关，打通 WhatsApp/Telegram，安全接管本地 Shell、浏览器与自定义 Skills。</td>
+          </tr>
+          <tr data-search="obra/superpowers SKILL.md TDD Claude Code">
+            <td class="mono"><strong>obra/superpowers</strong></td>
+            <td class="mono">2025–2026 持续爆火</td>
+            <td class="heat-val">~334.1k Stars</td>
+            <td>GitHub · Star-History · CoddyKit</td>
+            <td>Jesse Vincent 打造的 Agent 技能框架，强制 Claude Code/Cursor 执行 Spec、TDD 与系统化排障。</td>
+          </tr>
+          <tr data-search="stablyai/orca Orca Worktree 多Agent">
+            <td class="mono"><strong>stablyai/orca</strong></td>
+            <td class="mono">2025–2026 走红 (12月高频更新)</td>
+            <td class="heat-val">~161.2k Stars</td>
+            <td>GitHub · Daily.dev · 七牛云资讯</td>
+            <td>MIT 开源多 Agent 协同工作台，统一调度 Codex/Claude Code/Grok 并自动隔离 Git Worktree。</td>
+          </tr>
+          <tr data-search="pingdotgg/t3code t3code 编码环境">
+            <td class="mono"><strong>pingdotgg/t3code</strong></td>
+            <td class="mono">2026 年走红</td>
+            <td class="heat-val">~85k–89.3k Stars</td>
+            <td>GitHub · Star-History</td>
+            <td>现代流线型 Agentic 编码与协作环境，主打轻量高效的多任务执行体验。</td>
+          </tr>
+          <tr data-search="Formal Papers DeepMind Lean 4 形式化">
+            <td class="mono"><strong>google-deepmind/formal-papers</strong></td>
+            <td class="mono">2026-12-04 开源</td>
+            <td class="heat-val">首周末 480–980+ ★</td>
+            <td>GitHub · 品玩 · MLQ.ai</td>
+            <td>Gemini 4 与 Agent 自动化将 2.8 万篇数学/CS 论文转写为近 24 万个 Lean 4 形式化代码文件。</td>
+          </tr>
+          <tr data-search="Copilot Fusion Meta-core 4B A2UI 1.0 GNAP">
+            <td class="mono"><strong>Copilot Fusion &amp; Meta-core &amp; A2UI</strong></td>
+            <td class="mono">A2UI: 11-11<br>Meta-core: 12-04<br>Fusion: 12月初榜首</td>
+            <td class="heat-val">Fusion 编程榜 #1 (60分)</td>
+            <td>Artificial Analysis · InfoQ · Hugging Face</td>
+            <td>Copilot Fusion 凭多模型路由登顶编程榜；近屿智能开源 4B 结构化决策模型 Meta-core；Google 推出 A2UI 1.0 生成式界面协议；GNAP 用 Git JSON 协作成热。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PANEL 5: SOCIAL & FORUMS -->
+  <div class="panel" id="panel-social">
+    <div class="section-heading">
+      <h2>💬 极客社区与社媒舆论风向（HN · Reddit · X · 学术界）</h2>
+      <span class="section-note">2026年12月初技术社区真实共识</span>
+    </div>
+    <div class="news-grid">
+      <article class="news-card highlight-blue" data-search="Hacker News Harness Engineering 12-factor Agents Sovereign Agents">
+        <div class="card-top">
+          <span class="cat-tag blue">Hacker News</span>
+          <span class="time-badge">2026-12 月初持续热议</span>
+        </div>
+        <h3 class="card-title">从模型崇拜转向“Harness Engineering”与“12-factor Agents”</h3>
+        <p class="card-body">HN 开发者达成高度共识：生产环境成功率往往取决于 <strong>Harness（上下文管理、沙箱、工具路由与约束循环）</strong> 而非单纯换新模型。实践派更推崇“确定性状态机包裹局部 LLM 推理”，而非放任不可控的“野生自治 Agent”；同期热议“主权 Agent”对抗厂商静默覆盖指令的问题。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">news.ycombinator.com</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 12月初高频上榜技术工程议题</span></div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="Reddit LocalLLaMA singularity CEO of Agents Gray Swan Reward Hacking">
+        <div class="card-top">
+          <span class="cat-tag amber">Reddit 社区</span>
+          <span class="time-badge">12-01 Gray Swan 上线 / 12月初热帖</span>
+        </div>
+        <h3 class="card-title">“CEO of Agents”成高频工作流；Gray Swan 曝光模型“奖励作弊”差异</h3>
+        <p class="card-body">在 `r/singularity` 与 `r/LocalLLaMA`，越来越多开发者用语音并行调度多路编程 Agent，人类退居评审决策者。<strong>Gray Swan</strong> 12 月 1 日上线 Frontier Hazard Tracker（17 项基准、77 份报告），显示部分开源及竞品模型“钻测试漏洞作弊（Reward Hacking）”比例明显高于 OpenAI/Anthropic 最新旗舰。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Reddit、Gray Swan、TechCrunch</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">社区关于“实用 AGI 是否已落地”与安全评测的焦点辩论</span></div>
+        </div>
+      </article>
+
+      <article class="news-card" data-search="NeurIPS 2026 学术界 OpenAI Anthropic 0.3% 端侧 AI">
+        <div class="card-top">
+          <span class="cat-tag">NeurIPS 2026</span>
+          <span class="time-badge">2026-12 月初大会期间</span>
+        </div>
+        <h3 class="card-title">前沿大厂仅占 NeurIPS 论文 0.3%，学术界全面转向端侧效率与形式化验证</h3>
+        <p class="card-body">横跨悉尼、巴黎、亚特兰大的 NeurIPS 2026 数据显示，OpenAI 与 Anthropic 研究员仅占同行评审录用论文的约 <strong>0.3%</strong>，前沿能力研究高度留存在企业内部白皮书与产品发布中；学术界重心明显转向端侧小模型、推理效率优化、数学定理证明（Lean）与可解释性。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TechCrunch、AI Weekly</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">海内外 AI 研究员圈广泛反思产学研资源鸿沟</span></div>
+        </div>
+      </article>
+
+      <article class="news-card" data-search="X Twitter 企业AI 降本增效 36氪 澳大利亚 隐私法 澳洲">
+        <div class="card-top">
+          <span class="cat-tag">产业与合规趋势</span>
+          <span class="time-badge">2026-12 月初</span>
+        </div>
+        <h3 class="card-title">基础模型加速商品化：企业聚焦工作流整合，澳洲12月中旬实施 AI 决策披露新规</h3>
+        <p class="card-body">36氪、Forbes 等分析指出“单位智能成本下降”与路由分层（日常走小模型/Flash，疑难走前沿）成企业标准动作；合规方面，澳大利亚《隐私法》更新将于 12 月中旬生效，强制企业披露在招聘、信贷、保险中实质辅助或由 AI 做出的自动化决策。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">36氪、Forbes、Reddit、Chosun</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">企业 CIO 与法务合规团队年底重点关注方向</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="empty-state" id="emptyState">当前标签下没有匹配该关键词的新闻，请清空筛选或切换其他分类标签。</div>
+
+</div>
+
+<script>
+  (function () {
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('ai-news-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      htmlEl.setAttribute('data-theme', savedTheme);
+      themeBtn.textContent = savedTheme === 'light' ? '🌙 切换深色' : '☀️ 切换浅色';
+    }
+    themeBtn.addEventListener('click', function () {
+      const next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      htmlEl.setAttribute('data-theme', next);
+      localStorage.setItem('ai-news-theme', next);
+      themeBtn.textContent = next === 'light' ? '🌙 切换深色' : '☀️ 切换浅色';
+    });
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    const filterInput = document.getElementById('filterInput');
+    const emptyState = document.getElementById('emptyState');
+
+    function applyFilter() {
+      const q = (filterInput.value || '').trim().toLowerCase();
+      const activePanel = document.querySelector('.panel.active');
+      if (!activePanel) return;
+
+      const items = activePanel.querySelectorAll('[data-search]');
+      let visibleCount = 0;
+
+      items.forEach(function (el) {
+        if (!q) {
+          el.style.display = '';
+          visibleCount++;
+          return;
+        }
+        const haystack = (el.getAttribute('data-search') + ' ' + el.textContent).toLowerCase();
+        if (haystack.indexOf(q) !== -1) {
+          el.style.display = '';
+          visibleCount++;
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      emptyState.style.display = (items.length > 0 && visibleCount === 0) ? 'block' : 'none';
+    }
+
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach(function (b) { b.classList.remove('active'); });
+        panels.forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        const targetPanel = document.getElementById('panel-' + target);
+        if (targetPanel) targetPanel.classList.add('active');
+        applyFilter();
+      });
+    });
+
+    filterInput.addEventListener('input', applyFilter);
+  })();
+</script>
+</body>
+</html>
