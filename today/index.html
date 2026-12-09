@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI 每日全网情报汇总 · 2026-12-08</title>
+<title>AI 每日全网情报汇总 · 2026-12-09</title>
 <style>
   :root[data-theme="light"] {
     --bg: #f6f8fb;
@@ -255,7 +255,7 @@
     border-radius: 8px;
     padding: 6px 11px;
     font-size: 12px;
-    width: 215px;
+    width: 225px;
     outline: none;
     font-family: inherit;
   }
@@ -433,13 +433,13 @@
   }
   .bar-row {
     display: grid;
-    grid-template-columns: 185px 1fr 90px;
+    grid-template-columns: 205px 1fr 90px;
     align-items: center;
     gap: 12px;
     font-size: 12.5px;
   }
   @media (max-width: 560px) {
-    .bar-row { grid-template-columns: 125px 1fr 74px; font-size: 11px; }
+    .bar-row { grid-template-columns: 135px 1fr 74px; font-size: 11px; }
   }
   .bar-name a {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -533,7 +533,7 @@
     <div class="nav-links">
       <a class="nav-link" href="../">🏠 全部往期归档</a>
       <a class="nav-link" href="../today/">⚡ 今日最新 (/today)</a>
-      <span class="nav-link active-day">📅 期数：2026-12-08</span>
+      <span class="nav-link active-day">📅 期数：2026-12-09</span>
     </div>
     <button class="theme-btn" id="themeBtn" type="button">🌙 切换深色</button>
   </nav>
@@ -544,30 +544,30 @@
       <h1 class="masthead-title">AI 每日全网情报日报</h1>
       <p class="masthead-sub">覆盖：OpenAI / Anthropic / Google / xAI / Meta / Mistral / AWS / 国内大模型 / GitHub 热门开源 / HN · Reddit · X</p>
     </div>
-    <span class="live-pill"><span class="live-dot"></span>2026-12-08 汇总 · 所有卡片支持直达原文/源码</span>
+    <span class="live-pill"><span class="live-dot"></span>2026-12-09 汇总 · 所有卡片支持直达原文/源码</span>
   </header>
 
   <!-- KPI Summary -->
   <div class="kpi-grid">
     <div class="kpi-card">
-      <div class="kpi-label">今日标准重磅</div>
-      <div class="kpi-value">Interoperable</div>
-      <div class="kpi-sub">OpenAI · 微软 · NVIDIA · Notion 联署</div>
+      <div class="kpi-label">今日模型重磅</div>
+      <div class="kpi-value">Nano Banana 3</div>
+      <div class="kpi-sub">Google 图层生图 · HN 807★</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Agent 调用拐点</div>
+      <div class="kpi-value">79% Tokens</div>
+      <div class="kpi-sub">OpenRouter 2026 年度报告</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">开源 Agent 最高热度</div>
-      <div class="kpi-value">492.6k ★</div>
-      <div class="kpi-sub">morluto/rea · OpenClaw 395.8k</div>
+      <div class="kpi-value">493.7k ★</div>
+      <div class="kpi-sub">morluto/rea · awesome-design-md 137.5k</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">资本与营收焦点</div>
-      <div class="kpi-value">Cognition $78B</div>
-      <div class="kpi-sub">Baseten $30B · OpenAI ARR $50B</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">国内商用与新模型</div>
-      <div class="kpi-value">分档商用落地</div>
-      <div class="kpi-sub">混元3D / AgentLoop 计费 · MiniMax M4</div>
+      <div class="kpi-label">国内开源与大会</div>
+      <div class="kpi-value">MEET2027</div>
+      <div class="kpi-sub">MiniMax MFlashKV · STEPX 微信 A2A</div>
     </div>
   </div>
 
@@ -576,120 +576,122 @@
     <div class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="overview">⚡ 今日精选总览</button>
       <button class="tab-btn" data-tab="headlines">🔥 头条与安全 (4)</button>
-      <button class="tab-btn" data-tab="global">🌍 海外大模型 (6)</button>
+      <button class="tab-btn" data-tab="global">🌍 海外大模型 (7)</button>
       <button class="tab-btn" data-tab="china">🇨🇳 国内大模型 (6)</button>
       <button class="tab-btn" data-tab="agents">🤖 Agent 与开源 (8)</button>
       <button class="tab-btn" data-tab="social">💬 社媒与论坛 (4)</button>
     </div>
-    <input class="search-input" id="filterInput" type="search" placeholder="筛选关键词 (如 Interoperable, M4)..." />
+    <input class="search-input" id="filterInput" type="search" placeholder="筛选关键词 (如 Nano Banana, MFlashKV)..." />
   </div>
 
   <!-- PANEL 0: OVERVIEW -->
   <div class="panel active" id="panel-overview">
     <div class="section-heading">
-      <h2>今日必看重点（12月7日–8日最热动态）</h2>
+      <h2>今日必看重点（12月8日–9日最热动态）</h2>
       <span class="section-note">点击标题或右下角按钮可跳转至最权威原文 / 源码仓库</span>
     </div>
 
     <div class="news-grid">
-      <article class="news-card highlight-blue" data-search="Interoperable Context OpenAI Microsoft NVIDIA Notion Agent 标准 MCP AGENTS.md">
+      <article class="news-card highlight-blue" data-search="Google DeepMind Nano Banana 3 图层 生图 8K SVG">
         <div class="card-top">
-          <span class="cat-tag blue">Agent 标准联盟</span>
-          <span class="time-badge">2026-12-07 联合发布</span>
+          <span class="cat-tag blue">海外模型重磅</span>
+          <span class="time-badge">2026-12-08 发布 / 12-09 HN 登顶</span>
         </div>
-        <h3 class="card-title"><a href="https://interoperable-context.org/letter" target="_blank" rel="noopener noreferrer">OpenAI、微软、NVIDIA 与 Notion 联合发起“Interoperable Context”标准倡议</a></h3>
-        <p class="card-body">四大厂商于 12 月 7 日发布联合公开信，在 MCP、AGENTS.md 等既有规范基础上推动 Agent <strong>技能、指令、插件与共享知识库跨平台可迁移</strong>；同时明确个人对话历史与深度记忆保留在原宿主平台内（Anthropic 与 Google 暂未签署）。</p>
+        <h3 class="card-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener noreferrer">Google DeepMind 发布 Nano Banana 3：AI 图像正式进入“非破坏性图层时代”</a></h3>
+        <p class="card-body">谷歌推出 Gemini 3 生态新一代图像生成与编辑模型 <strong>Nano Banana 3</strong>，支持精准物体隔离、整图拆分可编辑图层、原生透明背景、多轮主体一致性及最高 8K 放大与可编辑 SVG 文本输出，正面冲击专业设计工作流。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">interoperable-context.org、Techmeme、ExplainX、QZ</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">12月7–8日 Techmeme 与 X 平台头号 Agent 标准议题</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Google 官方博客、TechCrunch、36氪（机器之心）、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 首页热榜 807 Points / 397 Comments</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://interoperable-context.org/letter" target="_blank" rel="noopener noreferrer">联合公开信 ↗</a>
-            <a class="src-link" href="https://explainx.ai/blog/interoperable-context-openai-nvidia-microsoft-notion-portable-agent-skills-memory-december-2026" target="_blank" rel="noopener noreferrer">深度解析 ↗</a>
+            <a class="src-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener noreferrer">Google 官博 ↗</a>
+            <a class="src-link" href="https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/" target="_blank" rel="noopener noreferrer">TechCrunch ↗</a>
+            <a class="src-link" href="https://www.36kr.com/p/4104195613853443" target="_blank" rel="noopener noreferrer">中文解读 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card highlight-amber" data-search="Cognition Devin 78B Baseten 30B OpenAI 50B ARR 估值 融资">
+      <article class="news-card featured" data-search="Microsoft Brad Smith 加州 SB 27 监管 立法 递归自进化">
         <div class="card-top">
-          <span class="cat-tag amber">资本与营收</span>
-          <span class="time-badge">2026-12-03~04 披露 / 12-07~08 持续发酵</span>
+          <span class="cat-tag red">监管与安全</span>
+          <span class="time-badge">2026-12-08 发文与提案</span>
         </div>
-        <h3 class="card-title"><a href="https://cognition.com/blog/cognition-at-78b" target="_blank" rel="noopener noreferrer">Cognition 估值飙至 780 亿美元、Baseten 达 300 亿；OpenAI 营收增速放缓引震荡</a></h3>
-        <p class="card-body">Devin 母公司 <strong>Cognition</strong> 获超 30 亿美元融资，估值三个月从 480 亿跳涨至 <strong>780 亿美元</strong>（ARR 破 14 亿）；推理平台 <strong>Baseten</strong> 获 NVIDIA 等参投 30 亿。同期报道指 <strong>OpenAI</strong> 11 月底年化营收约 500 亿美元且环比近两月持平，引发 AI 股短线回调。</p>
+        <h3 class="card-title"><a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noopener noreferrer">微软总裁 Brad Smith 呼吁 2027 上半年立法；加州提出 SB 27 拟设实验室驻厂审计员</a></h3>
+        <p class="card-body">Brad Smith 在重磅文章《AI safety can't wait》中警告 AI 正“滑出控制”，呼吁禁止私自部署破译加密或失控递归自进化系统，并推行云端算力 KYC 与 72 小时故障报告；同日加州提出 <strong>SB 27</strong> 等法案，拟派州审计员驻场叫停高危训练。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Cognition 官博、TechCrunch、Techmeme、The Guardian</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">TechCrunch &amp; Techmeme 首页焦点，引发美韩科技股情绪波动</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Microsoft 官方博客、KQED、Techmeme</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Techmeme 首页头条，微软主动联合呼吁联邦强监管引发震动</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://cognition.com/blog/cognition-at-78b" target="_blank" rel="noopener noreferrer">Cognition 公告 ↗</a>
-            <a class="src-link" href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank" rel="noopener noreferrer">TechCrunch 报道 ↗</a>
+            <a class="src-link" href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noopener noreferrer">微软全文 ↗</a>
+            <a class="src-link" href="https://www.kqed.org/news/12113018/california-lawmakers-look-to-pace-ai-development-amid-concerns-over-explosive-growth" target="_blank" rel="noopener noreferrer">加州 SB 27 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card featured" data-search="MI6 多哈论坛 NSA 密码学 PQC OpenAI Anthropic 安全风险">
+      <article class="news-card highlight-amber" data-search="OpenRouter State of AI 2026 Agent 79% Token">
         <div class="card-top">
-          <span class="cat-tag red">国安与安全</span>
-          <span class="time-badge">2026-12-05 多哈演讲 / 12-07~08 HN 霸榜</span>
+          <span class="cat-tag amber">行业拐点数据</span>
+          <span class="time-badge">2026-12-08 发布 / HN 热榜</span>
         </div>
-        <h3 class="card-title"><a href="https://explainx.ai/blog/mi6-chief-metreweli-doha-forum-ai-catastrophic-risks-china-talks-december-2026" target="_blank" rel="noopener noreferrer">英国 MI6 局长警告 AI“潜在灾难性风险”；NSA 拟限制 AI 密码学研究</a></h3>
-        <p class="card-body">英国军情六处（MI6）局长在多哈论坛警告 AI 正降低生化/自主武器门槛并冲击关键基建，呼吁包含中国在内的国际治理对话。美方 <strong>NSA</strong> 同期评估对未公开模型密码学研究的管制，OpenAI 与 Anthropic 加速将 <strong>PQC 后量子迁移</strong>提前至 2027 上半年。</p>
+        <h3 class="card-title"><a href="https://openrouter.ai/state-of-ai/2026" target="_blank" rel="noopener noreferrer">OpenRouter《State of AI 2026》：Agent 已占全平台 79% Token，年总量飙升 25 倍</a></h3>
+        <p class="card-body">OpenRouter 发布年度行业报告披露：截至 2026 年 11 月末，Agent 驱动的 API 密钥已消耗平台 <strong>79% 的总 Token</strong>（年内总吞吐激增 25 倍至 3.13×10¹⁵ Tokens）；由于 Agent 每次请求平均重读 8.6 万上下文，提示词缓存成核心降本手段。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Doha Forum、Anthropic / OpenAI 官博、Hacker News、36氪</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 两帖累计 1,720+ Points / 1,320+ Comments，中外媒持续刷屏</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">OpenRouter、Techmeme、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 288 Points / 109 Comments，实证“Chat 让位 Agent”</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://explainx.ai/blog/mi6-chief-metreweli-doha-forum-ai-catastrophic-risks-china-talks-december-2026" target="_blank" rel="noopener noreferrer">多哈演讲实录 ↗</a>
-            <a class="src-link" href="https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/" target="_blank" rel="noopener noreferrer">Reuters 报道 ↗</a>
-            <a class="src-link" href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" target="_blank" rel="noopener noreferrer">PQC 联合声明 ↗</a>
+            <a class="src-link" href="https://openrouter.ai/state-of-ai/2026" target="_blank" rel="noopener noreferrer">完整报告 ↗</a>
+            <a class="src-link" href="https://dev.to/frankchu/46x-in-a-year-openrouter-agents-ate-the-tokens-3884" target="_blank" rel="noopener noreferrer">核心拆解 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card highlight-blue" data-search="Meta Muse EU WhatsApp Crux AI Google Cloud TPU 算力">
+      <article class="news-card featured" data-search="Anthropic Claude 密码分析 cryptanalysis 密歇根大学 HN">
         <div class="card-top">
-          <span class="cat-tag blue">海外产品与算力</span>
-          <span class="time-badge">2026-12-06~08 推进</span>
+          <span class="cat-tag red">密码学与政策</span>
+          <span class="time-badge">2026-12-08 更新 / 12-09 HN 热议</span>
         </div>
-        <h3 class="card-title"><a href="https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/" target="_blank" rel="noopener noreferrer">Meta 在欧盟上线个人 Agent「Muse」（接入 WhatsApp），并拟巨资租赁谷歌 TPU</a></h3>
-        <p class="card-body">Meta 正式向欧盟 18+ 用户推出由 <strong>Muse Spark</strong> 驱动的个人 Agent「Muse」，支持通过 WhatsApp 与独立应用处理订餐、填表与行程。算力侧，Meta 传正就租赁 <strong>Crux AI</strong> 375MW 谷歌 TPU 集群及 Google Cloud 直签展开数百亿美元双轨谈判。</p>
+        <h3 class="card-title"><a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener noreferrer">Anthropic 上线“密码分析”禁用规则；密码学界在 HN 发文反对封杀 LLM 研究</a></h3>
+        <p class="card-body">Anthropic 更新使用条款，全面禁止利用 Claude 开发破译主流加密算法的方法，已在 <strong>Claude Opus 5.5、Fable 5.2 与 Mythos 5.2</strong> 生效（影响不足 0.006% 会话）。同日密歇根大学学者发表公开信，警示以行政限制阻止 LLM 用于密码学研究将适得其反。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Meta 官方新闻室、TradingView、MLQ.ai、Techmeme</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Techmeme 首页热点（欧洲 Agent 合规落地 + 算力去英伟达化）</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Anthropic Changelog、U-M EECS、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">学者公开信 HN 175 Points · Anthropic 公告 108 Points</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/" target="_blank" rel="noopener noreferrer">Meta 官方发布 ↗</a>
+            <a class="src-link" href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener noreferrer">Anthropic 公告 ↗</a>
+            <a class="src-link" href="https://web.eecs.umich.edu/~paulgrub/essay.html" target="_blank" rel="noopener noreferrer">学者公开信 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card highlight-green" data-search="腾讯云 混元 3D 3.6 阿里云 AgentLoop 计费 商业化">
+      <article class="news-card highlight-green" data-search="MiniMax MFlashKV SSD 阶跃星辰 STEPX Neo 微信 A2A">
         <div class="card-top">
-          <span class="cat-tag green">国内大厂商用</span>
-          <span class="time-badge">2026-12-07 00:00 / 12-08 00:00 生效</span>
+          <span class="cat-tag green">国产开源与端侧</span>
+          <span class="time-badge">2026-12-07 晚~12-08 官宣</span>
         </div>
-        <h3 class="card-title"><a href="https://www.ithome.com/1/037/707.htm" target="_blank" rel="noopener noreferrer">腾讯云混元 3D 3.6 今起三档计费；阿里云 AgentLoop 记忆/经验库正式收费</a></h3>
-        <p class="card-body">国产大模型进入精细化 ROI 变现期：<strong>腾讯云</strong>自 12 月 8 日 0 点起对混元 3D 3.6（Hy3D 3.6）及 Texture 3.6 按标准、高清、8K 超清三档积分计费；<strong>阿里云</strong>于 12 月 7 日 0 时起对 AgentLoop 记忆库、经验库及优化任务按 AI Credits 实际用量计费。</p>
+        <h3 class="card-title"><a href="https://www.minimax.io/blog/mflashkv-open" target="_blank" rel="noopener noreferrer">MiniMax 开源 MFlashKV 降 KV 成本 99%；阶跃星辰 STEPX Neo 手机接入微信 A2A</a></h3>
+        <p class="card-body"><strong>MiniMax</strong> 正式开源 M4 底层存储引擎 <strong>MFlashKV</strong>，绕过 CPU 让 GPU/昇腾直连国产 NVMe SSD 异步读写 4 KiB FP8 KV 块，号称削减约 99% KV 介质成本；<strong>阶跃终端</strong>宣布 STEPX Neo 手机支持微信 A2A 协议，一句话可让“阶跃 Amoo”代发微信及通话。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">IT之家、阿里云官方公告、腾讯云官方公告</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">12月7–8日国内企业开发者与 B 端接入圈高频关注</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">MiniMax 官方博客、GitHub、雷峰网、StorageReview</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">MiniMax-AI/MFlashKV 已获 2,371 ★（3天）；端侧跨应用成国内热点</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://www.ithome.com/1/037/707.htm" target="_blank" rel="noopener noreferrer">混元3D 调价 ↗</a>
-            <a class="src-link" href="https://www.ithome.com/1/030/926.htm" target="_blank" rel="noopener noreferrer">AgentLoop 计费 ↗</a>
+            <a class="src-link" href="https://www.minimax.io/blog/mflashkv-open" target="_blank" rel="noopener noreferrer">MFlashKV 官博 ↗</a>
+            <a class="src-link" href="https://github.com/MiniMax-AI/MFlashKV" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
+            <a class="src-link" href="https://www.leiphone.com/category/industrynews/KbgPqacP88IniAfN.html" target="_blank" rel="noopener noreferrer">STEPX 微信 A2A ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card highlight-green" data-search="MiniMax M4 智谱 GLM-5.4 CellGemma OpenCLI Sculta GitHub">
+      <article class="news-card highlight-blue" data-search="Donald Knuth Claude LessWrong MEET2027 量子位">
         <div class="card-top">
-          <span class="cat-tag green">模型与开源爆款</span>
-          <span class="time-badge">2026-12-04~08 密集上新</span>
+          <span class="cat-tag blue">学术与产业风向</span>
+          <span class="time-badge">2026-12-08 发酵 / 12-09 京城开幕</span>
         </div>
-        <h3 class="card-title"><a href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener noreferrer">MiniMax M4 披露 2.74T 基建重构；DeepMind 开源 CellGemma；OpenCLI / Sculta 登榜</a></h3>
-        <p class="card-body"><strong>MiniMax M4</strong>（2.74T 总参数 / 66B 激活 / 1M 上下文）披露重构 80% 原生基建；智谱推 Loop Transformer 架构 <strong>GLM-5.4</strong>；DeepMind 开源单卡生物模型 <strong>CellGemma</strong>；GitHub 上 <strong>OpenCLI</strong>（32.2k ★）与纯 Rust 3D MCP 引擎 <strong>Sculta</strong>（12.7k ★）持续走红。</p>
+        <h3 class="card-title"><a href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank" rel="noopener noreferrer">Knuth 谈“Claude 与计算机程序设计艺术”刷屏 HN；MEET2027 大会今日启幕</a></h3>
+        <p class="card-body">计算机泰斗 <strong>Donald Knuth</strong> 圣诞演讲《Claude and The Art of Computer Programming》引发全球热议，他直言 Claude 挑出了《TAOCP》隐藏错误并解决悬而未决的数学猜想。国内方面，量子位 <strong>MEET2027 智能未来大会</strong>今日在北京盛大召开。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">MiniMax 官博、Z.ai、Hugging Face、GitHub</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">OpenCLI 32,200 ★ · Sculta 12,739 ★（6天破1.2万星）</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">LessWrong、Hacker News、36氪、量子位</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Knuth 演讲讨论贴 HN 635 Points / 468 Comments</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener noreferrer">MiniMax M4 ↗</a>
-            <a class="src-link" href="https://github.com/jackwener/OpenCLI" target="_blank" rel="noopener noreferrer">OpenCLI 源码 ↗</a>
+            <a class="src-link" href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank" rel="noopener noreferrer">HN 讨论原帖 ↗</a>
+            <a class="src-link" href="https://m.36kr.com/p/4083727232625280" target="_blank" rel="noopener noreferrer">MEET2027 议程 ↗</a>
           </div>
         </div>
       </article>
@@ -698,34 +700,34 @@
     <!-- Chart -->
     <div class="chart-card">
       <div class="chart-header">
-        <h3 class="chart-title">2026年12月8日 GitHub 热门 AI / Agent 开源项目实时热度对比（点击直达源码）</h3>
-        <span class="chart-sub">数据来源：GitHub API 实时校验（2026-12-08 09:00 CST）</span>
+        <h3 class="chart-title">2026年12月9日 GitHub 热门 AI / Agent 开源项目实时热度对比（点击直达源码）</h3>
+        <span class="chart-sub">数据来源：GitHub API 实时校验（2026-12-09 09:01 CST）</span>
       </div>
       <div class="chart-fixed">
         <div class="bar-row">
           <span class="bar-name"><a href="https://github.com/morluto/rea" target="_blank" rel="noopener noreferrer">morluto/rea ↗</a></span>
           <div class="bar-track"><div class="bar-fill" style="width:100%; background: var(--chart-1);"></div></div>
-          <span class="bar-num">492.6k ★</span>
+          <span class="bar-num">493.7k ★</span>
         </div>
         <div class="bar-row">
           <span class="bar-name"><a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer">openclaw/openclaw ↗</a></span>
-          <div class="bar-track"><div class="bar-fill" style="width:80.4%; background: var(--chart-2);"></div></div>
-          <span class="bar-num">395.8k ★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:80.2%; background: var(--chart-2);"></div></div>
+          <span class="bar-num">395.9k ★</span>
         </div>
         <div class="bar-row">
           <span class="bar-name"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">obra/superpowers ↗</a></span>
           <div class="bar-track"><div class="bar-fill" style="width:67.9%; background: var(--chart-3);"></div></div>
-          <span class="bar-num">334.5k ★</span>
+          <span class="bar-num">335.0k ★</span>
         </div>
         <div class="bar-row">
           <span class="bar-name"><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">stablyai/orca ↗</a></span>
-          <div class="bar-track"><div class="bar-fill" style="width:33.2%; background: var(--chart-4);"></div></div>
-          <span class="bar-num">163.3k ★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:33.7%; background: var(--chart-4);"></div></div>
+          <span class="bar-num">166.5k ★</span>
         </div>
         <div class="bar-row">
-          <span class="bar-name"><a href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">browser-use ↗</a></span>
-          <div class="bar-track"><div class="bar-fill" style="width:25.0%; background: var(--chart-5);"></div></div>
-          <span class="bar-num">123.0k ★</span>
+          <span class="bar-name"><a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">awesome-design-md ↗</a></span>
+          <div class="bar-track"><div class="bar-fill" style="width:27.9%; background: var(--chart-5);"></div></div>
+          <span class="bar-num">137.5k ★</span>
         </div>
       </div>
     </div>
@@ -734,71 +736,72 @@
   <!-- PANEL 1: HEADLINES & SECURITY -->
   <div class="panel" id="panel-headlines">
     <div class="section-heading">
-      <h2>🔥 头条事件、行业标准与基础设施安全</h2>
+      <h2>🔥 头条事件、合规立法与安全风暴</h2>
       <span class="section-note">含精确时间线、多方来源与权威原文链接</span>
     </div>
     <div class="news-grid">
-      <article class="news-card highlight-blue" data-search="Interoperable Context OpenAI Microsoft NVIDIA Notion Agent 标准">
+      <article class="news-card featured" data-search="Microsoft Brad Smith AI safety 2027 KYC 72小时">
         <div class="card-top">
-          <span class="cat-tag blue">Agent 生态标准</span>
-          <span class="time-badge">2026-12-07 公开信发布</span>
+          <span class="cat-tag red">巨头呼吁强监管</span>
+          <span class="time-badge">2026-12-08 官博发表</span>
         </div>
-        <h3 class="card-title"><a href="https://interoperable-context.org/letter" target="_blank" rel="noopener noreferrer">OpenAI、微软、NVIDIA 与 Notion 联署“Interoperable Context”标准公开信</a></h3>
-        <p class="card-body">公开信明确将共享知识库、Agent 技能（Skills）、系统指令、插件与产出的文档列为可跨平台迁移对象，依托 <strong>MCP、AGENTS.md、Agent Skills</strong> 等协议协同推进；个人深度对话记录与私密记忆仍受平台隔离保护。</p>
+        <h3 class="card-title"><a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noopener noreferrer">微软总裁 Brad Smith 呼吁美国国会 2027 上半年立法限制高危 AI 与算力滥用</a></h3>
+        <p class="card-body">Brad Smith 提出四项核心立法主张：依法划定“自主攻击加密”与“无监督递归自进化”禁区、赋予政府上市前评测及叫停高危发布的权力、对超大算力云租户实施 KYC 实名审查，以及建立 72 小时重大安全事件强制上报机制。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">interoperable-context.org、Techmeme、PYMNTS、QZ</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">12月7–8日全网标准热议焦点（Anthropic/Google 缺席引关注）</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Microsoft On the Issues、Techmeme、The Next Web</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Techmeme 首页主条，微软首次如此激进呼吁硬件/算力级联邦管制</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://interoperable-context.org/letter" target="_blank" rel="noopener noreferrer">阅读公开信 ↗</a>
+            <a class="src-link" href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noopener noreferrer">阅读微软原文 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card featured" data-search="MI6 多哈论坛 NSA 密码学 PQC OpenAI Anthropic 36氪">
+      <article class="news-card highlight-amber" data-search="California SB 27 加州 驻厂审计 DOJ 超级智能">
         <div class="card-top">
-          <span class="cat-tag red">国安与密码学</span>
-          <span class="time-badge">2026-12-05 演讲与声明 / 12-07~08 发酵</span>
+          <span class="cat-tag amber">州立法与司法合规</span>
+          <span class="time-badge">2026-12-08 披露</span>
         </div>
-        <h3 class="card-title"><a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" target="_blank" rel="noopener noreferrer">MI6 局长预警 AI 灾难性风险；NSA 拟管制 AI 密码学研究，大厂提前 PQC 迁移</a></h3>
-        <p class="card-body">英国 MI6 局长 Blaise Metreweli 在多哈论坛强调 AI 正加剧复杂网络中断风险，呼吁包括中国在内的全球协作；同期 OpenAI 与 Anthropic 联合 9 家科技巨头承诺于 <strong>2027 年上半年</strong>加速迁移至 NIST 后量子密码标准，NSA 正评估高危密码研究的密级管控。</p>
+        <h3 class="card-title"><a href="https://www.kqed.org/news/12113018/california-lawmakers-look-to-pace-ai-development-amid-concerns-over-explosive-growth" target="_blank" rel="noopener noreferrer">加州提出 SB 27 拟派驻审计员暂停危险训练；美司法部发布“超级智能”合规指引</a></h3>
+        <p class="card-body">在 Anthropic 披露新一代模型内部开发约 26% 已依赖递归自进化（RSI）的背景下，加州参议院提出 SB 27 等系列法案，建议向头部实验室派驻州政府审计员并授权叫停失控训练。美国司法部“超级智能特别工作组”亦公布企业风控评估框架。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Anthropic、OpenAI、Doha Forum、Hacker News、36氪</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 联合声明贴 1,248 分 / 831 评；NSA 限制贴 472 分 / 489 评</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">KQED、ABS-CBN、Holland &amp; Knight</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">继 SB 1047 后加州最严厉前端模型监管方案</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" target="_blank" rel="noopener noreferrer">Anthropic 声明 ↗</a>
-            <a class="src-link" href="https://openai.com/index/joint-statement-post-quantum-cryptography/" target="_blank" rel="noopener noreferrer">OpenAI 声明 ↗</a>
+            <a class="src-link" href="https://www.kqed.org/news/12113018/california-lawmakers-look-to-pace-ai-development-amid-concerns-over-explosive-growth" target="_blank" rel="noopener noreferrer">KQED 报道 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card highlight-amber" data-search="Anthropic Dario Amodei 推迟预训练 递归自进化 安全立法">
+      <article class="news-card featured" data-search="Anthropic cryptanalysis Hugging Face SSH PQC 后量子">
         <div class="card-top">
-          <span class="cat-tag amber">安全刹车与治理</span>
-          <span class="time-badge">2026-11-30 发文 / 12月初持续辩论</span>
+          <span class="cat-tag red">PQC 密码防线落地</span>
+          <span class="time-badge">2026-12-08~09 生效</span>
         </div>
-        <h3 class="card-title"><a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/" target="_blank" rel="noopener noreferrer">Anthropic 推迟下一代旗舰预训练 6 周，Amodei 呼吁立法限制前沿加速</a></h3>
-        <p class="card-body">CEO Dario Amodei 发文将原定 11 月启动的新旗舰预训练推迟至 2027 年 1 月，优先加固模型权重安全、升级滥用分类器，并设立新模型出炉后 14 天隔离冷却期，以抑制失控的递归自进化（RSI）。同期美国 ITI 行业协会向新一届国会提交联邦级前沿 AI 安全框架。</p>
+        <h3 class="card-title"><a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener noreferrer">Anthropic 上线密码分析护栏；Hugging Face 今日起轮换 SSH 密钥推进抗量子升级</a></h3>
+        <p class="card-body">Anthropic 在 Opus 5.5、Fable 5.2 及 Mythos 5.2 全量拦截“破坏或求解商用加密数学难题”的请求（包括网络验证项目成员），但保留防御性安全加固；同时 <strong>Hugging Face</strong> 宣布自 <strong>12 月 9 日</strong>起轮换 Hub SSH 主机密钥以配合抗量子密码迁移。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TechCrunch、Techmeme、Forbes AU、CyberScoop</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">欧美 AI 安全与监管政策核心议题</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Anthropic Changelog、MLQ.ai、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 108 Points / 59 Comments；开发者基础设施全面进入 PQC 实战轮换</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/" target="_blank" rel="noopener noreferrer">TechCrunch 原文 ↗</a>
+            <a class="src-link" href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener noreferrer">Claude 更新日志 ↗</a>
+            <a class="src-link" href="https://mlq.ai/news/hugging-face-rotates-hub-ssh-host-keys-dec-9-for-post-quantum-rollout/" target="_blank" rel="noopener noreferrer">HF 密钥轮换 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card featured" data-search="Perplexity 自主 AI 黑客 Amazon Bedrock 网络安全">
+      <article class="news-card highlight-blue" data-search="央视网 涉密 安全 密歇根大学 密码学">
         <div class="card-top">
-          <span class="cat-tag red">攻防对抗实战</span>
-          <span class="time-badge">2026-12月初披露</span>
+          <span class="cat-tag blue">安全红线与学界争鸣</span>
+          <span class="time-badge">2026-12-08~09</span>
         </div>
-        <h3 class="card-title"><a href="https://cryptobriefing.com/perplexity-ai-defends-autonomous-cyberattack/" target="_blank" rel="noopener noreferrer">Perplexity 披露成功拦截两周“自主 AI 黑客”攻击（13 分钟峰值 4.8 万次请求）</a></h3>
-        <p class="card-body">攻击者使用自主运行的 AI Agent 配合一次性账号与代理池，持续两周探测 Perplexity 基础设施并试图窃取 Amazon Bedrock 前沿模型凭证以“盗算力自给自足”，Perplexity 最终部署自家防御型 AI 拦截该攻击链。</p>
+        <h3 class="card-title"><a href="https://news.cctv.com/2026/12/08/ARTI8oLgKzeMstlgGEnXIGOb261208.shtml" target="_blank" rel="noopener noreferrer">央视网警示“严禁向大模型上传涉密信息”；密码学家驳斥 LLM 研发禁令</a></h3>
+        <p class="card-body">央视网 12 月 8 日发文明确提示涉密文件、图片与语音一律不得接入公共 AI 大模型以防数据回流泄密；海外则由密歇根大学学者领衔发布公开信，反对仅凭未公开报告对常规密码学研究者施加“安全审查式”模型禁令。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TechCrunch、CryptoBriefing</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">TechCrunch 热榜文章，引发“算力账单成为 Agent 失控最后防线”热议</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">央视网、University of Michigan EECS、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">国内政企合规宣贯升温，海外学术自由争议在 HN 获 175 分</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://cryptobriefing.com/perplexity-ai-defends-autonomous-cyberattack/" target="_blank" rel="noopener noreferrer">查看详细报道 ↗</a>
+            <a class="src-link" href="https://news.cctv.com/2026/12/08/ARTI8oLgKzeMstlgGEnXIGOb261208.shtml" target="_blank" rel="noopener noreferrer">央视网原文 ↗</a>
+            <a class="src-link" href="https://web.eecs.umich.edu/~paulgrub/essay.html" target="_blank" rel="noopener noreferrer">密码学公开信 ↗</a>
           </div>
         </div>
       </article>
@@ -809,104 +812,123 @@
   <div class="panel" id="panel-global">
     <div class="section-heading">
       <h2>🌍 海外大模型厂商与算力资本动态</h2>
-      <span class="section-note">OpenAI · Anthropic · Google DeepMind · Meta · NVIDIA · xAI · AWS · Cognition</span>
+      <span class="section-note">Google DeepMind · OpenAI · Meta · xAI · Mistral · AWS · Bloomberg</span>
     </div>
     <div class="news-grid">
-      <article class="news-card highlight-amber" data-search="OpenAI 50B ARR GPT-6.2 Sol SpaceX Grok Build">
+      <article class="news-card highlight-blue" data-search="Google DeepMind Nano Banana 3 图层 8K SVG">
         <div class="card-top">
-          <span class="cat-tag amber">OpenAI</span>
-          <span class="time-badge">2026-12-04 报道 / 12-07 持续发酵</span>
+          <span class="cat-tag blue">Google DeepMind</span>
+          <span class="time-badge">2026-12-08 官宣 / 12-09 HN 头条</span>
         </div>
-        <h3 class="card-title"><a href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank" rel="noopener noreferrer">年化营收停滞约 500 亿美元引市场回调；与 SpaceX 恢复合作并全量推 GPT-6.2 Sol</a></h3>
-        <p class="card-body">多方消息称 OpenAI 11 月末 ARR 约为 500 亿美元，近两月几乎零增长且低于季度内部目标约 20%，叠加 GPT-6.2 首发反馈平淡，诱发全球科技股短线调整。产品侧 OpenAI 撤销对 SpaceX Grok Build 的断供限制，并将 <strong>GPT-6.2 Sol</strong> 全量上线网页与多端。</p>
+        <h3 class="card-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener noreferrer">发布 Nano Banana 3：把“独立图层与可编辑 SVG”直接带进生成式图像</a></h3>
+        <p class="card-body">隶属 Gemini 3 家族的专业级图像引擎，首次摆脱传统“反复抽卡”模式——支持一键将复杂画面拆分为前景/背景独立图层进行非破坏性局部重绘、原生导出透明通道与 8K 超清渲染，并可直接输出矢量可编辑 SVG 文字。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TechCrunch、Fortune、The Guardian、AIbase</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">华尔街与硅谷双线头版（商业化增速与算力投入比受拷问）</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Google 官方博客、TechCrunch、机器之心</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 807 Points / 397 Comments，被设计圈视作直接对标 Photoshop</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank" rel="noopener noreferrer">TechCrunch 原文 ↗</a>
+            <a class="src-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener noreferrer">Google 发布页 ↗</a>
+            <a class="src-link" href="https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/" target="_blank" rel="noopener noreferrer">TechCrunch ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card highlight-blue" data-search="Meta Muse EU WhatsApp Crux AI Google Cloud TPU">
+      <article class="news-card highlight-green" data-search="OpenAI Codex CVE-2026-142748 Exchange Saffron Marigold GPT-6.3">
         <div class="card-top">
-          <span class="cat-tag blue">Meta</span>
-          <span class="time-badge">2026-12-06~08</span>
+          <span class="cat-tag green">OpenAI</span>
+          <span class="time-badge">2026-12-08 官宣与代号流出</span>
         </div>
-        <h3 class="card-title"><a href="https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/" target="_blank" rel="noopener noreferrer">欧盟全量上线个人 Agent「Muse」；双轨洽谈百亿美元租用 375MW 谷歌 TPU</a></h3>
-        <p class="card-body">Meta 向欧盟 18+ 用户开放由 <strong>Muse Spark</strong> 驱动的个人 Agent「Muse」，深度打通 <strong>WhatsApp</strong> 执行日程、订餐与填表任务。基建方面，Meta 正通过 Google/黑石合资的 <strong>Crux AI</strong> 及 Google Cloud 洽谈 5 年期巨额 TPU 租赁（约占 Crux 500MW 产能的 75%）。</p>
+        <h3 class="card-title"><a href="https://openai.com/index/vulnerability-response-with-ai/" target="_blank" rel="noopener noreferrer">Codex 协助定位 Exchange CVSS 9.8 级高危漏洞；Saffron / Marigold 新代号曝光</a></h3>
+        <p class="card-body">OpenAI 披露利用 <strong>Codex</strong> 与 Daybreak 协助安全研究员追踪 Microsoft Exchange/SharePoint 重大远程代码执行漏洞（CVE-2026-142748，CVSS 9.8），推动微软 12 月补丁及时修复。同时 12 月 8 日社区流出 <strong>GPT-Saffron</strong> 与 <strong>GPT-Marigold</strong> 灰测，疑指向 GPT-6.3 Astra 与 Sol 6.3。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Meta 官方新闻室、DigiTimes、MLQ.ai、Techmeme</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Techmeme 首页热点，重塑非 NVIDIA 算力供应链格局</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">OpenAI 官博、MLQ.ai、量子位（36氪）</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">防守型 AI 安全标杆案例 + 新一代 GPT 灰测引发开发者拆包热议</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/" target="_blank" rel="noopener noreferrer">Meta 官方发布 ↗</a>
+            <a class="src-link" href="https://openai.com/index/vulnerability-response-with-ai/" target="_blank" rel="noopener noreferrer">OpenAI 官博 ↗</a>
+            <a class="src-link" href="https://m.36kr.com/p/4104257358448133" target="_blank" rel="noopener noreferrer">新代号爆料 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card highlight-green" data-search="Google DeepMind CellGemma Gemma 4 Gemini 4 Carbon Arena">
+      <article class="news-card highlight-blue" data-search="Meta Muse Ember 1.1 1M 稀疏注意力 OpenRouter">
         <div class="card-top">
-          <span class="cat-tag green">Google DeepMind</span>
-          <span class="time-badge">2026-12月初</span>
+          <span class="cat-tag blue">Meta AI Research</span>
+          <span class="time-badge">2026-12-08 发布</span>
         </div>
-        <h3 class="card-title"><a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener noreferrer">开源单卡生物医药模型 CellGemma；Gemini 4 Carbon 1527 分稳居 Arena 榜首</a></h3>
-        <p class="card-body">DeepMind 开源基于 Gemma 4 E4B 的轻量科研模型 <strong>CellGemma</strong>，支持单张消费级 GPU 模拟细胞对药物、CRISPR 编辑与基因突变的响应，极大降低癌症药筛门槛。同时在最新 Arena 榜单中，<strong>Gemini 4 Carbon (High)</strong> 以 1527 分继续位列总榜第一。</p>
+        <h3 class="card-title"><a href="https://research.meta.ai/blog/muse-ember-1-1" target="_blank" rel="noopener noreferrer">推出高性价比 Agent 执行模型 Muse Ember 1.1：1M 上下文、单任务成本减半</a></h3>
+        <p class="card-body">针对多步智能体子任务高频调用痛点，Meta 推出升级版轻量专有模型 <strong>Muse Ember 1.1</strong>：采用稀疏注意力大幅压缩 100 万上下文推理开销，多模态与代码工具调用稳定性提升，单任务成本降低 50%，并已在 OpenRouter 开放限时免费试用。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Hugging Face、Pharmaphorum、IT之家、AIbase</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">AI4Science 生物医学与 Arena 评测双线高热</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Meta AI Research、VentureBeat、Techmeme</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Techmeme 首页热点，“专精轻量 Agent Worker 模型”新赛道代表</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener noreferrer">Hugging Face 模型 ↗</a>
+            <a class="src-link" href="https://research.meta.ai/blog/muse-ember-1-1" target="_blank" rel="noopener noreferrer">Meta 官博 ↗</a>
+            <a class="src-link" href="https://venturebeat.com/technology/meta-launches-updated-small-proprietary-model-muse-ember-1-1-cutting-per-task-costs-in-half" target="_blank" rel="noopener noreferrer">VentureBeat ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card" data-search="Cognition Devin 78B Baseten 30B 融资 估值">
+      <article class="news-card featured" data-search="xAI 纽约时报 起诉 版权 Colossus 2 Grok">
         <div class="card-top">
-          <span class="cat-tag amber">Cognition &amp; Baseten</span>
-          <span class="time-badge">2026-12-03 官宣 / 12月初刷屏</span>
+          <span class="cat-tag red">xAI · SpaceX Super Intelligence</span>
+          <span class="time-badge">2026-12-07~08 诉讼发酵</span>
         </div>
-        <h3 class="card-title"><a href="https://cognition.com/blog/cognition-at-78b" target="_blank" rel="noopener noreferrer">Cognition 获 30 亿+ 融资估值达 780 亿美元；推理平台 Baseten 估值跃至 300 亿</a></h3>
-        <p class="card-body">Devin 背后的 AI 编程巨头 <strong>Cognition</strong> 宣布年化营收突破 <strong>14 亿美元</strong>，新融资使其估值三个月内从 480 亿跳涨至 780 亿；同日 AI 推理云 <strong>Baseten</strong> 宣布完成 30 亿美元 G 轮分阶段融资（投后最高 300 亿），印证企业全面转向生产级开源与 Agent 部署。</p>
+        <h3 class="card-title"><a href="https://www.theguardian.com/science/2026/dec/08/new-york-times-sues-elon-musks-ai-company-for-copyright-infringement" target="_blank" rel="noopener noreferrer">《纽约时报》正式起诉马斯克旗下 xAI 版权侵权；Colossus 2 扩容并对外租卡</a></h3>
+        <p class="card-body">《纽约时报》在旧金山联邦法院起诉 xAI（现归于 SpaceX Super Intelligence 架构下），指控其未经授权抓取数百万篇报道训练 Grok 并索赔数十亿美元。算力侧，马斯克确认孟菲斯 <strong>Colossus 2</strong> 集群产能加速翻倍，部分空闲算力亦租予 Anthropic 与谷歌。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Cognition 官博、TechCrunch、General Atlantic</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">12月一级市场最震撼两笔 30 亿美元级 AI 融资</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">The Guardian、CryptoBriefing、Basenor</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">继起诉 OpenAI/微软后，《纽约时报》再将 AI 版权战线扩至马斯克阵营</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://cognition.com/blog/cognition-at-78b" target="_blank" rel="noopener noreferrer">Cognition 官博 ↗</a>
-            <a class="src-link" href="https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/" target="_blank" rel="noopener noreferrer">Baseten 报道 ↗</a>
+            <a class="src-link" href="https://www.theguardian.com/science/2026/dec/08/new-york-times-sues-elon-musks-ai-company-for-copyright-infringement" target="_blank" rel="noopener noreferrer">卫报报道 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card" data-search="NVIDIA Nemotron-Labs-Sigma 连续扩散语言模型 NeurIPS 2026 黄仁勋">
+      <article class="news-card" data-search="Mistral TCS Crash Dynamics 汽车 物理 AI">
         <div class="card-top">
-          <span class="cat-tag blue">NVIDIA</span>
-          <span class="time-badge">2026-12月初 NeurIPS 期间</span>
+          <span class="cat-tag">Mistral AI</span>
+          <span class="time-badge">2026-12-08 联合宣布</span>
         </div>
-        <h3 class="card-title"><a href="https://research.nvidia.com/labs/genair/sigma/" target="_blank" rel="noopener noreferrer">发布连续扩散语言模型 Nemotron-Labs-Sigma，携 150+ 项成果亮相 NeurIPS</a></h3>
-        <p class="card-body">英伟达在 NeurIPS 2026 集中公布 150 余项成果：开源 3B/8B 连续词嵌入扩散模型 <strong>Nemotron-Labs-Sigma</strong>（通过高斯去噪+推测解码大幅加速文本生成），开放推理模型 <strong>Nemotron-Cascade</strong> 斩获大会最佳论文奖。</p>
+        <h3 class="card-title"><a href="https://www.tcs.com/who-we-are/newsroom/press-release/tcs-selected-first-systems-integrator-bring-mistrals-crash-dynamics-model-global-auto-makers" target="_blank" rel="noopener noreferrer">联手 TCS 将 Crash Dynamics 物理碰撞大模型推向全球车企研发仿真</a></h3>
+        <p class="card-body">印度塔塔咨询服务（TCS）成为首家基于 <strong>Mistral</strong> 物理基础模型家族 <strong>Crash Dynamics</strong> 构建定制汽车工程方案的系统集成商，将整车碰撞安全仿真由传统超算耗时数日大幅缩短，助力车企欧洲合规与快速迭代。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">NVIDIA Research、arXiv、Hugging Face、IT之家</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">非自回归扩散大模型架构突破引 r/LocalLLaMA 热议</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TCS 官方新闻稿、Mistral News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">工业物理基础模型（Physics Foundation Model）跨入全球汽车量产验证</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://research.nvidia.com/labs/genair/sigma/" target="_blank" rel="noopener noreferrer">NVIDIA 项目页 ↗</a>
-            <a class="src-link" href="https://m.ithome.com/html/1038313.htm" target="_blank" rel="noopener noreferrer">IT之家汇总 ↗</a>
+            <a class="src-link" href="https://www.tcs.com/who-we-are/newsroom/press-release/tcs-selected-first-systems-integrator-bring-mistrals-crash-dynamics-model-global-auto-makers" target="_blank" rel="noopener noreferrer">TCS 官方新闻 ↗</a>
+            <a class="src-link" href="https://mistral.ai/news/" target="_blank" rel="noopener noreferrer">Mistral 动态 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card" data-search="xAI Colossus 2 AWS Ergo Mistral Cohere Transcribe 2 算力">
+      <article class="news-card highlight-amber" data-search="AWS AI Factories Bloomberg Neocloud CoreWeave 资本开支">
         <div class="card-top">
-          <span class="cat-tag">xAI · AWS · Cohere</span>
-          <span class="time-badge">2026-12月初 ~ 12-08</span>
+          <span class="cat-tag amber">AWS · Bloomberg 算力观察</span>
+          <span class="time-badge">2026-12-07~08</span>
         </div>
-        <h3 class="card-title"><a href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener noreferrer">Cohere 开源 Transcribe 2 语音模型；Colossus 2 30天算力翻倍；AWS 调整基建节奏</a></h3>
-        <p class="card-body"><strong>Cohere</strong> 今日发布开源权重语音识别模型 <strong>Transcribe 2</strong>（登上 HN 首页 231 分）；马斯克确认 <strong>Colossus 2</strong> 电力容量约 30 天内翻倍；<strong>AWS</strong> 在推出 1.1T 开源权重代码模型 Ergo 后，12 月 8 日消息称其正平衡吉瓦级数据中心电力与建设节奏。</p>
+        <h3 class="card-title"><a href="https://qz.com/bloomberg-intelligence-cuts-ai-cloud-spending-forecast-120826" target="_blank" rel="noopener noreferrer">Bloomberg 砍 2030 专业 AI 云开支预期 40%；AWS 推本地托管 AI Factories</a></h3>
+        <p class="card-body"><strong>Bloomberg Intelligence</strong> 发布报告将 CoreWeave 等专业 AI 云（Neoclouds）至 2030 年的资本开支预测由 1.27 万亿美元猛砍约 40% 至 <strong>7,548 亿美元</strong>，警示融资成本与地方审批阻碍。<strong>AWS</strong> 则在 re:Invent 后全面上线 <strong>AI Factories</strong>，将 Anthropic/OpenAI 模型直接部署至客户自有数据中心。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Cohere 官博、Hacker News、ExplainX、TechCrunch</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Transcribe 2 今日 HN 231 分 / 80 评；吉瓦级算力瓶颈持续受关注</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Bloomberg Intelligence、Quartz、AWS 官方公告</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Neocloud 资本降温信号与“本地主权云交付”并行成焦点</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener noreferrer">Cohere Transcribe 2 ↗</a>
-            <a class="src-link" href="https://www.163.com/dy/article/LDHI3E580534A4SC.html" target="_blank" rel="noopener noreferrer">算力早报 ↗</a>
+            <a class="src-link" href="https://qz.com/bloomberg-intelligence-cuts-ai-cloud-spending-forecast-120826" target="_blank" rel="noopener noreferrer">Bloomberg 报告解读 ↗</a>
+            <a class="src-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/" target="_blank" rel="noopener noreferrer">AWS 公告 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card" data-search="Niantic Spatial Vega Applied Digital 1.49B 物理 AI">
+        <div class="card-top">
+          <span class="cat-tag">Niantic Spatial · 基建</span>
+          <span class="time-badge">2026-12-08 发布 / HN 261★</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.nianticspatial.com/blog/vega" target="_blank" rel="noopener noreferrer">Niantic Spatial 发布物理空间模型 Vega；Applied Digital 募资 14.9 亿建算力园区</a></h3>
+        <p class="card-body">Niantic Spatial 推出空间智能基础模型 <strong>Vega</strong>，融合手机视频、无人机、LiDAR 与卫星影像构建厘米级 3D 地图与高斯溅射，速度较前代提升 15–25 倍；算力地产端 <strong>Applied Digital</strong> 完成 14.9 亿美元优先抵押票据定价，投建路易斯安那 150MW AI 园区。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Niantic Spatial 官博、Hacker News、Applied Digital</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Vega 获 HN 261 Points / 70 Comments；物理 AI 空间建模受热捧</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.nianticspatial.com/blog/vega" target="_blank" rel="noopener noreferrer">Vega 官博 ↗</a>
+            <a class="src-link" href="https://ir.applieddigital.com/news-events/press-releases/detail/168/applied-digital-announces-pricing-of-1-49-billion-of" target="_blank" rel="noopener noreferrer">融资公告 ↗</a>
           </div>
         </div>
       </article>
@@ -917,103 +939,106 @@
   <div class="panel" id="panel-china">
     <div class="section-heading">
       <h2>🇨🇳 国内大模型厂商与产业生态动态</h2>
-      <span class="section-note">腾讯混元 · 阿里通义 · MiniMax · 智谱 GLM · 中国电信 · Kimi / DeepSeek / 豆包</span>
+      <span class="section-note">MiniMax · 阶跃星辰 · 通义千问 · 腾讯混元 · 豆包 · DeepSeek · 百度文心 · 智谱 · Kimi</span>
     </div>
     <div class="news-grid">
-      <article class="news-card highlight-green" data-search="腾讯混元 Hy3D 3.6 Texture 计费 12月8日">
+      <article class="news-card highlight-green" data-search="MiniMax MFlashKV SSD 开源 昇腾 国产算力 KV Cache">
         <div class="card-top">
-          <span class="cat-tag green">腾讯混元</span>
-          <span class="time-badge">2026-12-08 00:00 正式生效</span>
+          <span class="cat-tag green">MiniMax · 开源基建</span>
+          <span class="time-badge">2026-12-07 晚开源 / 12-08~09 刷屏</span>
         </div>
-        <h3 class="card-title"><a href="https://www.ithome.com/1/037/707.htm" target="_blank" rel="noopener noreferrer">混元 3D 3.6（Hy3D 3.6）及 Texture 3.6 今起实施标准/高清/8K超清三档计费</a></h3>
-        <p class="card-body">腾讯云宣布自 <strong>2026 年 12 月 8 日 0 点</strong>起优化混元 3D 3.6 及纹理生成接口的积分档位，正式按标准、高清、8K 超清三档分辨率区分计费，加速 3D 多模态大模型在游戏资产、电商展示与工业设计中的精细化商业落地。</p>
+        <h3 class="card-title"><a href="https://www.minimax.io/blog/mflashkv-open" target="_blank" rel="noopener noreferrer">开源 MFlashKV 存储引擎：绕过 CPU 直连国产 NVMe SSD，KV 缓存成本骤降 99%</a></h3>
+        <p class="card-body">MiniMax 正式开源旗舰 M4 核心组件 <strong>MFlashKV</strong>：配合 MSA2 稀疏注意力提前两层预测所需 KV 块，经内核态模块（UDMA/RoCEv2）绕过文件系统直接异步读写 4 KiB 对齐 FP8 KV 块，让 GPU 与昇腾NPU用平价国产 SSD 替代昂贵 HBM。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">腾讯云官方公告、IT之家</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">12月8日生效节点，3D 内容生成开发者重点关注</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">MiniMax 官方博客、GitHub、StorageReview、r/LocalLLaMA</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">GitHub 3天斩获 2,371 ★ / 203 Forks，登 Reddit 与海外技术周刊</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://www.ithome.com/1/037/707.htm" target="_blank" rel="noopener noreferrer">查看公告报道 ↗</a>
+            <a class="src-link" href="https://www.minimax.io/blog/mflashkv-open" target="_blank" rel="noopener noreferrer">MiniMax 官博 ↗</a>
+            <a class="src-link" href="https://github.com/MiniMax-AI/MFlashKV" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card highlight-blue" data-search="阿里云 通义千问 AgentLoop 记忆库 经验库 AI Credits 12月7日">
+      <article class="news-card highlight-blue" data-search="阶跃星辰 STEPX Neo 微信 A2A 量子位 MEET2027">
         <div class="card-top">
-          <span class="cat-tag blue">阿里云 · 通义</span>
-          <span class="time-badge">2026-12-07 00:00 正式生效</span>
+          <span class="cat-tag blue">阶跃星辰 · MEET2027</span>
+          <span class="time-badge">2026-12-08 官宣 / 12-09 京城峰会</span>
         </div>
-        <h3 class="card-title"><a href="https://www.ithome.com/1/030/926.htm" target="_blank" rel="noopener noreferrer">AgentLoop 记忆库、经验库及优化任务 12 月 7 日起按 AI Credits 正式收费</a></h3>
-        <p class="card-body">阿里云官方公告，帮助智能体突破单次会话限制、实现跨会话记忆沉淀与经验复用的 <strong>AgentLoop</strong> 三项核心能力于 12 月 7 日 0 时起正式结束公测并按 AI Credits 实际消耗量计费，标志着国产 Agent 基础设施全面走向商业化计量。</p>
+        <h3 class="card-title"><a href="https://www.leiphone.com/category/industrynews/KbgPqacP88IniAfN.html" target="_blank" rel="noopener noreferrer">STEPX Neo 手机接入微信 A2A；量子位 MEET2027 大会今日在京启幕</a></h3>
+        <p class="card-body">阶跃终端 12 月 8 日宣布 AI 原生手机 <strong>STEPX Neo</strong> 正式支持<strong>微信 A2A 智能体协作协议</strong>，用户授权后可一句话唤醒“阶跃 Amoo”代发微信及音视频通话。今日（12 月 9 日）量子位 <strong>MEET2027 智能未来大会</strong>在京举办，发布《2026 年度 AI 十大趋势报告》与年度榜单。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">阿里云官方、IT之家、AIbase</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">国内企业级 Agent 记忆层首个大规模标准计费信号</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">雷峰网、36氪、量子位</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">国民级应用首次深度开放 A2A 协同；MEET2027 千人共议“交付时代”</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://www.ithome.com/1/030/926.htm" target="_blank" rel="noopener noreferrer">IT之家详情 ↗</a>
+            <a class="src-link" href="https://www.leiphone.com/category/industrynews/KbgPqacP88IniAfN.html" target="_blank" rel="noopener noreferrer">雷峰网报道 ↗</a>
+            <a class="src-link" href="https://m.36kr.com/p/4083727232625280" target="_blank" rel="noopener noreferrer">MEET2027 详讯 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card highlight-amber" data-search="MiniMax M4 2.74万亿 66B 激活 MSA2 MFlashKV">
+      <article class="news-card" data-search="通义千问 Qwen4 端侧 阿里云 国产算力">
         <div class="card-top">
-          <span class="cat-tag amber">MiniMax</span>
-          <span class="time-badge">2026-12月初披露</span>
+          <span class="cat-tag">阿里云 · 通义千问</span>
+          <span class="time-badge">2026-12月上旬持续演进</span>
         </div>
-        <h3 class="card-title"><a href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener noreferrer">旗舰 M4 披露 2.74 万亿参数与 80% 基础设施重构细节，原生适配非 N 卡</a></h3>
-        <p class="card-body">MiniMax 创始人闫俊杰披露旗舰 <strong>M4</strong>（总参数 2.74T、单 Token 激活 66B、1M 上下文）技术架构，团队过去一年通过 <strong>MSA2 与 MFlashKV</strong> 重构了 80% 的 AI 原生基础设施，重点强化长程编程、金融建模与 Computer Use 能力并高效兼容多元国产硬件。</p>
+        <h3 class="card-title"><a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener noreferrer">Qwen4 端侧多模态生态持续扩散，与国产算力平台达成“全栈首日咬合”</a></h3>
+        <p class="card-body">阿里开源的 <strong>Qwen4</strong> 系列（含 Qwen4-35B-A3B 等稀疏激活架构）原生支持百万级上下文及文本/图像/视频混合输入，实现与昇腾等国产算力集群零日同步适配；同期千问办公平台打通多模型协同与百炼 AgentLoop 商业化计费体系。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">MiniMax 官方博客、AIbase、VentureBeat</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">国产万亿级多模态开源权重重磅进展，海外开发者同步测评</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Hugging Face、中国经济网、阿里云</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">端侧开源与国产芯片全栈优化双线领跑开发者装机榜</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener noreferrer">MiniMax 博客 ↗</a>
-            <a class="src-link" href="https://www.aibase.com/zh/news/32726" target="_blank" rel="noopener noreferrer">AIbase 解读 ↗</a>
+            <a class="src-link" href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener noreferrer">Qwen4 发布博客 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card" data-search="智谱 GLM-5.4 Loop Transformer Arena 广义编码">
+      <article class="news-card highlight-amber" data-search="腾讯混元 Hy4 100万亿 混元3D 豆包 10万亿 多模型">
         <div class="card-top">
-          <span class="cat-tag">智谱 AI</span>
-          <span class="time-badge">2026-12月初发布与首秀</span>
+          <span class="cat-tag amber">腾讯混元 · 字节豆包</span>
+          <span class="time-badge">2026-12月初 ~ 12-08</span>
         </div>
-        <h3 class="card-title"><a href="https://docs.z.ai/guides/llm/glm-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4 采用“Loop Transformer”循环架构，Arena 前端与智能体表现亮眼</a></h3>
-        <p class="card-body">智谱新一代旗舰 <strong>GLM-5.4 (Max)</strong> 放弃单纯堆砌总参数，首次大规模采用循环执行核心层块的 <strong>Loop Transformer</strong> 架构实现双程深度推理，对标 2T–3T 级模型；补齐视觉多模态并主打“广义编码”，在 Arena 平台前端与 Agent 榜表现突出。</p>
+        <h3 class="card-title"><a href="https://tech.ifeng.com/c/8yX48NAaT2e" target="_blank" rel="noopener noreferrer">混元 Hy4 日调用破 100T Tokens、3D 启用三档计费；豆包办公接入多模型并冲刺更大基模</a></h3>
+        <p class="card-body"><strong>腾讯混元</strong> Hy4 系列单日调用破 100 万亿 Tokens，混元 3D 3.6 于 12 月 8 日正式施行标准/高清/8K 三档计费；<strong>字节豆包</strong>在将研发资源向 Seed 大规模基模倾斜的同时，“豆包工作”平台开放接入 Kimi、GLM 与 DeepSeek 等第三方模型。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Z.ai 官方文档、AIbase、IT之家</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Loop Transformer 新架构引发大模型效率派高度关注</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">凤凰网科技、虎嗅网、新浪财经</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">国内大厂从“闭门自研单打”转向“多模型工作台 + 精细计费”</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://docs.z.ai/guides/llm/glm-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4 文档 ↗</a>
+            <a class="src-link" href="https://tech.ifeng.com/c/8yX48NAaT2e" target="_blank" rel="noopener noreferrer">混元 100T 报道 ↗</a>
+            <a class="src-link" href="https://www.huxiu.com/article/4911548.html" target="_blank" rel="noopener noreferrer">虎嗅析豆包 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card" data-search="中国电信 星辰大模型 Xing4.1-Preview 285B 国产算力 量子位">
+      <article class="news-card" data-search="DeepSeek 具身智能 机器人 百度文心 Unlimited SVG">
         <div class="card-top">
-          <span class="cat-tag">中国电信 · 量子位实测</span>
-          <span class="time-badge">2026-12月初发布</span>
+          <span class="cat-tag">DeepSeek · 百度文心</span>
+          <span class="time-badge">2026-12月上旬</span>
         </div>
-        <h3 class="card-title"><a href="https://www.qbitai.com/2026/12/515753.html" target="_blank" rel="noopener noreferrer">全栈国产算力 285B 星辰大模型 Xing4.1-Preview 正式发布并开放体验</a></h3>
-        <p class="card-body">中国电信正式推出基于全国产算力训练的 285B 参数星辰大模型 <strong>Xing4.1-Preview</strong>，向开发者开放大额免费 Token 额度，覆盖复杂推理、代码工程、通信网络运维与企业经营分析等 7 大实测场景。</p>
+        <h3 class="card-title"><a href="https://ai.zol.com.cn/1281/12817305.html" target="_blank" rel="noopener noreferrer">DeepSeek 加码具身智能产业投资；百度文心开源 Unlimited SVG 矢量重绘走红</a></h3>
+        <p class="card-body"><strong>DeepSeek</strong> 12 月初通过股权投资等动作加紧布局具身智能与机器人赛道，同时谨慎评估极高阶推理模型的参数开放边界；<strong>百度文心</strong>多模态团队开源的 <strong>Unlimited SVG</strong> 可将照片、户型图精准重绘为可编辑矢量图形，千帆平台同步力推“智能组织”企业应用落地。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">量子位（QbitAI）、中国电信</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">量子位重点实测报道，国产算力集群全链路训练标杆</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">中关村在线、联合早报、百度智能云</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">物理 AI 产业链投资升温，工程级设计重绘工具获开发者好评</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://www.qbitai.com/2026/12/515753.html" target="_blank" rel="noopener noreferrer">量子位实测 ↗</a>
+            <a class="src-link" href="https://ai.zol.com.cn/1281/12817305.html" target="_blank" rel="noopener noreferrer">DeepSeek 动向 ↗</a>
+            <a class="src-link" href="https://molihua.org/zonghe-3143/" target="_blank" rel="noopener noreferrer">百度 SVG 开源 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card" data-search="DeepSeek Kimi 豆包 阶跃星辰 具身智能 MEET2027 量子位">
+      <article class="news-card" data-search="智谱 GLM-5.4 国家超算互联网 Kimi K3.1 Pro 江苏备案">
         <div class="card-top">
-          <span class="cat-tag">DeepSeek · Kimi · 豆包 · MEET2027</span>
-          <span class="time-badge">2026-12-07~08</span>
+          <span class="cat-tag">智谱 · Kimi · 地方合规</span>
+          <span class="time-badge">2026-12月初 ~ 12-09</span>
         </div>
-        <h3 class="card-title"><a href="https://www.qbitai.com/2026/12/515731.html" target="_blank" rel="noopener noreferrer">基模厂商齐聚具身智能；Kimi/DeepSeek 稳居调用主力；MEET2027 明日启幕</a></h3>
-        <p class="card-body"><strong>DeepSeek</strong> V4/Flash 凭借高性价比推理稳居开发者调用主力；<strong>Kimi K3/K3.1 Pro</strong> 稳固在 Arena 第二梯队；<strong>豆包</strong>继续领跑 C 端日活。同时阶跃星辰等密集招募具身智能人才，“基模四小龙”全面进军物理 AI；量子位 <strong>MEET2027 智能未来大会</strong>将于 12 月 9 日在北京召开。</p>
+        <h3 class="card-title"><a href="https://baby.ifeng.com/c/8yYjPJW3oHX" target="_blank" rel="noopener noreferrer">智谱 GLM-5.4 登陆国家超算互联网；Kimi 稳居长文本主力；江苏备案大模型达 129 款</a></h3>
+        <p class="card-body">采用 Loop Transformer 架构的<strong>智谱 GLM-5.4</strong> 已正式上线国家超算互联网供企业一键调用；<strong>Kimi K3.1 Pro</strong> 稳居 OpenRouter 及各大办公平台长文本与深度研究主力；12 月 8–9 日江苏网信再批新一批大模型备案（累计达 129 款），工业互联网融合加速。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">量子位、网易科技、IT之家、智源社区</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">12月上旬国内 AI 产业向“交付系统 + 具身智能”转折缩影</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">凤凰网、人民网江苏、Z.ai</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">国家级算力调度网络与地方产业模型备案协同提速</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://www.qbitai.com/2026/12/515731.html" target="_blank" rel="noopener noreferrer">MEET2027 议程 ↗</a>
-            <a class="src-link" href="https://m.163.com/tech/article/LDIUANGI05319LDA.html" target="_blank" rel="noopener noreferrer">具身动态 ↗</a>
+            <a class="src-link" href="https://baby.ifeng.com/c/8yYjPJW3oHX" target="_blank" rel="noopener noreferrer">GLM-5.4 上线超算 ↗</a>
+            <a class="src-link" href="http://js.people.com.cn/n2/2026/1209/c358232-41773627.html" target="_blank" rel="noopener noreferrer">人民网备案报道 ↗</a>
           </div>
         </div>
       </article>
@@ -1023,86 +1048,92 @@
   <!-- PANEL 4: AGENTS & OSS -->
   <div class="panel" id="panel-agents">
     <div class="section-heading">
-      <h2>🤖 AI Agent 技术突破与热门开源项目全览</h2>
-      <span class="section-note">全部 Stars 与更新时间均经 GitHub API 实时校验（2026-12-08）</span>
+      <h2>🤖 AI Agent 技术突破与 GitHub Trending 全览</h2>
+      <span class="section-note">全部 Stars、Forks 与推送日期均经 GitHub API 实时校验（2026-12-09 09:01 CST）</span>
     </div>
 
     <div class="oss-table-wrap">
       <table class="oss-table">
         <thead>
           <tr>
-            <th style="width: 23%;">项目 / 仓库（点击直达）</th>
+            <th style="width: 24%;">项目 / 仓库（点击直达）</th>
             <th style="width: 15%;">创建 / 最近更新</th>
-            <th style="width: 16%;">实时热度 / 排名</th>
-            <th style="width: 15%;">主要来源</th>
+            <th style="width: 16%;">实时热度 / 榜单</th>
+            <th style="width: 14%;">主要来源</th>
             <th style="width: 31%;">核心定位与亮点</th>
           </tr>
         </thead>
         <tbody>
           <tr data-search="morluto/rea REA 逆向工程 MCP">
             <td class="mono"><a class="oss-repo-link" href="https://github.com/morluto/rea" target="_blank" rel="noopener noreferrer">morluto/rea ↗</a><br><span style="font-size:11px;color:var(--muted)">Reverse Engineer Anything</span></td>
-            <td class="mono">2026-04-14 创建<br>12-08 活跃更新</td>
-            <td class="heat-val">492,550 ★<br><span style="font-size:11px;color:var(--muted)">118.8k Forks</span></td>
+            <td class="mono">2026-04-14 创建<br>12-09 活跃更新</td>
+            <td class="heat-val">493,720 ★<br><span style="font-size:11px;color:var(--muted)">118.9k Forks</span></td>
             <td>GitHub · Trendshift</td>
-            <td>开源逆向工程 MCP 工具链，让编程 Agent 直连 Hopper/Ghidra/IDA 无源码分析二进制与 App 行为。</td>
+            <td>开源逆向工程 MCP 工具链，让编程 Agent 直连二进制与 App 行为分析，单日再涨 1,170+ ★。</td>
           </tr>
           <tr data-search="openclaw/openclaw OpenClaw 个人助手 本地网关">
             <td class="mono"><a class="oss-repo-link" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer">openclaw/openclaw ↗</a></td>
-            <td class="mono">2025-11-24 创建<br>12-08 活跃更新</td>
-            <td class="heat-val">395,815 ★<br><span style="font-size:11px;color:var(--muted)">83.1k Forks</span></td>
+            <td class="mono">2025-11-24 创建<br>12-09 活跃更新</td>
+            <td class="heat-val">395,874 ★<br><span style="font-size:11px;color:var(--muted)">83.1k Forks</span></td>
             <td>GitHub · Star-History</td>
-            <td>本地优先个人 AI 助手网关，安全接管跨平台消息网关、本地 Shell、浏览器与自定义 Skills。</td>
+            <td>跨系统本地优先个人 AI 助手网关，安全接管消息渠道、Shell 终端、浏览器与自定义 Skills。</td>
           </tr>
           <tr data-search="obra/superpowers SKILL.md TDD Claude Code">
             <td class="mono"><a class="oss-repo-link" href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">obra/superpowers ↗</a></td>
             <td class="mono">2025-10-09 创建<br>12-08 活跃更新</td>
-            <td class="heat-val">334,465 ★<br><span style="font-size:11px;color:var(--muted)">29.9k Forks</span></td>
+            <td class="heat-val">335,036 ★<br><span style="font-size:11px;color:var(--muted)">29.9k Forks</span></td>
             <td>GitHub · Star-History</td>
-            <td>Agent 工程化技能框架，强制编程 Agent 执行 Spec 驱动设计、TDD 测试与系统化排障流程。</td>
+            <td>Agent 工程化技能框架，用标准 SKILL.md 约束编程 Agent 遵守 Spec 设计、TDD 测试与验证规范。</td>
           </tr>
-          <tr data-search="stablyai/orca Orca Worktree 多Agent">
-            <td class="mono"><a class="oss-repo-link" href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">stablyai/orca ↗</a></td>
-            <td class="mono">2026-03-17 创建<br>12-08 活跃更新</td>
-            <td class="heat-val">163,286 ★<br><span style="font-size:11px;color:var(--muted)">10.5k Forks</span></td>
-            <td>GitHub · Daily.dev</td>
-            <td>MIT 开源多 Agent 协同工作台，统一调度 Claude Code/Codex 舰队并自动隔离 Git Worktree。</td>
-          </tr>
-          <tr data-search="langgenius/dify browser-use 工作流 浏览器Agent">
+          <tr data-search="stablyai/orca ruvnet/ruflo Orca Ruflo 多Agent">
             <td class="mono">
-              <a class="oss-repo-link" href="https://github.com/langgenius/dify" target="_blank" rel="noopener noreferrer">langgenius/dify ↗</a><br>
-              <a class="oss-repo-link" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">browser-use ↗</a>
+              <a class="oss-repo-link" href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">stablyai/orca ↗</a><br>
+              <a class="oss-repo-link" href="https://github.com/ruvnet/ruflo" target="_blank" rel="noopener noreferrer">ruvnet/ruflo ↗</a>
             </td>
-            <td class="mono">Dify: 12-08 更新<br>Browser-Use: 12-07</td>
-            <td class="heat-val">162,598 ★ (Dify)<br>122,984 ★ (BU)</td>
-            <td>GitHub Trending</td>
-            <td>企业生产级 Agentic 工作流与 RAG 编排底座（Dify），以及最主流的开源浏览器控制基础设施（Browser-Use）。</td>
+            <td class="mono">Orca: 12-09 更新<br>Ruflo: 12-08 更新</td>
+            <td class="heat-val">166,471 ★ (Orca)<br>83,409 ★ (Ruflo)</td>
+            <td>GitHub Trending Daily</td>
+            <td>多 Agent 舰队与蜂群编排代表：Orca 一键托管 Claude Code/Codex/Grok 订阅；Ruflo 主打自主协作蜂群 harness。</td>
           </tr>
-          <tr data-search="elementalsouls/Claude-BugHunter mem0ai/mem0 记忆 安全">
+          <tr data-search="VoltAgent/awesome-design-md thesysdev/openui DESIGN.md Generative UI">
             <td class="mono">
-              <a class="oss-repo-link" href="https://github.com/mem0ai/mem0" target="_blank" rel="noopener noreferrer">mem0ai/mem0 ↗</a><br>
-              <a class="oss-repo-link" href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener noreferrer">Claude-BugHunter ↗</a>
+              <a class="oss-repo-link" href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">awesome-design-md ↗</a><br>
+              <a class="oss-repo-link" href="https://github.com/thesysdev/openui" target="_blank" rel="noopener noreferrer">thesysdev/openui ↗</a>
             </td>
-            <td class="mono">Mem0: 12-04 更新<br>BugHunter: 12-07</td>
-            <td class="heat-val">70,181 ★ (Mem0)<br>36,350 ★ (BugHunter)</td>
-            <td>GitHub · 社区热榜</td>
-            <td>跨会话 Agent 持久记忆层 Mem0；以及包含 85 个安全红队/漏洞挖掘技能包的 Claude Code 技能集。</td>
+            <td class="mono">DesignMD: 12-06<br>OpenUI: 12-08 更新</td>
+            <td class="heat-val">137,540 ★ (DesignMD)<br>21,551 ★ (OpenUI)</td>
+            <td>GitHub Trending Daily</td>
+            <td>前端设计自动化爆发：awesome-design-md 沉淀顶级品牌 DESIGN.md 规范供 Agent 直读；OpenUI 推进生成式界面开放标准。</td>
           </tr>
-          <tr data-search="jackwener/OpenCLI 浏览器自动化 Chrome CLI">
-            <td class="mono"><a class="oss-repo-link" href="https://github.com/jackwener/OpenCLI" target="_blank" rel="noopener noreferrer">jackwener/OpenCLI ↗</a></td>
-            <td class="mono">2026-03-14 创建<br>12-07 活跃更新</td>
-            <td class="heat-val">32,200 ★<br><span style="font-size:11px;color:var(--muted)">GitHub 本周热榜</span></td>
-            <td>GitHub · ExplainX</td>
-            <td>将 Reddit/HN/X/B 站等网站封装为命令行工具，让 AI Agent 直接复用用户已登录的 Chrome 会话操作网页。</td>
+          <tr data-search="ChromeDevTools/chrome-devtools-mcp jackwener/OpenCLI 浏览器自动化">
+            <td class="mono">
+              <a class="oss-repo-link" href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener noreferrer">chrome-devtools-mcp ↗</a><br>
+              <a class="oss-repo-link" href="https://github.com/jackwener/OpenCLI" target="_blank" rel="noopener noreferrer">jackwener/OpenCLI ↗</a>
+            </td>
+            <td class="mono">DevTools: 12-08 更新<br>OpenCLI: 12-08 更新</td>
+            <td class="heat-val">62,249 ★ (DevTools)<br>32,771 ★ (OpenCLI)</td>
+            <td>GitHub Trending #1</td>
+            <td>官方 Chrome DevTools MCP 让编程 Agent 实时调试浏览器；OpenCLI 把任意网站封装成复用已登录 Chrome 的命令行工具。</td>
           </tr>
-          <tr data-search="wrong-nebula/sculta forma Rust 3D MCP datawhalechina/how-agentic">
+          <tr data-search="Niko1221/Strata magnitudedev/magnitude 本地推理 MoE GPU RAM SSD">
+            <td class="mono">
+              <a class="oss-repo-link" href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener noreferrer">Niko1221/Strata ↗</a><br>
+              <a class="oss-repo-link" href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener noreferrer">magnitude ↗</a>
+            </td>
+            <td class="mono">Strata: 12-08 更新<br>Magnitude: 12-09</td>
+            <td class="heat-val">57,786 ★ (Strata)<br>13,096 ★ (Magnitude)</td>
+            <td>GitHub Trending Daily</td>
+            <td>消费级硬件跑大模型双雄：Strata 一键在游戏 PC 跑 125B MoE；Magnitude 跨 GPU/内存/SSD 混合分层推理引擎。</td>
+          </tr>
+          <tr data-search="wrong-nebula/sculta BitterSecurity/Decepticon MiniMax-AI/MFlashKV">
             <td class="mono">
               <a class="oss-repo-link" href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener noreferrer">wrong-nebula/sculta ↗</a><br>
-              <a class="oss-repo-link" href="https://github.com/datawhalechina/how-agentic" target="_blank" rel="noopener noreferrer">how-agentic ↗</a>
+              <a class="oss-repo-link" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener noreferrer">Decepticon ↗</a> · <a class="oss-repo-link" href="https://github.com/MiniMax-AI/MFlashKV" target="_blank" rel="noopener noreferrer">MFlashKV ↗</a>
             </td>
-            <td class="mono">Sculta: 12-02 建仓 (12-07 v0.4.6)<br>how-agentic: 12-04</td>
-            <td class="heat-val">12,739 ★ (Sculta)<br>795 ★ (+358/日)</td>
-            <td>GitHub · Trendshift</td>
-            <td>Sculta（原 Forma）用 1.2MB 纯 Rust 重写无头 Blender 与 MCP 服务端；Datawhale 新开源《从零开始设计智能体》手册。</td>
+            <td class="mono">Sculta: 12-08 更新<br>Decepticon: 12-08<br>MFlashKV: 12-05 创建</td>
+            <td class="heat-val">13,994 ★ (Sculta)<br>9,218 ★ (Decepticon)<br>2,371 ★ (MFlashKV)</td>
+            <td>GitHub Trending Daily</td>
+            <td>纯 Rust 3D MCP 引擎 Sculta；红队自主渗透智能体 Decepticon（日榜黑马）；MiniMax 开源直连 NVMe SSD 的 MFlashKV。</td>
           </tr>
         </tbody>
       </table>
@@ -1112,75 +1143,74 @@
   <!-- PANEL 5: SOCIAL & FORUMS -->
   <div class="panel" id="panel-social">
     <div class="section-heading">
-      <h2>💬 极客社区与社媒舆论风向（HN · Reddit · X · 中文科技媒体）</h2>
-      <span class="section-note">2026年12月7日–8日一线社区真实共识与数据</span>
+      <h2>💬 极客社区与社媒舆论风向（HN · Reddit · LessWrong · 媒体）</h2>
+      <span class="section-note">2026年12月8日–9日一线社区真实共识与数据</span>
     </div>
     <div class="news-grid">
-      <article class="news-card featured" data-search="Hacker News NSA 密码学 OpenAI Anthropic 评论">
+      <article class="news-card highlight-blue" data-search="Donald Knuth Claude TAOCP Richard Sutton 图灵奖 清华">
         <div class="card-top">
-          <span class="cat-tag red">Hacker News 霸榜</span>
-          <span class="time-badge">2026-12-05~07 持续置顶</span>
+          <span class="cat-tag blue">HN 哲学与学术顶流</span>
+          <span class="time-badge">2026-12-08~09 持续高热</span>
         </div>
-        <h3 class="card-title"><a href="https://news.ycombinator.com/item?id=50787397" target="_blank" rel="noopener noreferrer">NSA 拟限制 AI 密码学研究与 PQC 联合声明引爆 HN 密码学大辩论</a></h3>
-        <p class="card-body">围绕“大模型是否发现非指数级离散对数攻击路径”与 NSA 介入管制，HN 社区连续两日高强度争论：安全工程师普遍认为 PQC 迁移虽势在必行，但对大厂联合声明中“不披露具体数学细节却推动闭门审查”提出透明性质疑。</p>
+        <h3 class="card-title"><a href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank" rel="noopener noreferrer">Knuth《Claude 与 TAOCP》获 635 分；图灵奖得主 Sutton 在清华批大模型“非真智能”</a></h3>
+        <p class="card-body">高德纳圣诞演讲称赞 Claude 能纠正《计算机程序设计艺术》错漏并推进未解数学猜想，引发对 AI 科研拐点的惊叹（HN 635★ / 468 评）；而强化学习之父 <strong>Richard Sutton</strong> 清华演讲却泼出冷水，直言静态预训练大模型只是“学完的机器”，未来属于流式强化学习。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Hacker News (news.ycombinator.com)</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">联合声明贴 1,248 Points / 831 Comments · NSA 限制贴 472 Points / 489 Comments</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">LessWrong、Hacker News、快科技、机器之心</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">两代图灵奖泰斗在圣诞季隔空呈现“能力惊叹 vs 架构反思”对照</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://news.ycombinator.com/item?id=50775641" target="_blank" rel="noopener noreferrer">声明主贴 (1248★) ↗</a>
-            <a class="src-link" href="https://news.ycombinator.com/item?id=50787397" target="_blank" rel="noopener noreferrer">NSA 限制贴 (472★) ↗</a>
+            <a class="src-link" href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank" rel="noopener noreferrer">Knuth 讨论 ↗</a>
+            <a class="src-link" href="https://news.mydrivers.com/1/1171/1171785.htm" target="_blank" rel="noopener noreferrer">Sutton 清华演讲 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card highlight-blue" data-search="Hacker News Vibecoding Claude Token Bug Report Lean 证明 AI Skill">
+      <article class="news-card highlight-green" data-search="Show HN Lichen Leftoff Claude Code 无状态 记忆">
         <div class="card-top">
-          <span class="cat-tag blue">HN 首页热榜 (12-07~08)</span>
-          <span class="time-badge">2026-12-07~08 实时热点</span>
+          <span class="cat-tag green">Show HN 与工程辩论</span>
+          <span class="time-badge">2026-12-08 发布与发酵</span>
         </div>
-        <h3 class="card-title"><a href="https://fig.blue/posts/they-are-vibecoding-in-the-field/" target="_blank" rel="noopener noreferrer">一线开发者热议“现场 Vibecoding”、Claude 烧用户 Token 报 Bug 与 AI 神秘 Lean 证明</a></h3>
-        <p class="card-body">12 月 7–8 日 HN 首页多帖齐爆：《They are vibecoding in the field》（427 分）聚焦传统行业现场用 AI 写代码；网友吐槽 Claude 用用户自费 Token 生成反馈报告（577 分）；数学家 Bhargav Bhatt 发文讨论“奇点消解的匿名 Lean 形式化证明”（486 分 / 340 评）；Ask HN 热议“AI 时代技能是否失效”。</p>
+        <h3 class="card-title"><a href="https://emergent.sh/news/lichen-shows-which-claude-code-agent-waiting" target="_blank" rel="noopener noreferrer">Show HN 上新 Lichen 与 Leftoff 治多 Agent 疲劳；HN 热议“无状态优于过度记忆”</a></h3>
+        <p class="card-body">12 月 8 日 Show HN 推出多会话看板 <strong>Lichen</strong>（实时标注哪个 Claude Code 实例卡在权限确认）及轻量仓库笔记工具 <strong>Leftoff</strong>。同时一篇关于无状态 Agent 的讨论贴走红：一线工程师认为把冗余历史硬塞进向量记忆反而会污染代码上下文、诱发旧 API 幻觉。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Hacker News (fig.blue / IAS / Ask HN)</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">多帖高赞：Claude Token (577★) · Lean 证明 (486★) · Vibecoding (427★)</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Hacker News、Emergent News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">直击多开编程 Agent 痛点，Show HN 与记忆架构辩论同步走热</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://fig.blue/posts/they-are-vibecoding-in-the-field/" target="_blank" rel="noopener noreferrer">Vibecoding (427★) ↗</a>
-            <a class="src-link" href="https://news.ycombinator.com/item?id=50788769" target="_blank" rel="noopener noreferrer">Claude 讨论 (577★) ↗</a>
-            <a class="src-link" href="https://www.math.ias.edu/~bhatt/resolutions/index.html" target="_blank" rel="noopener noreferrer">Lean 证明 (486★) ↗</a>
+            <a class="src-link" href="https://emergent.sh/news/lichen-shows-which-claude-code-agent-waiting" target="_blank" rel="noopener noreferrer">Lichen 报道 ↗</a>
+            <a class="src-link" href="https://emergent.sh/news/leftoff-gives-claude-code-cursor-repo-notes" target="_blank" rel="noopener noreferrer">Leftoff 报道 ↗</a>
+            <a class="src-link" href="https://news.ycombinator.com/item?id=50779419" target="_blank" rel="noopener noreferrer">HN 记忆争论 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card highlight-amber" data-search="Reddit LocalLLaMA singularity 本地大模型 推理扩展 架构">
+      <article class="news-card highlight-amber" data-search="Reddit LocalLLaMA selfhosted 本地大模型 Agent">
         <div class="card-top">
-          <span class="cat-tag amber">Reddit 社区</span>
-          <span class="time-badge">2026-12月初热帖</span>
+          <span class="cat-tag amber">Reddit · 开源博客</span>
+          <span class="time-badge">2026-12-07~09 热议</span>
         </div>
-        <h3 class="card-title"><a href="https://www.reddit.com/r/LocalLLaMA/comments/1re5qdy/is_2026_the_year_local_ai_becomes_the_default_not/" target="_blank" rel="noopener noreferrer">4B–32B 开源模型成“默认首选”；r/singularity 探讨推理扩展边际递减</a></h3>
-        <p class="card-body"><code>r/LocalLLaMA</code> 普遍达成共识：4B–32B 小模型配合 GGUF/MLX 与提示词缓存，在 16GB 显存上已足以胜任大多数日常自动化，不再只是“备选妥协”；<code>r/singularity</code> 则复盘 2017–2026 演进，认为纯推理时间扩展（Inference Scaling）正遇边际递减，亟需新架构突破。</p>
+        <h3 class="card-title"><a href="https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/" target="_blank" rel="noopener noreferrer">HN 235 分热议《本地 LLM 开发真来了吗？》；Reddit 盘点轻量本地 Agent 栈</a></h3>
+        <p class="card-body">长文《Local LLM development is here?》获 HN 235 分 / 261 条评论，实测指出结合结构化 JSON 语法约束与提示词缓存，本地小模型已能在代码与工具调用中替代部分云端调用；<code>r/LocalLLaMA</code> 与 <code>r/selfhosted</code> 亦同步热议 MiniMax MFlashKV 与 Strata 的混合内存方案。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Reddit r/LocalLLaMA、r/singularity</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">开源本地部署派与前沿架构派年底深度总结焦点</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Hacker News (blog.klabbet.com)、Reddit r/selfhosted</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 235 Points / 261 Comments，本地化部署派年终实操总结</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://www.reddit.com/r/LocalLLaMA/comments/1re5qdy/is_2026_the_year_local_ai_becomes_the_default_not/" target="_blank" rel="noopener noreferrer">r/LocalLLaMA ↗</a>
-            <a class="src-link" href="https://www.reddit.com/r/singularity/comments/1yf3ucf/ai_from_2017_to_2026_theres_a_whole/" target="_blank" rel="noopener noreferrer">r/singularity ↗</a>
+            <a class="src-link" href="https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/" target="_blank" rel="noopener noreferrer">HN 原文 (235★) ↗</a>
+            <a class="src-link" href="https://www.reddit.com/r/selfhosted/comments/1xb6hmh/top_10_ai_agents_for_small_local_llms_in_2026/" target="_blank" rel="noopener noreferrer">Reddit 热帖 ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card" data-search="X Twitter 36氪 IT之家 openvela 端侧硬件 具身智能">
+      <article class="news-card featured" data-search="洛杉矶 纽约 学区 Google AI Overview 教育 Anything 关停">
         <div class="card-top">
-          <span class="cat-tag">X 平台 &amp; 中文媒</span>
-          <span class="time-badge">2026-12-07~08</span>
+          <span class="cat-tag red">社会争议与行业洗牌</span>
+          <span class="time-badge">2026-12-08 披露</span>
         </div>
-        <h3 class="card-title"><a href="https://www.ithome.com/1/038/004.htm" target="_blank" rel="noopener noreferrer">X 热议“可互操作上下文”边界；国内聚焦 openvela 端侧 AI 硬件与密码安全反思</a></h3>
-        <p class="card-body">X 上开发者普遍肯定 Interoperable Context 打破技能锁定，但也指出“聊天历史与记忆仍被巨头保留”是生态博弈核心；国内 36氪、IT之家聚焦 2026 通明湖论坛发布的 <strong>openvela</strong> 开源 AI 硬件生态（已验证 1.8 亿台设备）及大模型密码学虚惊背后的安全边界。</p>
+        <h3 class="card-title"><a href="https://mlq.ai/news/nyc-and-la-schools-switch-off-googles-ai-search-tools-in-a-standoff/" target="_blank" rel="noopener noreferrer">洛杉矶与纽约公立学区禁用 Google AI Overview；Vibe Coding 平台 Anything 关停托管</a></h3>
+        <p class="card-body">全美两大公立学区（LAUSD 与 NYC）在学生设备上强行关闭谷歌 AI 搜索摘要，警告若无法彻底关闭强制 AI 概览或考虑停用谷歌套件以防学生“认知外包”。另一边，曾主打 Vibe Coding 的应用生成平台 <strong>Anything</strong> 宣布收缩关停，托管应用将于明年 1 月 4 日下线。</p>
         <div class="meta-footer">
-          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">X (Twitter)、36氪、IT之家</span></div>
-          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">海内外端侧生态与协议标准周末持续传播</span></div>
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">MLQ.ai、Akron Legal News、Techmeme / Digg</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">校园“反强制 AI”冲突升级 + Vibe Coding 初创洗牌信号</span></div>
           <div class="card-actions">
-            <a class="src-link" href="https://www.ithome.com/1/038/004.htm" target="_blank" rel="noopener noreferrer">IT之家报道 ↗</a>
-            <a class="src-link" href="https://m.36kr.com/p/4098763075667207" target="_blank" rel="noopener noreferrer">36氪分析 ↗</a>
+            <a class="src-link" href="https://mlq.ai/news/nyc-and-la-schools-switch-off-googles-ai-search-tools-in-a-standoff/" target="_blank" rel="noopener noreferrer">学区僵局报道 ↗</a>
           </div>
         </div>
       </article>
