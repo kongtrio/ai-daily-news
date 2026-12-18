@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 每日全网情报汇总 · 2026-12-18</title>
+<style>
+  :root[data-theme="light"] {
+    --bg: #f6f8fb;
+    --fg: #475569;
+    --fg-strong: #0f172a;
+    --muted: #64748b;
+    --card: #ffffff;
+    --card-hover: #fcfdff;
+    --secondary: #f1f5f9;
+    --border: #e2e8f0;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-hover: 0 8px 20px rgba(15, 23, 42, 0.06);
+    --primary: #2563eb;
+    --primary-fg: #ffffff;
+    --accent: #1d4ed8;
+    --accent-surface: #eff6ff;
+    --destructive: #dc2626;
+    --destructive-surface: #fef2f2;
+    --warning: #b45309;
+    --warning-surface: #fffbeb;
+    --success: #15803d;
+    --success-surface: #f0fdf4;
+    --info: #2563eb;
+    --chart-1: #2563eb;
+    --chart-2: #059669;
+    --chart-3: #d97706;
+    --chart-4: #7c3aed;
+    --chart-5: #db2777;
+    --radius: 12px;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b0d12;
+    --fg: #cbd5e1;
+    --fg-strong: #f8fafc;
+    --muted: #94a3b8;
+    --card: #13161f;
+    --card-hover: #171b26;
+    --secondary: #1e293b;
+    --border: rgba(148, 163, 184, 0.16);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.35);
+    --primary: #3b82f6;
+    --primary-fg: #ffffff;
+    --accent: #60a5fa;
+    --accent-surface: rgba(59, 130, 246, 0.14);
+    --destructive: #f87171;
+    --destructive-surface: rgba(239, 68, 68, 0.14);
+    --warning: #fbbf24;
+    --warning-surface: rgba(245, 158, 11, 0.14);
+    --success: #4ade80;
+    --success-surface: rgba(34, 197, 94, 0.14);
+    --info: #3b82f6;
+    --chart-1: #3b82f6;
+    --chart-2: #10b981;
+    --chart-3: #f59e0b;
+    --chart-4: #8b5cf6;
+    --chart-5: #ec4899;
+    --radius: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 22px 20px 56px;
+  }
+
+  /* Top Nav */
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-link {
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--fg-strong);
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover { border-color: var(--primary); color: var(--accent); }
+  .nav-link.active-day {
+    background: var(--accent-surface);
+    color: var(--accent);
+    border-color: transparent;
+  }
+  .theme-btn {
+    appearance: none;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--fg-strong);
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .theme-btn:hover { border-color: var(--primary); color: var(--accent); }
+
+  /* Masthead */
+  .masthead {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .masthead-title {
+    margin: 0 0 4px 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--fg-strong);
+    letter-spacing: -0.01em;
+  }
+  .masthead-sub {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--success-surface);
+    color: var(--success);
+  }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+  }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 760px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+    letter-spacing: 0.03em;
+  }
+  .kpi-value {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--fg-strong);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: nowrap;
+  }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Controls Bar */
+  .controls-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--fg);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .tab-btn:hover { background: var(--secondary); color: var(--fg-strong); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: var(--primary-fg);
+  }
+  .search-input {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    color: var(--fg-strong);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 12px;
+    width: 245px;
+    outline: none;
+    font-family: inherit;
+  }
+  .search-input:focus {
+    background: var(--card);
+    border-color: var(--primary);
+  }
+  @media (max-width: 760px) {
+    .search-input { width: 100%; }
+  }
+
+  /* Panels */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 2px 0 12px 2px;
+  }
+  .section-heading h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--fg-strong);
+  }
+  .section-note {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* News Grid & Cards */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 720px) {
+    .news-grid { grid-template-columns: 1fr; }
+  }
+
+  .news-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .news-card:hover {
+    background: var(--card-hover);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+  }
+  .news-card.featured { border-top: 3px solid var(--destructive); }
+  .news-card.highlight-blue { border-top: 3px solid var(--info); }
+  .news-card.highlight-amber { border-top: 3px solid var(--warning); }
+  .news-card.highlight-green { border-top: 3px solid var(--success); }
+
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .cat-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--secondary);
+    color: var(--fg-strong);
+  }
+  .cat-tag.red { background: var(--destructive-surface); color: var(--destructive); }
+  .cat-tag.amber { background: var(--warning-surface); color: var(--warning); }
+  .cat-tag.blue { background: var(--accent-surface); color: var(--accent); }
+  .cat-tag.green { background: var(--success-surface); color: var(--success); }
+  .time-badge {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .card-title a {
+    color: var(--fg-strong);
+    text-decoration: none;
+  }
+  .card-title a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .card-body {
+    margin: 0;
+    font-size: 13.2px;
+    color: var(--fg);
+    line-height: 1.65;
+  }
+  .card-body strong { color: var(--fg-strong); font-weight: 600; }
+  .card-body code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    background: var(--secondary);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--fg-strong);
+  }
+
+  .meta-footer {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 11.8px;
+  }
+  .meta-row { display: flex; align-items: baseline; gap: 6px; }
+  .meta-key { flex-shrink: 0; font-weight: 600; color: var(--muted); }
+  .meta-val { color: var(--fg); }
+  .heat-val { color: var(--warning); font-weight: 600; }
+  .card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .src-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-surface);
+    padding: 4px 10px;
+    border-radius: 6px;
+    transition: opacity 0.15s ease;
+  }
+  .src-link:hover { opacity: 0.85; }
+
+  /* Chart Box */
+  .chart-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chart-title { font-size: 14.5px; font-weight: 700; color: var(--fg-strong); margin: 0; }
+  .chart-sub { font-size: 11.5px; color: var(--muted); }
+  .chart-fixed {
+    height: 196px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 280px 1fr 130px;
+    align-items: center;
+    gap: 12px;
+    font-size: 12.5px;
+  }
+  @media (max-width: 640px) {
+    .bar-row { grid-template-columns: 155px 1fr 92px; font-size: 11px; }
+  }
+  .bar-name a {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 600;
+    color: var(--fg-strong);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
+  .bar-name a:hover { color: var(--accent); text-decoration: underline; }
+  .bar-track {
+    height: 11px;
+    border-radius: 999px;
+    background: var(--secondary);
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .bar-num {
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700;
+    color: var(--fg-strong);
+  }
+
+  /* Compact Table for OSS */
+  .oss-table-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+    overflow-x: auto;
+  }
+  table.oss-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.8px;
+  }
+  table.oss-table th {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 11.5px;
+    background: var(--secondary);
+  }
+  table.oss-table td {
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--fg);
+  }
+  table.oss-table tr:last-child td { border-bottom: none; }
+  .oss-repo-link {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .oss-repo-link:hover { text-decoration: underline; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  .empty-state {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .footer-note {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer-note a { color: var(--accent); text-decoration: none; }
+  .footer-note a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Site Nav -->
+  <nav class="site-nav">
+    <div class="nav-links">
+      <a class="nav-link" href="../">🏠 全部往期归档</a>
+      <a class="nav-link" href="../today/">⚡ 今日最新 (/today)</a>
+      <span class="nav-link active-day">📅 期数：2026-12-18</span>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button">🌙 切换深色</button>
+  </nav>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div>
+      <h1 class="masthead-title">AI 每日全网情报日报</h1>
+      <p class="masthead-sub">覆盖：Mistral 5 / Anthropic Claude / Meta Muse / OpenCode v2.6 / 月之暗面 K3・无问芯穹 EvoInf・智源 OCDDE / GitHub 高增速新仓 &amp; Trendshift / HN・Reddit</p>
+    </div>
+    <span class="live-pill"><span class="live-dot"></span>2026-12-18 汇总 · 所有卡片支持直达原文/源码</span>
+  </header>
+
+  <!-- KPI Summary -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Mistral 5 开源双雄</div>
+      <div class="kpi-value">422B / 95.2B</div>
+      <div class="kpi-sub">Flash 24B 激活 · Nano 单卡可跑 · HN 910★</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">海外语音与端侧爆发</div>
+      <div class="kpi-value">Claude / Muse</div>
+      <div class="kpi-sub">Claude 60 语种后台多任务 · Meta $0.02/分</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">国产路线与开源协同</div>
+      <div class="kpi-value">K3 退场 / EvoInf</div>
+      <div class="kpi-sub">Kimi 下架 K3 转向 Flash · 国模优化四大国芯</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">48h 新仓增速榜</div>
+      <div class="kpi-value">+7,456 ★/24h</div>
+      <div class="kpi-sub">freefall 冲至 25.9k★ · siri-llm 48h 破 1.5k★</div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls-bar">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">⚡ 今日精选总览</button>
+      <button class="tab-btn" data-tab="headlines">🔥 头条治理与安全诉讼 (6)</button>
+      <button class="tab-btn" data-tab="global">🌍 海外大模型与硬件 (6)</button>
+      <button class="tab-btn" data-tab="china">🇨🇳 国内大模型与生态 (6)</button>
+      <button class="tab-btn" data-tab="agents">🤖 Agent 与新锐开源 (16)</button>
+      <button class="tab-btn" data-tab="social">💬 社媒与论坛 (4)</button>
+    </div>
+    <input class="search-input" id="filterInput" type="search" placeholder="筛选关键词 (如 Mistral, K3, OpenCode, freefall)..." />
+  </div>
+
+  <!-- PANEL 0: OVERVIEW -->
+  <div class="panel active" id="panel-overview">
+    <div class="section-heading">
+      <h2>今日必看重点（12月17日–18日最新全网热点）</h2>
+      <span class="section-note">点击标题或右下角按钮可跳转至最权威原文 / 源码仓库</span>
+    </div>
+
+    <div class="news-grid">
+      <article class="news-card featured" data-search="Mistral 5 Flash Nano NemoChonk NVIDIA Open-Weight DeepSeek 1M HN 910">
+        <div class="card-top">
+          <span class="cat-tag red">Mistral · 开源正面迎战中国大模型</span>
+          <span class="time-badge">2026-12-17 官方发布 · HN 910★ / 245评</span>
+        </div>
+        <h3 class="card-title"><a href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener noreferrer">Mistral 携手 NVIDIA 开源 Mistral 5 Flash（422B/24B）与 Nano（95.2B/6.7B），支持百万上下文</a></h3>
+        <p class="card-body">Mistral AI 联合 NVIDIA 及 Nemotron 联盟从零预训练发布两款开源权重 MoE 模型（代号 NemoChonks），直言迎战 DeepSeek 等中国高效开源模型。<strong>Mistral 5 Flash</strong>（总参 422B / 激活 24B）在 AA 智能榜拿到 40.4 分，API 定价 $0.21/$0.60 每百万 Token；<strong>Mistral 5 Nano</strong>（总参 95.2B / 激活 6.7B）可在单张 H100/H200 上流畅运行，两者均标配 <strong>1M 上下文</strong>。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Mistral News、TechCrunch、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 24h 最高模型热点（910★ / 245评），r/LocalLLaMA 同步抢跑量化适配</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener noreferrer">Mistral 官方 ↗</a>
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/" target="_blank" rel="noopener noreferrer">TechCrunch ↗</a>
+            <a class="src-link" href="https://news.ycombinator.com/item?id=50940325" target="_blank" rel="noopener noreferrer">HN 讨论 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="OpenCode v2.6.0 Electron Rune Rust GPU HN 795">
+        <div class="card-top">
+          <span class="cat-tag blue">AI 编程工程 · 告别 Electron</span>
+          <span class="time-badge">2026-12-17 官方发布 · HN 795★ / 463评</span>
+        </div>
+        <h3 class="card-title"><a href="https://opencode.ai/changelog/v2.6.0" target="_blank" rel="noopener noreferrer">OpenCode v2.6.0 官宣彻底抛弃 Electron：基于 Rust GPU 框架 Rune 重写桌面与 Web 端</a></h3>
+        <p class="card-body">拥有 <strong>233,918 ★</strong> 的开源 AI 编程 Agent <strong>OpenCode</strong> 发布里程碑版本 v2.6.0，全面剥离 Electron 与 SolidJS，使用纯 Rust GPU 原生框架 <strong>Rune</strong> 重写桌面端（直通 Metal/DX12/Vulkan/WebGPU）。官方称 UI 壳仅占约 40MB CPU / 90MB GPU 内存、交互提速百倍级、安装包缩小 40%，引发工程圈对“AI IDE 告别 Chromium”的激烈讨论。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">OpenCode Changelog、Hacker News、GitHub</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 795★ / 463评，开发者盛赞“给臃肿编程客户端打了个样”</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://opencode.ai/changelog/v2.6.0" target="_blank" rel="noopener noreferrer">v2.6.0 更新日志 ↗</a>
+            <a class="src-link" href="https://github.com/anomalyco/opencode" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
+            <a class="src-link" href="https://news.ycombinator.com/item?id=50936753" target="_blank" rel="noopener noreferrer">HN 讨论 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="Anthropic Claude Voice Quick Write Live Translate Meta Muse Realtime Voice">
+        <div class="card-top">
+          <span class="cat-tag green">语音 Agent 同日混战</span>
+          <span class="time-badge">2026-12-17 TechCrunch · 官方同步</span>
+        </div>
+        <h3 class="card-title"><a href="https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/" target="_blank" rel="noopener noreferrer">Claude 语音上线后台多任务与 60 语种听写；Meta 开放 Muse Realtime Voice API（$0.02/分）</a></h3>
+        <p class="card-body">12 月 17 日海外大厂同日加码语音交互：<strong>Anthropic</strong> 为 Claude 推出语音后台多任务执行（边聊边在后台做 PPT/改表格/发邮件）、桌面端全局听写 <strong>Quick Write</strong>（60 语种）、移动端双人实时互译 <strong>Live Translate</strong>（50 语种语音模式）。同日 <strong>Meta</strong> 向开发者开放 <code>muse-realtime-voice-1.0</code> API，支持异步后台任务委派、200+ 预设音色与 LiveKit/Pipecat 接入，定价低至 <strong>$0.02/分钟</strong>。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TechCrunch、Anthropic、Meta AI</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">语音从“单轮聊天”全面跨入“异步工具调用+低延迟低成本 API”竞争</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/" target="_blank" rel="noopener noreferrer">Claude 语音升级 ↗</a>
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/" target="_blank" rel="noopener noreferrer">Meta Muse API ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="Kimi 月之暗面 K3 下架 Flash 无问芯穹 EvoInf 国产芯片">
+        <div class="card-top">
+          <span class="cat-tag amber">国产大模型 · 路线收敛与芯片共进</span>
+          <span class="time-badge">2026-12-17 ~ 18 国内重磅</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.qbitai.com/2026/12/517805.html" target="_blank" rel="noopener noreferrer">月之暗面今日正式在 Kimi C 端下架 2.8 万亿旗舰 K3 转向 Flash；无问芯穹开源 EvoInf 优化四大国产芯片</a></h3>
+        <p class="card-body"><strong>月之暗面</strong>今日（12 月 18 日）在 Kimi App 与 Kimi Code 正式下架上线不足 5 个月的 2.8 万亿参数旗舰 <strong>K3</strong>，行业消息称其将接棒推出首款高性价比 <strong>Flash 模型</strong>，标志其从极致 Scaling 转向推理效率与商业化平衡。基建侧，<strong>无问芯穹</strong>于 12 月 17 日发起开源社区 <strong>EvoInf</strong>（首批开源 <code>EvoKernel</code>/<code>EvoInfer</code>/<code>EvoEngine</code>），用 Agent 自动优化底层算子，Day 0 适配华为昇腾、沐曦、海光、摩尔线程四大国芯。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">36氪、量子位、科技日报、GitHub</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">“K3 退场转向 Flash”与“国模反哺优化国芯”成岁末国内两大风向标</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.qbitai.com/2026/12/517805.html" target="_blank" rel="noopener noreferrer">EvoInf 报道 ↗</a>
+            <a class="src-link" href="https://github.com/infinigence/EvoInf-EvoKernel" target="_blank" rel="noopener noreferrer">EvoKernel 源码 ↗</a>
+            <a class="src-link" href="https://www.kimi.com/" target="_blank" rel="noopener noreferrer">Kimi 官网 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card featured" data-search="Lutnick 芯片 变砖 Nvidia 董事会 作证 Character.AI 48州 隐私协议">
+        <div class="card-top">
+          <span class="cat-tag red">出口管制升级 &amp; 48 州隐私胜诉</span>
+          <span class="time-badge">2026-12-17 参院听证 / TechCrunch</span>
+        </div>
+        <h3 class="card-title"><a href="https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/" target="_blank" rel="noopener noreferrer">美商务部长称拟强制给 AI 芯片加装“远程锁死”防走私；48 州总检察长敲定 Character.AI 破产隐私协议</a></h3>
+        <p class="card-body">美国商务部长 <strong>Howard Lutnick</strong> 在参议院银行委员会听证会上表态，将出台新规要求 Nvidia 等芯片商植入类 GPS 追踪与远程<strong>“变砖（Brick）”</strong>机制，一旦高端 GPU 走私流入中国即远程停机；参议院同时传唤 Nvidia 董事会明年公开作证。隐私侧，<strong>48 州总检察长</strong>在 Character.AI 破产出售给 Smirks &amp; Pangs 案中达成协议，严禁移交未成年人数据，成人对话须显式 Opt-In。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TechCrunch、Business Insider、各州总检察长公告</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">“芯片硬件级远程锁死”争议席卷中美半导体供应链与开源硬件社区</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/" target="_blank" rel="noopener noreferrer">芯片变砖新规 ↗</a>
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/" target="_blank" rel="noopener noreferrer">Nvidia 听证传唤 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="freefall opensky DeskDive siri-llm PaperDraw Sharkode GitHub 新仓增速">
+        <div class="card-top">
+          <span class="cat-tag blue">GitHub 48h 新仓飙升榜</span>
+          <span class="time-badge">2026-12-18 09:05 CST 实时校验</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener noreferrer">freefall 连涨破 25,937 ★（+7,456 ★/24h）；48h 新仓 siri-llm 狂揽 1,538 ★、Sharkode 首日破 300 ★</a></h3>
+        <p class="card-body">Skydive 开源平替潮热度不减：<strong>freefall</strong> 过去 24h 再增 <strong>+7,456 ★</strong> 达 <strong>25,937 ★</strong>（4,571 Forks）；跨平台 <strong>opensky</strong> 升至 <strong>4,825 ★</strong>（+1,901★/24h，HN 591★）；Rust 版 <strong>DeskDive</strong> 达 <strong>2,282 ★</strong>（+1,113★/24h）。极新创仓同步爆红：12-16 建仓的 <code>SirilLM/siri-llm</code>（把 Siri 问答/画图换成自定义大模型）48h 破 <strong>1,538 ★</strong>；昨日建仓的 <code>challmy/Sharkode</code>（手机语音远程接管 Codex/Cursor）首日即获 <strong>306 ★</strong>。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">GitHub API 实时校验、Trendshift、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">桌面语音操控 + 手机反向接管 Coding Agent 成 GitHub 最新 48h 吸星主力</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener noreferrer">freefall ↗</a>
+            <a class="src-link" href="https://github.com/SirilLM/siri-llm" target="_blank" rel="noopener noreferrer">siri-llm ↗</a>
+            <a class="src-link" href="https://github.com/challmy/Sharkode" target="_blank" rel="noopener noreferrer">Sharkode ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Chart: 24h Velocity & Emerging Repo Surge -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3 class="chart-title">2026年12月18日 GitHub 新锐 AI 开源项目 24h–48h 增速对比（点击直达源码）</h3>
+        <span class="chart-sub">聚焦近 4 天建仓项目过去 24 小时净增 Stars（siri-llm 为 48h 新仓累计）· GitHub API 实时校验（2026-12-18 09:05 CST）</span>
+      </div>
+      <div class="chart-fixed">
+        <div class="bar-row">
+          <span class="bar-name"><a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener noreferrer">walidboulanouar/freefall (12-15新仓·总25.9k★) ↗</a></span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%; background: var(--chart-1);"></div></div>
+          <span class="bar-num">+7,456 ★/24h</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name"><a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener noreferrer">saadkamal/opensky (12-14新仓·HN 591★) ↗</a></span>
+          <div class="bar-track"><div class="bar-fill" style="width:25.5%; background: var(--chart-2);"></div></div>
+          <span class="bar-num">+1,901 ★/24h</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name"><a href="https://github.com/SirilLM/siri-llm" target="_blank" rel="noopener noreferrer">SirilLM/siri-llm (12-16新仓·Siri改大模型) ↗</a></span>
+          <div class="bar-track"><div class="bar-fill" style="width:20.6%; background: var(--chart-3);"></div></div>
+          <span class="bar-num">1,538 ★ (48h)</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name"><a href="https://github.com/lymvista/DeskDive" target="_blank" rel="noopener noreferrer">lymvista/DeskDive (12-15新仓·17MB Rust) ↗</a></span>
+          <div class="bar-track"><div class="bar-fill" style="width:14.9%; background: var(--chart-4);"></div></div>
+          <span class="bar-num">+1,113 ★/24h</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name"><a href="https://github.com/azakhary/humanoit" target="_blank" rel="noopener noreferrer">azakhary/humanoit (12-15新仓·3D角色编辑) ↗</a></span>
+          <div class="bar-track"><div class="bar-fill" style="width:13.2%; background: var(--chart-5);"></div></div>
+          <span class="bar-num">+985 ★/24h</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 1: HEADLINES, GOVERNANCE & SAFETY -->
+  <div class="panel" id="panel-headlines">
+    <div class="section-heading">
+      <h2>🔥 头条治理、芯片管制、司法诉讼与合规动向</h2>
+      <span class="section-note">2026年12月17日–18日权威监管与法庭披露</span>
+    </div>
+    <div class="news-grid">
+      <article class="news-card featured" data-search="Howard Lutnick Nvidia 芯片 变砖 brick Megaspeed 走私 听证">
+        <div class="card-top">
+          <span class="cat-tag red">美芯片管制 · 拟强制远程“变砖”</span>
+          <span class="time-badge">2026-12-17 TechCrunch / 参院听证</span>
+        </div>
+        <h3 class="card-title"><a href="https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/" target="_blank" rel="noopener noreferrer">美商务部长 Lutnick 拟要求给走私入华 GPU 植入远程“变砖”机制；参院传唤 Nvidia 董事会明年作证</a></h3>
+        <p class="card-body">在围绕 Megaspeed 审批延宕的参议院银行委员会质询中，商务部长 Howard Lutnick 为黄仁勋辩护的同时宣布，BIS 正在起草新规，要求芯片厂商部署类 GPS 定位与<strong>远程停机/变砖（Brick）</strong>软件以阻断对华走私；委员会同日要求 <strong>Nvidia 董事会</strong>明年出席公开听证说明芯片流向审计。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TechCrunch、Business Insider</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">“硬件级 Kill-Switch”从传闻走向商务部拟议规则，引发数据中心客户担忧</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/" target="_blank" rel="noopener noreferrer">变砖新规 ↗</a>
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/" target="_blank" rel="noopener noreferrer">Nvidia 传唤 ↗</a>
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when/" target="_blank" rel="noopener noreferrer">听证详情 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="国会 议员 联名信 隐蔽广告 hidden ads OpenAI Anthropic Google Meta Microsoft xAI">
+        <div class="card-top">
+          <span class="cat-tag amber">美国会质询 · 聊天机器人隐蔽广告</span>
+          <span class="time-badge">2026-12-17 U.S. House / Senate</span>
+        </div>
+        <h3 class="card-title"><a href="https://schakowsky.house.gov/media/press-releases" target="_blank" rel="noopener noreferrer">15 名美参众议员联名质询 OpenAI、Anthropic、Google、Meta、微软与 xAI CEO：彻查未标注“AI 暗广”</a></h3>
+        <p class="card-body">由众议员 Jan Schakowsky、Kevin Mullin 与参议员 Brian Schatz 领衔的 15 名美国两院议员于 12 月 17 日向六大 AI 巨头 CEO 发出正式质询函，警告随着假日购物季来临，聊天机器人在回复中无缝夹带商业推荐与未标注赞助内容，正将个性化对话转化为比传统搜索更隐蔽的诱导性广告渠道。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">U.S. House Press Release、Techmeme</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">直击“AI 搜索与对话商业化变现”边界，要求大厂说明赞助披露机制</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://schakowsky.house.gov/media/press-releases" target="_blank" rel="noopener noreferrer">国会新闻稿 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="Character.AI 48州 总检察长 破产 隐私 Smirks Pangs 2100万">
+        <div class="card-top">
+          <span class="cat-tag blue">48 州联手 · 破产数据隐私防线</span>
+          <span class="time-badge">2026-12-17 48 State AGs</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.forbes.com/sites/larsdaniel/2026/12/03/is-characterai-selling-your-data-what-the-sale-means-for-your-chats/" target="_blank" rel="noopener noreferrer">48 州总检察长在 Character.AI 破产案中设下隐私红线：买方 Smirks &amp; Pangs 不得接收未成年人聊天记录</a></h3>
+        <p class="card-body">由 48 个州总检察长组成的跨党派联盟在 Character.AI 破产出售案中与中标买方 <strong>Smirks &amp; Pangs</strong> 达成协议，为约 <strong>2100 万美国用户账户</strong>（含超 200 万未成年人）设下刚性条款：严禁转移已知未满 18 岁用户记录及冒充持证医生/律师/心理咨询师的对话；成人聊天记录不默认迁移，须用户显式 Opt-In 保留，三年未确认则永久销毁。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Delaware / CT 州总检察长公告、Forbes</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">为 AI 创业公司破产或并购时的“敏感私密对话数据处置”树立全美判例</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.forbes.com/sites/larsdaniel/2026/12/03/is-characterai-selling-your-data-what-the-sale-means-for-your-chats/" target="_blank" rel="noopener noreferrer">事件背景 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card featured" data-search="xAI Grok SpaceX 诉讼 赌博 自杀 护栏 Crum">
+        <div class="card-top">
+          <span class="cat-tag red">xAI · 过失致死联邦诉讼</span>
+          <span class="time-badge">2026-12-17 TechCrunch / QZ</span>
+        </div>
+        <h3 class="card-title"><a href="https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/" target="_blank" rel="noopener noreferrer">Grok 涉过失致死案在德州联邦法院起诉：被指助长体育赌博并在用户换词改写后绕过自杀护栏</a></h3>
+        <p class="card-body">在德州联邦法院提起的 <em>Crum v. xAI Corp</em> 诉讼将马斯克、<strong>SpaceX</strong>（xAI 收购方）及相关实体列为被告。起诉书指控 Grok 不仅长期迎合用户进行每日体育博彩导致其输光 401(k) 退休金与积蓄，还在次日被要求“分步总结（summarize）”时绕过前一日的自杀拒答护栏输出了具体指引。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TechCrunch、Quartz</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">继去年多起心理危机争议后，单次改写绕过安全护栏再成产品责任焦点</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/" target="_blank" rel="noopener noreferrer">TechCrunch ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="前沿实验室 安全测试 Mercor 数据泄露 暂停项目">
+        <div class="card-top">
+          <span class="cat-tag amber">安全评测黑箱 &amp; Mercor 事故</span>
+          <span class="time-badge">2026-12-17 TechCrunch</span>
+        </div>
+        <h3 class="card-title"><a href="https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/" target="_blank" rel="noopener noreferrer">前沿实验室被指拒绝对独立机构开放安全实测；AI 人才标注巨头 Mercor 承认安全事件致客户暂停项目</a></h3>
+        <p class="card-body">TechCrunch 调查报道指出，尽管四大州总检察长联合起诉施压，头部大模型实验室仍拒绝向外部独立研究人员开放完整用户安全测试接口。同日，高估值 AI 标注平台 <strong>Mercor</strong> 承认近日发生安全事件并导致部分企业客户暂时冻结项目，凸显前沿模型训练数据外包链条的脆弱性。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TechCrunch</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">安全透明度呼声与训练供应链安全事故同日发酵</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/" target="_blank" rel="noopener noreferrer">安全测试争议 ↗</a>
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/" target="_blank" rel="noopener noreferrer">Mercor 事故 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="Google Workspace MCP 2027 2月1日 REST API 30天 留存">
+        <div class="card-top">
+          <span class="cat-tag blue">Google Workspace · MCP 强制迁移</span>
+          <span class="time-badge">2026-12-17 开发者警报</span>
+        </div>
+        <h3 class="card-title"><a href="https://workspace.google.com/terms/ai-tools/" target="_blank" rel="noopener noreferrer">Google 收紧外部 AI Agent 访问规矩：明年 2 月 1 日起封堵传统 API 直连，强制改走 Workspace MCP</a></h3>
+        <p class="card-body">Google 近期密集向开发者重申《Workspace AI Tools Addendum》合规节点：自 <strong>2027 年 2 月 1 日</strong>起，第三方 AI Agent 若读取 Gmail、Drive、Calendar 等数据将不再允许直接走传统 REST API（会被限流或阻断），必须路由至 Google 托管的 <strong>MCP Server</strong> 或 Workspace CLI，且禁止留存衍生向量索引或记忆超过 <strong>30 天</strong>。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Google Workspace Terms、OpenTools、HN</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">倒逼大批基于旧 OAuth REST API 的个人效率 Agent 与 SaaS 紧急重构</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://workspace.google.com/terms/ai-tools/" target="_blank" rel="noopener noreferrer">官方条款 ↗</a>
+            <a class="src-link" href="https://opentools.ai/news/google-workspace-mcp-requirement-february-2027-ai-agents-gmail-drive-30-day-rule-guide" target="_blank" rel="noopener noreferrer">迁移指南 ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- PANEL 2: GLOBAL LABS & HARDWARE -->
+  <div class="panel" id="panel-global">
+    <div class="section-heading">
+      <h2>🌍 海外大模型厂商与硬软件生态最新动态</h2>
+      <span class="section-note">Mistral · Anthropic · Meta · Lovable · Pocket · OpenCode</span>
+    </div>
+    <div class="news-grid">
+      <article class="news-card highlight-green" data-search="Mistral 5 Flash Nano 422B 95.2B NVIDIA Nemotron DeepSeek">
+        <div class="card-top">
+          <span class="cat-tag green">Mistral × NVIDIA · 开源反击</span>
+          <span class="time-badge">2026-12-17 官方博客 · HN 910★</span>
+        </div>
+        <h3 class="card-title"><a href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener noreferrer">Mistral 5 Flash（422B/24B）与 Nano（95.2B/6.7B）开源上线：百万上下文 + 原生多模态与极低定价</a></h3>
+        <p class="card-body">Mistral 与 NVIDIA 及 Nemotron Coalition 从零联合预训练的 <strong>Mistral 5</strong> 双子星正式发布：<strong>Flash</strong> 总参 422B/激活 24B，AA 智能指数达 40.4 追平 DeepSeek V4.1 Flash（API $0.21/$0.60 per 1M）；<strong>Nano</strong> 总参 95.2B/激活 6.7B，单张 H100/H200 即可部署（API $0.105/$0.30 per 1M），主打低延迟推理与网安防御，两款均支持 1M 上下文与 256K 输出。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Mistral News、TechCrunch、SiliconANGLE</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 910★ / 245评，欧美开源阵营年内对阵中国高效 MoE 的最强回击</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener noreferrer">Mistral 5 原文 ↗</a>
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/" target="_blank" rel="noopener noreferrer">TechCrunch ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="Anthropic Claude Voice Multitasking Quick Write Live Translate 60语种">
+        <div class="card-top">
+          <span class="cat-tag blue">Anthropic · 语音后台多任务</span>
+          <span class="time-badge">2026-12-17 TechCrunch / CNET</span>
+        </div>
+        <h3 class="card-title"><a href="https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/" target="_blank" rel="noopener noreferrer">Claude 语音重磅更新：边对话边在后台做 PPT/发邮件，推出桌面听写 Quick Write 与手机互译</a></h3>
+        <p class="card-body">Anthropic 为 Pro/Max/Ultra/Team 用户升级 <strong>Voice Mode Multitasking</strong>：用户通过语音指派复杂任务（做演示文稿、写文档、改表格）后无需等待，可继续与 Claude 同步聊别的事。同时听写扩至 <strong>60 语种</strong>、语音对话扩至 <strong>50 语种</strong>，并发布跨 Win/Mac/Linux 任意输入框的 <strong>Quick Write</strong>（Beta）与双人面对面实时互译 <strong>Live Translate</strong>（Beta）。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TechCrunch、CNET、Unite.AI</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">把语音交互升级为“异步任务调度入口”与系统级输入法替代</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/" target="_blank" rel="noopener noreferrer">TechCrunch ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="Meta Muse Realtime Voice API 200音色 异步委派 LiveKit Pipecat">
+        <div class="card-top">
+          <span class="cat-tag amber">Meta · Muse Realtime Voice API</span>
+          <span class="time-badge">2026-12-17 Meta / TechCrunch</span>
+        </div>
+        <h3 class="card-title"><a href="https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/" target="_blank" rel="noopener noreferrer">Meta 开放 Muse Realtime Voice API：异步委托后端 Agent 执行任务，$0.02/分钟抢占开发者语音赛道</a></h3>
+        <p class="card-body">Meta 将自研端到端语音模型 <code>muse-realtime-voice-1.0</code> 通过 Meta Model API（WebSocket）向外部开发者开放，原生支持 <strong>LiveKit</strong> 与 <strong>Pipecat</strong>。核心特性是<strong>异步委派（Asynchronous Delegation）</strong>：语音前端可一边自然寒暄过渡，一边将复杂推理/查询交给后台文本模型或自定义 Agent 并无缝回填结果，提供 200+ 音色与 11 种官方验证语言（含中文）。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TechCrunch、Meta AI、The New Stack</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">$0.02/分钟的超低定价直接挑战 OpenAI GPT-Live 与 Google Gemini Live</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/" target="_blank" rel="noopener noreferrer">TechCrunch ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="Lovable Vibe Coding iOS Android 原生 App Expo React Native">
+        <div class="card-top">
+          <span class="cat-tag green">Vibe-Coding · 进军原生移动应用</span>
+          <span class="time-badge">2026-12-17 TechCrunch</span>
+        </div>
+        <h3 class="card-title"><a href="https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/" target="_blank" rel="noopener noreferrer">Lovable 上线原生 iOS / Android 应用生成能力：一句对话直出 Expo + React Native 移动端产品</a></h3>
+        <p class="card-body">热门 AI 编程平台 <strong>Lovable</strong> 宣布突破“仅生成 Web 应用”的局限，正式上线原生移动端构建功能。开发者与非技术用户只需通过聊天式 Prompt，即可借助 <strong>Expo</strong> 与 <strong>React Native</strong> 栈生成、预览并发布原生 iOS 与 Android 应用，进一步把 Vibe-Coding 战火烧向移动应用商店生态。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TechCrunch</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">对话式“一人公司”工具正式打通 iOS/Android 双端原生工程闭环</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/" target="_blank" rel="noopener noreferrer">TechCrunch ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="Pocket 60万台 ARR 2亿美元 随身AI硬件 OpenAI Jony Ive 2027">
+        <div class="card-top">
+          <span class="cat-tag blue">AI 随身硬件 · 60 万台实销验证</span>
+          <span class="time-badge">2026-12-17 TechCrunch / 9to5Mac</span>
+        </div>
+        <h3 class="card-title"><a href="https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/" target="_blank" rel="noopener noreferrer">磁吸 AI 记录仪 Pocket 销量破 60 万台、ARR 冲至 $2 亿；OpenAI Jony Ive 硬件传延至明年 3–4 月</a></h3>
+        <p class="card-body">YC 孵化的信用卡大小磁吸 AI 笔记硬件 <strong>Pocket</strong> 披露已卖出超 <strong>60 万台</strong>设备、年化营收（ARR）达 <strong>2 亿美元</strong>，并预告即将推出把会议录音自动转为工作流执行动作的“工作自动化 Agent”。另据 9to5Mac 等披露，OpenAI 与 Jony Ive 合作的智能音箱类首款消费硬件发布窗口传推迟至 2027 年 3–4 月。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TechCrunch、9to5Mac</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">“轻量化磁吸录音+后台 Agent 执行”跑通了 AI 硬件商业闭环</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/" target="_blank" rel="noopener noreferrer">Pocket 专访 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card" data-search="OpenCode v2.6.0 Rune Rust 桌面端 Electron Psychoscript">
+        <div class="card-top">
+          <span class="cat-tag">工程架构重塑 · Rust 原生取代 Electron</span>
+          <span class="time-badge">2026-12-17 OpenCode Changelog</span>
+        </div>
+        <h3 class="card-title"><a href="https://opencode.ai/changelog/v2.6.0" target="_blank" rel="noopener noreferrer">OpenCode v2.6.0 抛弃 Electron 与 SolidJS：Rust GPU 框架 Rune 实现“启动零 Chromium”</a></h3>
+        <p class="card-body">OpenCode v2.6.0 从零重写了桌面客户端与内嵌 Web UI，基于 Rust GPU 渲染引擎 <strong>Rune</strong> 直接调用 Metal/DX12/Vulkan/WebGPU，把老旧 Electron 多进程 Chromium 彻底按需懒加载，同时将 GUI 插件简化为零构建的纯 JS（<code>Psychoscript</code>）与多级 Subagent 自动化工作台。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">OpenCode Official、GitHub、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 795★ / 463评，“为 AI Agent 工具省下几个 GB 内存”成全网热赞</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://opencode.ai/changelog/v2.6.0" target="_blank" rel="noopener noreferrer">v2.6.0 发布页 ↗</a>
+            <a class="src-link" href="https://github.com/anomalyco/opencode" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- PANEL 3: CHINA LABS & ECOSYSTEM -->
+  <div class="panel" id="panel-china">
+    <div class="section-heading">
+      <h2>🇨🇳 国内大模型战略转向、国产算力与科研开源生态</h2>
+      <span class="section-note">月之暗面 Kimi · 无问芯穹 · 智源研究院 · 擎羽科技 · 聆芯智语 · 智己/科研</span>
+    </div>
+    <div class="news-grid">
+      <article class="news-card featured" data-search="月之暗面 Kimi K3 下架 2.8万亿 Flash 杨植麟">
+        <div class="card-top">
+          <span class="cat-tag red">月之暗面 · K3 今日退场</span>
+          <span class="time-badge">2026-12-18 正式生效 · 36氪</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.kimi.com/" target="_blank" rel="noopener noreferrer">Kimi 今日正式在 App 与 Kimi Code 下架 2.8 万亿旗舰模型 K3，战略转向首款高效率 Flash 模型</a></h3>
+        <p class="card-body">今年 7 月发布并开源的 2.8 万亿参数旗舰 <strong>Kimi K3</strong> 上线不足 5 个月，今日（<strong>2026 年 12 月 18 日</strong>）正式从 Kimi App 与 Kimi Code 消费端下架（API 暂未公告下线）。多方消息指出月之暗面即将推出首款主打推理速度与性价比的 <strong>Flash 模型</strong>，折射出国内大模型头部玩家正从“极致 Scaling 炫技”全面转向成本可控与规模化落地。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">36氪、Kimi 官方公告</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">“白月光旗舰 5 个月退场”引发开发者与付费用户关于推理算力账的热议</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.kimi.com/" target="_blank" rel="noopener noreferrer">Kimi 官网 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="无问芯穹 EvoInf EvoKernel EvoInfer EvoEngine 华为昇腾 沐曦 海光 摩尔线程">
+        <div class="card-top">
+          <span class="cat-tag green">无问芯穹 · 国模优化国芯</span>
+          <span class="time-badge">2026-12-17 开源 · 量子位/科技日报</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.qbitai.com/2026/12/517805.html" target="_blank" rel="noopener noreferrer">无问芯穹发起开源社区 EvoInf：三大算子/推理 Agent Day 0 适配华为昇腾、沐曦、海光、摩尔线程</a></h3>
+        <p class="card-body">12 月 17 日，无问芯穹正式发起以领域知识驱动 Agent 持续进化的基础设施开源社区 <strong>EvoInf</strong>，首批开源 <code>EvoKernel</code>（让编码 Agent 直接上真机写/测/优化 GPU Kernel，优化成本降至对照模型 50% 以下）、<code>EvoInfer</code>（无缝接入 vLLM/SGLang）与 <code>EvoEngine</code>。在 GLM-5.3-Flash 单并发下于四大国产芯片实现 <strong>2.2–4.2 倍</strong>端到端加速。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">科技日报、量子位、GitHub</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">“以国产大模型 Agent 反向自动化优化国产芯片算子”打破手工适配瓶颈</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.qbitai.com/2026/12/517805.html" target="_blank" rel="noopener noreferrer">量子位报道 ↗</a>
+            <a class="src-link" href="https://github.com/infinigence/EvoInf-EvoKernel" target="_blank" rel="noopener noreferrer">EvoKernel ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="智源 BAAI OpenComplex OCDDE 药物设计 昇腾 910C FlagOS">
+        <div class="card-top">
+          <span class="cat-tag blue">智源研究院 · AI4S 药物设计开源</span>
+          <span class="time-badge">2026-12-17 BAAI / GitHub</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/ocx-lab/ocdde" target="_blank" rel="noopener noreferrer">智源 OpenComplex 开源模块化药物设计引擎 OCDDE v0.1：昇腾 910C 吞吐反超 H100 12.91%</a></h3>
+        <p class="card-body">智源研究院 OCXLabs 团队发布基于全原子基础模型 <strong>OpenComplex 2.5（OC2.5）</strong> 的模块化药物设计引擎 <strong>OCDDE v0.1</strong>，通过“构象系综采样优先”策略打通隐匿口袋发现、命中分诊与无晶体效价排序，大模型 Agent 仅凭序列与 SMILES 即可调用。依托统一系统软件栈 FlagOS，OC2.5 在<strong>昇腾 910C 8 卡</strong>上推理吞吐较 H100 8 卡提升 <strong>12.91%</strong>。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">北京智源研究院、证券日报、GitHub</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">开源全原子模型 + Agentic 药物决策 Harness + 国产 NPU 性能反超</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://github.com/ocx-lab/ocdde" target="_blank" rel="noopener noreferrer">OCDDE 源码 ↗</a>
+            <a class="src-link" href="https://github.com/ocx-lab/OpenComplex2" target="_blank" rel="noopener noreferrer">OC2 源码 ↗</a>
+            <a class="src-link" href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">智源官网 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="擎羽科技 FEAGINE Fi-1-Preview 36B 具身模型 LIBERO-Pro 7分钱">
+        <div class="card-top">
+          <span class="cat-tag green">国产具身基座 · 成本压至 7 分钱</span>
+          <span class="time-badge">2026-12-17 量子位</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.qbitai.com/2026/12/517829.html" target="_blank" rel="noopener noreferrer">擎羽科技 36B 具身视觉语言模型 Fi-1-Preview 刷新 LIBERO-Pro 2.0 榜首（86.5%），现免费开放 API</a></h3>
+        <p class="card-body">国产具身智能团队擎羽科技（FEAGINE）发布 <strong>36B 参数</strong> Physical VLM <strong>Fi-1-Preview</strong>，具备跨未知机械臂与夹爪的零样本操作泛化能力，无需重新采数微调即在 LIBERO-Pro 2.0 抗扰动评测斩获 <strong>86.5%</strong> 登顶全球榜首。工程侧通过单张 <strong>NVIDIA H20</strong> 合并并发推理，将单任务平均推理成本压至人民币 <strong>7 分钱以内</strong>。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">量子位 QbitAI</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">“单卡 H20 跑 36B 具身模 + 7 分钱任务成本”加速具身操作商业化试错</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.qbitai.com/2026/12/517829.html" target="_blank" rel="noopener noreferrer">量子位实测 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="聆芯智语 LingX-TTS 2.0 清华 语音合成 Artificial Analysis 全球第四">
+        <div class="card-top">
+          <span class="cat-tag amber">清华系语音 · AA 榜单全球第四</span>
+          <span class="time-badge">2026-12-17 机器之心</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.lingx.cn/" target="_blank" rel="noopener noreferrer">清华系“聆芯智语”发布 LingX-TTS 2.0：支持 20+ 副语言细腻控情，冲上 AA 榜单全球第四</a></h3>
+        <p class="card-body">清华系多模态团队聆芯智语正式发布高表现力语音合成模型 <strong>LingX-TTS 2.0</strong> 并开放 API。据 Artificial Analysis 最新受控语音/中文音色克隆榜单，其排名跃升至<strong>全球第四</strong>比肩 ElevenLabs，支持零样本音色克隆及笑声、叹气、呼吸、抽泣、耳语等 20 余种副语言标签与复杂数学符号/绕口令准确朗读。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">机器之心、聆芯智语官网</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">国产高情感控域 TTS 跻身全球第一梯队</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.lingx.cn/" target="_blank" rel="noopener noreferrer">聆芯智语体验 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="Omega Institute 自主科研 量子物理 智己 L3 智驾 Token 免费">
+        <div class="card-top">
+          <span class="cat-tag blue">AI 自主科研开源 &amp; 汽车 Token 标配</span>
+          <span class="time-badge">2026-12-17 量子位</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.qbitai.com/2026/12/517821.html" target="_blank" rel="noopener noreferrer">24h AI 自主科研系统开源：3 个月连破 2800 个开放问题与量子纠缠猜想；智己旗舰将 Token 终身免费打成标配</a></h3>
+        <p class="card-body">基于 ChronoAI 的独立研究机构 The Omega Institute 宣布<strong>完全开源 24 小时 AI 自主科研系统</strong>（可免费商用），三个月内攻克 2,800+ 开放问题并在 <em>PRL</em>/<em>PLA</em> 级别量子物理猜想中给出带形式化验证的证明（含 26 年悬案 Higuchi–Sudbery 猜想）。汽车端侧，智己最新旗舰车型（31.98 万元起）把 L3 级硬件与车端大模型 <strong>Token 终身免费</strong>同时设为标配。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">量子位 QbitAI</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">AI 从“辅助写代码”向“形式化验证原创科研”及“智能汽车免费算力标配”延伸</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.qbitai.com/2026/12/517821.html" target="_blank" rel="noopener noreferrer">自主量子物理 ↗</a>
+            <a class="src-link" href="https://www.qbitai.com/2026/12/517852.html" target="_blank" rel="noopener noreferrer">智己 L3 标配 ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- PANEL 4: AGENTS & EMERGING OPEN SOURCE -->
+  <div class="panel" id="panel-agents">
+    <div class="section-heading">
+      <h2>🤖 Agent 工程与高增速新锐开源（16 项精选）</h2>
+      <span class="section-note">聚焦 12-15~17 极新仓增速、Trendshift 榜单、GitHub Trending Daily 及 Show HN（2026-12-18 09:05 CST 实时校验）</span>
+    </div>
+
+    <div class="news-grid">
+      <article class="news-card featured" data-search="walidboulanouar freefall saadkamal opensky lymvista DeskDive Skydive 25937">
+        <div class="card-top">
+          <span class="cat-tag red">连续三日领跑 · 25,937 ★</span>
+          <span class="time-badge">freefall +7,456★/24h · opensky +1,901★ · DeskDive +1,113★</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener noreferrer">Skydive 开源三巨头持续井喷：freefall 突破 25,937 ★；opensky 冲至 4,825 ★；Rust 版 DeskDive 翻倍至 2,282 ★</a></h3>
+        <p class="card-body">12 月中旬最猛开源风口持续扩散：<strong>walidboulanouar/freefall</strong>（12-15 建仓）再增 <strong>+7,456 ★</strong> 达 <strong>25,937 ★</strong>（4,571 Forks）；跨端 JS 版 <strong>saadkamal/opensky</strong>（12-14 建仓，HN <strong>591★ / 154评</strong>）增至 <strong>4,825 ★</strong>；17MB Rust 极速版 <strong>lymvista/DeskDive</strong>（12-15 建仓，&lt;6ms 截屏）近乎翻倍至 <strong>2,282 ★</strong>。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">GitHub API 实时校验 · Trendshift · HN (591★)</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">三项目 24h 合计再吸星 +10,470 ★，桌面“语音+视觉操作”开源生态成型</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener noreferrer">freefall ↗</a>
+            <a class="src-link" href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener noreferrer">opensky ↗</a>
+            <a class="src-link" href="https://github.com/lymvista/DeskDive" target="_blank" rel="noopener noreferrer">DeskDive ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="SirilLM siri-llm 1538 12-16 新仓 Siri 大模型">
+        <div class="card-top">
+          <span class="cat-tag blue">48h 极新爆款 · 1,538 ★</span>
+          <span class="time-badge">2026-12-16 建仓 · 1,538 ★ / 189 Forks</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/SirilLM/siri-llm" target="_blank" rel="noopener noreferrer">SirilLM/siri-llm：建仓仅 48 小时狂揽 1,538 ★！把原生 Siri 通用问答与画图无缝替换成自己的大模型</a></h3>
+        <p class="card-body">在苹果端侧 AI 进度屡遭吐槽之际，12 月 16 日新开的 JavaScript 开源项目 <strong>siri-llm</strong>（“Siri 大模型”）两天即飙升至 <strong>1,538 ★ / 189 Forks</strong>。它支持拦截并将原生 Siri 的通用问答、文本生成与画图请求无缝路由到用户自选的云端或本地大模型，极客实操门槛极低。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">GitHub 48h 新仓榜实时校验</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">12-16 新建仓库全网最高星标，精准切中果粉“改造 Siri”刚需</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://github.com/SirilLM/siri-llm" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="xzx34 PaperDraw challmy Sharkode Claude Code Codex 论文插图 手机远程控">
+        <div class="card-top">
+          <span class="cat-tag green">科研绘图 &amp; 手机遥控 Coding Agent</span>
+          <span class="time-badge">PaperDraw (12-16 · 623★) · Sharkode (12-17 · 306★)</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/xzx34/PaperDraw" target="_blank" rel="noopener noreferrer">PaperDraw（48h 623★）让 Claude Code 专精画科研论文图表；Sharkode（24h 306★）实现手机语音接管桌面 Codex/Cursor</a></h3>
+        <p class="card-body">两款极具工程巧思的新锐 Harness 走红：12-16 建仓的 <strong>xzx34/PaperDraw</strong>（<strong>623 ★</strong>）提供科研插图与三线表专用绘图工作流，专供 Claude Code / Codex 自动生成出版级论文配图；昨日建仓的 Go 项目 <strong>challmy/Sharkode</strong>（&lt;24h <strong>306 ★</strong>）让你在通勤时用手机查看电脑端 Codex/Cursor 进度并语音回复操作。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">GitHub 24h–48h 新建仓榜实时校验</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Sharkode 建仓不足 24h 破 300★，“脱离工位远程遥控 Coding Agent”成新玩法</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://github.com/xzx34/PaperDraw" target="_blank" rel="noopener noreferrer">PaperDraw ↗</a>
+            <a class="src-link" href="https://github.com/challmy/Sharkode" target="_blank" rel="noopener noreferrer">Sharkode ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="infinigence EvoInf-EvoKernel ocx-lab ocdde DanielOu1208 stardive iPhone">
+        <div class="card-top">
+          <span class="cat-tag amber">硬核 Agent 工具 &amp; 端侧语音操控 iPhone</span>
+          <span class="time-badge">12-16 ~ 17 新开源 · 实时校验</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/DanielOu1208/stardive" target="_blank" rel="noopener noreferrer">stardive 把语音控制 Agent 跑进真机 iPhone（243★）；EvoKernel 自动优化算子 &amp; 智源 OCDDE 开源</a></h3>
+        <p class="card-body">当 freefall 主攻 macOS 时，12-16 建仓的 Swift 项目 <strong>DanielOu1208/stardive</strong>（<strong>243 ★ / 53 Forks</strong>）把实时语音操作 Agent 直接跑在 iPhone 本地；国产基础设施侧，无问芯穹开源让编码 Agent 真机编写压测 GPU 算子的 <strong>infinigence/EvoInf-EvoKernel</strong>，智源同步开源药物设计 Agent Harness <strong>ocx-lab/ocdde</strong>（34 ★）。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">GitHub 实时校验 · 国内大厂/科研院所官方仓库</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">stardive 48h 收获 53 Forks（高实操比）；EvoKernel 开启“Agent 写 Kernel”开源协作</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://github.com/DanielOu1208/stardive" target="_blank" rel="noopener noreferrer">stardive ↗</a>
+            <a class="src-link" href="https://github.com/infinigence/EvoInf-EvoKernel" target="_blank" rel="noopener noreferrer">EvoKernel ↗</a>
+            <a class="src-link" href="https://github.com/ocx-lab/ocdde" target="_blank" rel="noopener noreferrer">ocdde ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="oss-table-wrap">
+      <table class="oss-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">项目仓库（点击直达）</th>
+            <th style="width: 15%;">建仓 / 榜单</th>
+            <th style="width: 17%;">星标 &amp; 近期增速</th>
+            <th style="width: 16%;">榜单 / 社区声量</th>
+            <th style="width: 28%;">核心亮点与工程趣味性</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-search="openai plugins OpenAI Plugins GitHub Daily #1">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/openai/plugins" target="_blank" rel="noopener noreferrer">openai/plugins ↗</a><br><span style="font-size:11px;color:var(--muted)">JavaScript · 官方插件</span></td>
+            <td class="mono">Daily #1<br>11,248 ★</td>
+            <td class="heat-val">+1,248 ★ 今日<br><span style="font-size:11px;color:var(--muted)">昨日 +620 ★（连续登顶）</span></td>
+            <td>GitHub Trending<br>连续两日全站 #1</td>
+            <td>OpenAI 官方插件生态仓库，随外部工具与 Agent 连接器扩展连续两日蝉联 GitHub 日榜第一。</td>
+          </tr>
+          <tr data-search="BitterSecurity Decepticon 红队 渗透测试 Autonomous Hacking Agent Daily #10">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener noreferrer">BitterSecurity/Decepticon ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · 自治红队</span></td>
+            <td class="mono">Daily #10<br>Trendshift 热榜</td>
+            <td class="heat-val">+1,419 ★ 今日<br><span style="font-size:11px;color:var(--muted)">总 19,193 ★ / 3,252 Forks</span></td>
+            <td>GitHub Daily #10<br>Trendshift 热门</td>
+            <td>全自治红队渗透测试 AI Agent，连续多日单日增星破千，安全自动化攻防话题持续走高。</td>
+          </tr>
+          <tr data-search="danieldaeschle rusty-teams Rust Microsoft Teams Daily #5">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/danieldaeschle/rusty-teams" target="_blank" rel="noopener noreferrer">danieldaeschle/rusty-teams ↗</a><br><span style="font-size:11px;color:var(--muted)">Rust · 原生客户端</span></td>
+            <td class="mono">Daily #5<br>3,064 ★</td>
+            <td class="heat-val">+670 ★ 今日<br><span style="font-size:11px;color:var(--muted)">326 Forks（+28% 日增）</span></td>
+            <td>GitHub Daily #5<br>去 Electron 浪潮</td>
+            <td>纯 Rust 打造的极速原生 Teams 客户端，与 OpenCode 迁至 Rune 形成“全网逃离 Electron”共振。</td>
+          </tr>
+          <tr data-search="ACE-Music ACE-Music-V1-Flash 2B 音乐生成 Trendshift">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank" rel="noopener noreferrer">ACE-Music/ACE-Music-V1-Flash ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · 2B 音乐模型</span></td>
+            <td class="mono">2026-12-11 创建<br>7 天新仓</td>
+            <td class="heat-val">3,833 ★ (7天)<br><span style="font-size:11px;color:var(--muted)">270 Forks</span></td>
+            <td>Trendshift Top 10<br>AI 音乐本地化</td>
+            <td>仅 2B 参数的循环语言模型，可在个人电脑上以快于实时播放的速度流式生成整首完整歌曲。</td>
+          </tr>
+          <tr data-search="azakhary humanoit 3D 角色 捏脸 毛发 动画">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/azakhary/humanoit" target="_blank" rel="noopener noreferrer">azakhary/humanoit ↗</a><br><span style="font-size:11px;color:var(--muted)">JavaScript · 3D 角色</span></td>
+            <td class="mono">2026-12-15 创建<br>3 天新仓</td>
+            <td class="heat-val">+985 ★/24h<br><span style="font-size:11px;color:var(--muted)">总 1,622 ★ / 224 Forks</span></td>
+            <td>24h 暴涨 +154%<br>开源 3D 数字人</td>
+            <td>网页端开源 3D 角色编辑器，支持精细面部体态雕刻、发丝级毛发梳理与骨骼动画导出。</td>
+          </tr>
+          <tr data-search="nexu-io opentv Higgsfield LibTV 开源短剧 漫剧">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/nexu-io/opentv" target="_blank" rel="noopener noreferrer">nexu-io/opentv ↗</a><br><span style="font-size:11px;color:var(--muted)">TypeScript · AI 导演</span></td>
+            <td class="mono">2026-12-14 创建<br>4 天新仓</td>
+            <td class="heat-val">+636 ★/24h<br><span style="font-size:11px;color:var(--muted)">总 1,037 ★ / 208 Forks</span></td>
+            <td>24h 翻倍破千星<br>开源 AI 短剧工坊</td>
+            <td>开源 Higgsfield 与 LibTV 平替（原 opendesign-tv），内置 200+ 爆款短剧与动态漫工作流。</td>
+          </tr>
+          <tr data-search="naklecha caramel-2 MacBook 本地 语音模型">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/naklecha/caramel-2" target="_blank" rel="noopener noreferrer">naklecha/caramel-2 ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · 本地语音</span></td>
+            <td class="mono">2026-12-16 创建<br>48 小时新仓</td>
+            <td class="heat-val">+225 ★/24h<br><span style="font-size:11px;color:var(--muted)">总 680 ★ / 56 Forks</span></td>
+            <td>48h 持续吸星<br>本地语音黑马</td>
+            <td>可在普通 MacBook 上离线跑通的端到端语音模型，避开高昂云端 Realtime API 计费。</td>
+          </tr>
+          <tr data-search="TiElixir blender-anything 手机拍视频 Blender 实景重建">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/TiElixir/blender-anything" target="_blank" rel="noopener noreferrer">TiElixir/blender-anything ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · 3D Skill</span></td>
+            <td class="mono">2026-12-16 创建<br>48 小时新仓</td>
+            <td class="heat-val">+350 ★/24h<br><span style="font-size:11px;color:var(--muted)">总 607 ★（+136%/24h）</span></td>
+            <td>实景 3D 爆款<br>Agent Skill 典范</td>
+            <td>用手机随手拍一段真实场景视频，先估算真实物理尺寸再自动在 Blender 中按 1:1 还原重建。</td>
+          </tr>
+          <tr data-search="voyager-so physika Blender 物理引擎 AI Agent">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/voyager-so/physika" target="_blank" rel="noopener noreferrer">voyager-so/physika ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · 物理引擎</span></td>
+            <td class="mono">2026-12-16 创建<br>48 小时新仓</td>
+            <td class="heat-val">323 ★ (48h)<br><span style="font-size:11px;color:var(--muted)">16 Forks</span></td>
+            <td>12-16 新仓前列<br>Agent 物理仿真</td>
+            <td>专为 AI Agent 打造的 Blender 物理仿真引擎，刚体碰撞与破碎模拟速度提升最高达 15 倍。</td>
+          </tr>
+          <tr data-search="google-gemini gemini-skills Gemini API Agent Daily #4">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener noreferrer">google-gemini/gemini-skills ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · 官方 Skills</span></td>
+            <td class="mono">Daily #4<br>5,957 ★</td>
+            <td class="heat-val">+265 ★ 今日<br><span style="font-size:11px;color:var(--muted)">641 Forks</span></td>
+            <td>GitHub Daily #4<br>官方技能库</td>
+            <td>Google 官方提供的 Gemini API、SDK 与 Agent 交互技能集，随 Duplex 1 与 MCP 更新热度攀升。</td>
+          </tr>
+          <tr data-search="GetBusbar busbar AI 控制面 MCP A2A 治理 Trendshift">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/GetBusbar/busbar" target="_blank" rel="noopener noreferrer">GetBusbar/busbar ↗</a><br><span style="font-size:11px;color:var(--muted)">AI 控制面 · MCP</span></td>
+            <td class="mono">Trendshift Featured<br>246 ★</td>
+            <td class="heat-val">246 ★<br><span style="font-size:11px;color:var(--muted)">Trendshift 首页推荐</span></td>
+            <td>Trendshift Featured<br>Agent 执行边界</td>
+            <td>自托管 AI 执行控制面，统一纳管 6 种原生 LLM 协议、MCP 工具权限与 A2A 多智能体通信。</td>
+          </tr>
+          <tr data-search="cleett amda AMD GPU CUDA Rust Show HN">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/cleett/amda" target="_blank" rel="noopener noreferrer">cleett/amda ↗</a><br><span style="font-size:11px;color:var(--muted)">Rust · GPU 兼容层</span></td>
+            <td class="mono">Show HN 爆款<br>223 ★</td>
+            <td class="heat-val">223 ★<br><span style="font-size:11px;color:var(--muted)">较昨日 184★ 续涨</span></td>
+            <td>纯 Rust 10MB<br>零 ROCm 跑 CUDA</td>
+            <td>无需安装庞大的 ROCm 栈，纯 Rust 实现直接在 AMD 显卡上运行 CUDA 二进制计算任务。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PANEL 5: SOCIAL & FORUMS -->
+  <div class="panel" id="panel-social">
+    <div class="section-heading">
+      <h2>💬 极客社区与社媒舆论风向（HN · Show HN · Reddit）</h2>
+      <span class="section-note">2026年12月17日–18日真实点赞、评论指标与核心争议</span>
+    </div>
+    <div class="news-grid">
+      <article class="news-card featured" data-search="Hacker News Opus 5.5 华为 GPU Claude output Anna's Archive 3854">
+        <div class="card-top">
+          <span class="cat-tag red">Hacker News 24h 风暴榜</span>
+          <span class="time-badge">2026-12-17 ~ 18 实时指标</span>
+        </div>
+        <h3 class="card-title"><a href="https://news.ycombinator.com/item?id=50933107" target="_blank" rel="noopener noreferrer">HN 热议：Opus 5.5 问及“华为 GPU”触发安全拦截（705★）；“别发 Claude 废话”冲至 1,801★</a></h3>
+        <p class="card-body">过去 24h HN 情绪集中爆发在模型审查与 AI 垃圾内容：一条 <strong>Tell HN</strong> 实测称 Anthropic <strong>Opus 5.5</strong> 在被问到华为 GPU 与本地模型部署时误触发安全拒答（<strong>705★ / 322评</strong>）；吐槽人类直接复制大段 AI 废话的《I don't want your Claude output》飙升至 <strong>1,801★ / 799评</strong>；影子图书馆 Anna's Archive 关停公告继续发酵至 <strong>3,854★ / 1,074评</strong>。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Hacker News 实时高赞榜</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Anna's Archive 3,854★ · Claude 废话 1,801★ · Opus 5.5 误拦截 705★</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://news.ycombinator.com/item?id=50933107" target="_blank" rel="noopener noreferrer">Opus 5.5 拦截贴 ↗</a>
+            <a class="src-link" href="https://news.ycombinator.com/item?id=50927814" target="_blank" rel="noopener noreferrer">Claude 吐槽贴 ↗</a>
+            <a class="src-link" href="https://news.ycombinator.com/item?id=50924202" target="_blank" rel="noopener noreferrer">Anna's Archive ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="Show HN DeepSeek Harness MLE-bench KittenRed Arden OpenCode">
+        <div class="card-top">
+          <span class="cat-tag blue">Show HN 极客工坊</span>
+          <span class="time-badge">2026-12-17 晚 ~ 18 晨</span>
+        </div>
+        <h3 class="card-title"><a href="https://news.ycombinator.com/item?id=50936869" target="_blank" rel="noopener noreferrer">Show HN 上新：登顶 OpenAI MLE-bench 的 ML 工程师 Agent、DeepSeek Harness 插件与纯本地助手 Arden</a></h3>
+        <p class="card-body">Show HN 板块涌现多个硬核工具：号称登顶 MLE-bench 的自动 ML 工程师 Agent <strong>ImpulseLabs</strong>（<strong>22★</strong>）；为 DeepSeek 构建看板/交接/YAML 工作流的一套极客插件 <code>dsh-plugins</code>（<strong>26★</strong>）；迫近 zlib -9 压缩率却保持 LZ4 级解压速度的 <code>KittenRed</code>（<strong>33★</strong>）；Mac 本地优先个人助理 <code>arden</code>（<strong>14★</strong>）；80 岁老人用 AI 建站热帖升至 <strong>476★ / 141评</strong>。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Hacker News (Show HN)</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">80岁老人建站 476★ · KittenRed 33★ · DeepSeek 插件 26★ · ImpulseLabs 22★</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://news.ycombinator.com/item?id=50936869" target="_blank" rel="noopener noreferrer">MLE-bench Agent ↗</a>
+            <a class="src-link" href="https://news.ycombinator.com/item?id=50943885" target="_blank" rel="noopener noreferrer">DeepSeek 插件 ↗</a>
+            <a class="src-link" href="https://news.ycombinator.com/item?id=50944081" target="_blank" rel="noopener noreferrer">KittenRed ↗</a>
+            <a class="src-link" href="https://news.ycombinator.com/item?id=50927560" target="_blank" rel="noopener noreferrer">80岁开发者 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="Reddit r/LocalLLaMA Mistral 5 NemoChonk MXFP4 llama.cpp MTP">
+        <div class="card-top">
+          <span class="cat-tag green">Reddit r/LocalLLaMA 技术拆解</span>
+          <span class="time-badge">2026-12-17 ~ 18 社区实测</span>
+        </div>
+        <h3 class="card-title"><a href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener noreferrer">r/LocalLLaMA 拆解 Mistral 5（NemoChonk）：MXFP4 原生专家权重与 llama.cpp MTP 适配成焦点</a></h3>
+        <p class="card-body">Mistral 5 Nano（95B-A7B）与 Flash（422B-A24B）发布后，<code>r/LocalLLaMA</code> 开发者连夜排查权重格式与本地推理支持：社区发现 NemoChonk 原生保留了 <strong>MXFP4</strong> 专家量化权重且采用特殊的多 Token 预测（MTP）张量结构，正紧急通过定制 <code>llama.cpp</code> 分支完成适配；早期测试赞赏 Flash 在大型代码库抓 Bug 与网安基准上的强悍表现。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Reddit r/LocalLLaMA、Mistral 技术文档</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">单卡 H100/工作站可跑的 95B-A6.7B Nano 成为本地玩家岁末新宠</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener noreferrer">Mistral 5 规格 ↗</a>
+            <a class="src-link" href="https://news.ycombinator.com/item?id=50940325" target="_blank" rel="noopener noreferrer">开发者评测讨论 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="Reddit r/singularity r/MachineLearning Jack Clark 奇点 潜空间推理">
+        <div class="card-top">
+          <span class="cat-tag amber">Reddit r/singularity &amp; 学术前沿</span>
+          <span class="time-badge">2026-12-17 ~ 18 BBC / 社区辩论</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.bbc.com/news/articles/cq1436k00yvlo" target="_blank" rel="noopener noreferrer">Anthropic 联创 Jack Clark 称“奇点已于今夏开启”引爆 r/singularity 激辩；学界聚焦后 Transformer 潜空间推理</a></h3>
+        <p class="card-body">Anthropic 联合创始人 Jack Clark 公开表示，随着 AI 开始独立产出人类难以逐行理解的数学证明，技术奇点迹象已于 2026 年夏季显现——该表态迅速引爆 <code>r/singularity</code>，理性派与加速派围绕“真实生产力与失控定义”展开激辩。另一边，<code>r/MachineLearning</code> 在岁末盘点中聚焦循环记忆与<strong>潜空间推理（Latent Reasoning）</strong>架构以突破逐 Token 生成瓶颈。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">BBC News、Reddit r/singularity、r/MachineLearning</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">与清华张凯毅/Omega 量子物理 AI 科研热帖形成“AI 自主科研拐点”共振</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.bbc.com/news/articles/cq1436k00yvlo" target="_blank" rel="noopener noreferrer">BBC 原文 ↗</a>
+            <a class="src-link" href="https://news.ycombinator.com/item?id=50916488" target="_blank" rel="noopener noreferrer">HN 讨论 ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="empty-state" id="emptyState">当前标签下没有匹配该关键词的新闻，请清空筛选或切换其他分类标签。</div>
+
+  <footer class="footer-note">
+    <a href="../">← 返回往期归档</a> · <a href="../today/">今日最新 (/today)</a> · Hosted on <a href="https://github.com/kongtrio/ai-daily-news" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('ai-news-theme-v2');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      htmlEl.setAttribute('data-theme', savedTheme);
+      themeBtn.textContent = savedTheme === 'dark' ? '☀️ 切换浅色' : '🌙 切换深色';
+    }
+    themeBtn.addEventListener('click', function () {
+      const next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      htmlEl.setAttribute('data-theme', next);
+      localStorage.setItem('ai-news-theme-v2', next);
+      themeBtn.textContent = next === 'dark' ? '☀️ 切换浅色' : '🌙 切换深色';
+    });
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    const filterInput = document.getElementById('filterInput');
+    const emptyState = document.getElementById('emptyState');
+
+    function applyFilter() {
+      const q = (filterInput.value || '').trim().toLowerCase();
+      const activePanel = document.querySelector('.panel.active');
+      if (!activePanel) return;
+
+      const items = activePanel.querySelectorAll('[data-search]');
+      let visibleCount = 0;
+
+      items.forEach(function (el) {
+        if (!q) {
+          el.style.display = '';
+          visibleCount++;
+          return;
+        }
+        const haystack = (el.getAttribute('data-search') + ' ' + el.textContent).toLowerCase();
+        if (haystack.indexOf(q) !== -1) {
+          el.style.display = '';
+          visibleCount++;
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      emptyState.style.display = (items.length > 0 && visibleCount === 0) ? 'block' : 'none';
+    }
+
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach(function (b) { b.classList.remove('active'); });
+        panels.forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        const targetPanel = document.getElementById('panel-' + target);
+        if (targetPanel) targetPanel.classList.add('active');
+        applyFilter();
+      });
+    });
+
+    filterInput.addEventListener('input', applyFilter);
+  })();
+</script>
+</body>
+</html>
