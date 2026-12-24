@@ -1,7 +1,13 @@
 {
-  "latest": "20261223",
+  "latest": "20261224",
   "todayUrl": "./today/",
   "days": [
+    {
+      "date": "20261224",
+      "formattedDate": "2026-12-24",
+      "title": "AI 每日全网情报汇总 · 2026-12-24",
+      "url": "./20261224/"
+    },
     {
       "date": "20261223",
       "formattedDate": "2026-12-23",
