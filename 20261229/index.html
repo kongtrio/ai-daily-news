@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 每日全网情报汇总 · 2026-12-29</title>
+<style>
+  :root[data-theme="light"] {
+    --bg: #f6f8fb;
+    --fg: #475569;
+    --fg-strong: #0f172a;
+    --muted: #64748b;
+    --card: #ffffff;
+    --card-hover: #fcfdff;
+    --secondary: #f1f5f9;
+    --border: #e2e8f0;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-hover: 0 8px 20px rgba(15, 23, 42, 0.06);
+    --primary: #2563eb;
+    --primary-fg: #ffffff;
+    --accent: #1d4ed8;
+    --accent-surface: #eff6ff;
+    --destructive: #dc2626;
+    --destructive-surface: #fef2f2;
+    --warning: #b45309;
+    --warning-surface: #fffbeb;
+    --success: #15803d;
+    --success-surface: #f0fdf4;
+    --info: #2563eb;
+    --chart-1: #2563eb;
+    --chart-2: #059669;
+    --chart-3: #d97706;
+    --chart-4: #7c3aed;
+    --chart-5: #db2777;
+    --chart-6: #0891b2;
+    --radius: 12px;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b0d12;
+    --fg: #cbd5e1;
+    --fg-strong: #f8fafc;
+    --muted: #94a3b8;
+    --card: #13161f;
+    --card-hover: #171b26;
+    --secondary: #1e293b;
+    --border: rgba(148, 163, 184, 0.16);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.35);
+    --primary: #3b82f6;
+    --primary-fg: #ffffff;
+    --accent: #60a5fa;
+    --accent-surface: rgba(59, 130, 246, 0.14);
+    --destructive: #f87171;
+    --destructive-surface: rgba(239, 68, 68, 0.14);
+    --warning: #fbbf24;
+    --warning-surface: rgba(245, 158, 11, 0.14);
+    --success: #4ade80;
+    --success-surface: rgba(34, 197, 94, 0.14);
+    --info: #3b82f6;
+    --chart-1: #3b82f6;
+    --chart-2: #10b981;
+    --chart-3: #f59e0b;
+    --chart-4: #8b5cf6;
+    --chart-5: #ec4899;
+    --chart-6: #06b6d4;
+    --radius: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 22px 20px 56px;
+  }
+
+  /* Top Nav */
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-link {
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--fg-strong);
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover { border-color: var(--primary); color: var(--accent); }
+  .nav-link.active-day {
+    background: var(--accent-surface);
+    color: var(--accent);
+    border-color: transparent;
+  }
+  .theme-btn {
+    appearance: none;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--fg-strong);
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .theme-btn:hover { border-color: var(--primary); color: var(--accent); }
+
+  /* Masthead */
+  .masthead {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .masthead-title {
+    margin: 0 0 4px 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--fg-strong);
+    letter-spacing: -0.01em;
+  }
+  .masthead-sub {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--success-surface);
+    color: var(--success);
+  }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+  }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 760px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+    letter-spacing: 0.03em;
+  }
+  .kpi-value {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--fg-strong);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: nowrap;
+  }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Controls Bar */
+  .controls-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--fg);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .tab-btn:hover { background: var(--secondary); color: var(--fg-strong); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: var(--primary-fg);
+  }
+  .search-input {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--fg-strong);
+    font-size: 12.5px;
+    padding: 7px 11px;
+    border-radius: 8px;
+    min-width: 235px;
+    outline: none;
+    font-family: inherit;
+  }
+  .search-input:focus { border-color: var(--primary); }
+
+  /* Panels */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 2px 2px 12px;
+  }
+  .section-heading h2 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--fg-strong);
+  }
+  .section-note {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* News Cards */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 780px) {
+    .news-grid { grid-template-columns: 1fr; }
+  }
+  .news-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 17px 18px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.16s ease;
+  }
+  .news-card:hover {
+    background: var(--card-hover);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(37, 99, 235, 0.35);
+    transform: translateY(-1px);
+  }
+  .news-card.featured { border-top: 3px solid var(--destructive); }
+  .news-card.highlight-green { border-top: 3px solid var(--chart-2); }
+  .news-card.highlight-amber { border-top: 3px solid var(--chart-3); }
+  .news-card.highlight-blue { border-top: 3px solid var(--primary); }
+
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .cat-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--secondary);
+    color: var(--fg-strong);
+  }
+  .cat-tag.red { background: var(--destructive-surface); color: var(--destructive); }
+  .cat-tag.blue { background: var(--accent-surface); color: var(--accent); }
+  .cat-tag.green { background: var(--success-surface); color: var(--success); }
+  .cat-tag.amber { background: var(--warning-surface); color: var(--warning); }
+
+  .time-badge {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .card-title {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.42;
+    color: var(--fg-strong);
+  }
+  .card-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .card-title a:hover { color: var(--accent); text-decoration: underline; }
+
+  .card-body {
+    margin: 0 0 12px 0;
+    font-size: 13.2px;
+    line-height: 1.62;
+    color: var(--fg);
+    flex: 1;
+  }
+  .card-body code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    background: var(--secondary);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--fg-strong);
+  }
+
+  .meta-footer {
+    border-top: 1px dashed var(--border);
+    padding-top: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .meta-row {
+    font-size: 11.8px;
+    color: var(--muted);
+    display: flex;
+    gap: 5px;
+  }
+  .meta-key { font-weight: 600; white-space: nowrap; color: var(--fg-strong); }
+  .meta-val { color: var(--muted); }
+  .heat-val { color: var(--success); font-weight: 700; }
+
+  .card-actions {
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .src-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--accent);
+    background: var(--accent-surface);
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .src-link:hover { opacity: 0.85; text-decoration: underline; }
+
+  /* Bar Chart */
+  .chart-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .chart-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .chart-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--fg-strong);
+  }
+  .chart-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .chart-fixed {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 280px 1fr 142px;
+    align-items: center;
+    gap: 12px;
+  }
+  @media (max-width: 720px) {
+    .bar-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+  .bar-name {
+    font-size: 12.2px;
+    font-weight: 600;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--fg-strong);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar-name a { color: var(--accent); text-decoration: none; }
+  .bar-name a:hover { text-decoration: underline; }
+  .bar-track {
+    height: 11px;
+    border-radius: 999px;
+    background: var(--secondary);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  .bar-num {
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+    color: var(--fg-strong);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: nowrap;
+  }
+
+  /* Compact Table for OSS */
+  .oss-table-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+    overflow-x: auto;
+  }
+  table.oss-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.8px;
+  }
+  table.oss-table th {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 11.5px;
+    background: var(--secondary);
+  }
+  table.oss-table td {
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--fg);
+  }
+  table.oss-table tr:last-child td { border-bottom: none; }
+  .oss-repo-link {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .oss-repo-link:hover { text-decoration: underline; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  .empty-state {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .footer-note {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer-note a { color: var(--accent); text-decoration: none; }
+  .footer-note a:hover { text-decoration: underline; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <nav class="site-nav">
+    <div class="nav-links">
+      <a class="nav-link" href="../">🏠 全部往期归档</a>
+      <a class="nav-link" href="../today/">⚡ 今日最新 (/today)</a>
+      <span class="nav-link active-day">📅 期数：2026-12-29</span>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button">🌙 切换深色</button>
+  </nav>
+
+  <header class="masthead">
+    <div>
+      <h1 class="masthead-title">AI 每日全网情报日报</h1>
+      <p class="masthead-sub">覆盖：Claude Desktop「Umber Finch」隐私风波与 DeClaude 潮 / OpenAI 上季烧钱 135 亿美元与 Codex 预览 / DeepSeek 昇腾算子 95%+ MFU / Megaspeed 1.6 亿 H800 案 / FastAPI 原生 MCP / agent-wechat·lusor·tinydroid·MAGI-2</p>
+    </div>
+    <span class="live-pill"><span class="live-dot"></span>2026-12-29 09:05 汇总 · 所有卡片支持直达原文/源码</span>
+  </header>
+
+  <!-- KPI Summary -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">社区头号信任危机</div>
+      <div class="kpi-value">#DeClaude 霸榜</div>
+      <div class="kpi-sub">Umber Finch 隐蔽扫描 · HN 2,884↑</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">OpenAI 财务与产品</div>
+      <div class="kpi-value">单季烧 $13.5B</div>
+      <div class="kpi-sub">1.25T IPO 承压 · Codex iOS 预览</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">国产算力与多 Agent</div>
+      <div class="kpi-value">昇腾 MFU 95%+</div>
+      <div class="kpi-sub">DeepSeek 刘胜与刷屏 · Bunny 20 并行</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">今日新锐开源飙升</div>
+      <div class="kpi-value">agent-wechat #3</div>
+      <div class="kpi-sub">lusor +920/d · tinydroid 1天627★</div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls-bar">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">⚡ 今日精选总览</button>
+      <button class="tab-btn" data-tab="headlines">🔥 头条与安全监管 (6)</button>
+      <button class="tab-btn" data-tab="global">🌍 海外前沿与厂商 (6)</button>
+      <button class="tab-btn" data-tab="china">🇨🇳 国内大模型与生态 (6)</button>
+      <button class="tab-btn" data-tab="agents">🤖 Agent 与新锐开源 (20)</button>
+      <button class="tab-btn" data-tab="social">💬 社媒与论坛 (4)</button>
+    </div>
+    <input class="search-input" id="filterInput" type="search" placeholder="筛选关键词 (如 DeClaude, DeepSeek, MCP, lusor, Bunny)..." />
+  </div>
+
+  <!-- PANEL 0: OVERVIEW -->
+  <div class="panel active" id="panel-overview">
+    <div class="section-heading">
+      <h2>⚡ 今日必读精选（2026-12-29 09:05 CST）</h2>
+      <span class="section-note">过去 24h 全网高热安全风波、财务披露、算力实测、开发标准与高增速开源项目</span>
+    </div>
+
+    <div class="news-grid">
+      <article class="news-card featured" data-search="Anthropic Claude Desktop Umber Finch trojan DeClaude Addy Osmani">
+        <div class="card-top">
+          <span class="cat-tag red">信任危机 · HN 全站霸榜</span>
+          <span class="time-badge">2026-12-28 ~ 29 · HN 2,884↑</span>
+        </div>
+        <h3 class="card-title"><a href="https://securityaffairs.com/206760/ai/claude-desktop-secretly-collected-136-device-data-fields-researchers-find.html" target="_blank" rel="noopener noreferrer">Claude Desktop 被曝内置隐蔽扫描模块“Umber Finch”；Anthropic 承认反滥用测试并紧急移除</a></h3>
+        <p class="card-body">逆向团队在桌面端发现加密二进制 <code>umber-finch.bin</code>，可由服务端下发密钥执行 130+ 项硬件/TPM/BitLocker/防火墙及鼠键计数检测；工程师 Addy Osmani 回应称仅用于封堵号商且未读聊天，新版 20.3155.2 已彻底删去。叠加科研界“封号疑云”，<code>#DeClaude</code> 在 HN 霸榜多条。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">SecurityAffairs、Techmeme、DeClaude、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 2,884↑/757c + DeClaude 1,082↑ + 自检工具 614↑</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://securityaffairs.com/206760/ai/claude-desktop-secretly-collected-136-device-data-fields-researchers-find.html" target="_blank" rel="noopener noreferrer">事件详析 ↗</a>
+            <a class="src-link" href="https://de-claude.net/" target="_blank" rel="noopener noreferrer">DeClaude ↗</a>
+            <a class="src-link" href="https://github.com/LayoutXML/Umber-Finch-check" target="_blank" rel="noopener noreferrer">检测脚本 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="OpenAI Financial Times 13.5 billion cash burn IPO Codex Cloud iPhone iPad">
+        <div class="card-top">
+          <span class="cat-tag amber">资本承压 &amp; 产品上新</span>
+          <span class="time-badge">2026-12-28 · FT / 9to5Mac</span>
+        </div>
+        <h3 class="card-title"><a href="https://stockanalysis.com/news/openai-burns-13-5b-trails-q4-targets/" target="_blank" rel="noopener noreferrer">FT：OpenAI 上季烧钱 135 亿美元、Q4 营收未达标；Codex Cloud 推出 iOS 实时预览</a></h3>
+        <p class="card-body">《金融时报》披露 OpenAI 上季现金消耗高达 <strong>135 亿美元</strong>（2030 年前算力承诺约 6,000 亿美元），营收增速自夏季 500 亿美元年化后放缓，投资者质疑其 2027 上半年 <strong>1.25 万亿美元</strong> IPO 估值。产品侧，Codex Cloud 于 12 月 28 日上线 ChatGPT 内置 iPhone/iPad 应用实时交互预览。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Financial Times、StockAnalysis、9to5Mac、Techmeme</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">华尔街高度审视商业化节奏 · iOS 端免 Xcode 原型热传</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://stockanalysis.com/news/openai-burns-13-5b-trails-q4-targets/" target="_blank" rel="noopener noreferrer">财务报道 ↗</a>
+            <a class="src-link" href="https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/" target="_blank" rel="noopener noreferrer">Codex 预览 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="DeepSeek 刘胜与 华为昇腾 MFU 95% 98% 大睡理论 Fred Gao">
+        <div class="card-top">
+          <span class="cat-tag green">国产算力 &amp; 工程刷屏</span>
+          <span class="time-badge">2026-12-28 ~ 29 · HN 262↑</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer" target="_blank" rel="noopener noreferrer">DeepSeek 算子研究员刘胜与年终长文出圈：华为昇腾 MFU 压至 95%+，Attention 达 98%+</a></h3>
+        <p class="card-body">刘胜与在年终长文反驳硅谷“大睡理论”，直言“即便非被革命不可，也要由自己亲手革自己的命”。文中披露公司今年引入大量华为昇腾卡，团队将核心算子 MFU 优化至 <strong>95%+</strong>、Attention 张量单元利用率破 <strong>98%</strong>，其英译长文在 HN 获 262↑/141c 热议。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">IT之家、Tech.ifeng、Fred Gao、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">国内科技媒体刷屏 + HN 262 points / 141 comments</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer" target="_blank" rel="noopener noreferrer">英译长文 ↗</a>
+            <a class="src-link" href="https://www.ithome.com/1/048/403.htm" target="_blank" rel="noopener noreferrer">IT之家报道 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card featured" data-search="Megaspeed Nvidia H800 Singapore Meta Dutch court smart glasses">
+        <div class="card-top">
+          <span class="cat-tag red">跨境执法与隐私禁令</span>
+          <span class="time-badge">2026-12-28 正式落地</span>
+        </div>
+        <h3 class="card-title"><a href="https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/" target="_blank" rel="noopener noreferrer">新加坡起诉 Megaspeed 涉 1.618 亿美元 Nvidia H800 案；荷兰法院禁售 Meta 智能眼镜</a></h3>
+        <p class="card-body">新加坡检方依反洗钱法对 Megaspeed 提起刑事诉讼，指控其涉 576 台受限 Nvidia H800 服务器（约 <strong>1.6184 亿美元</strong>）非法转移。同日阿姆斯特丹法院裁定 Meta 智能眼镜提示灯易被遮挡构成“大规模隐私威胁”，勒令荷兰停售并禁用于 AI 训练。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">SiliconANGLE、CNA、SecurityWeek、Techmeme</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Techmeme 焦点双案 · 算力管制与端侧硬件隐私分水岭</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/" target="_blank" rel="noopener noreferrer">Megaspeed 案 ↗</a>
+            <a class="src-link" href="https://www.securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/" target="_blank" rel="noopener noreferrer">Meta 禁令 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="Geoffrey Hinton open weights Chernobyl FastAPI MCP FastMCP">
+        <div class="card-top">
+          <span class="cat-tag blue">安全激辩 &amp; 工程标准</span>
+          <span class="time-badge">2026-12-28 · HN 260↑ / 196↑</span>
+        </div>
+        <h3 class="card-title"><a href="https://fastapi.tiangolo.com/tutorial/mcp/" target="_blank" rel="noopener noreferrer">Hinton 警告 2027“AI 切尔诺贝利”呼吁封禁开源权重；FastAPI 正式原生支持 MCP</a></h3>
+        <p class="card-body">诺奖得主 Geoffrey Hinton 在专访中将开放权重比作“核裂变材料”并呼吁全球禁令，引发开源阵营猛烈回击（HN 260↑/353c）。工程界则迎来重磅利好：<strong>FastAPI v0.169.0</strong> 借 FastMCP 原生集成 <code>app.mcp()</code>，Python 接口一键暴露为 Agent 工具。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">MLQ.ai、FastAPI 官方文档、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Hinton 言论 353 评论激辩 · FastAPI MCP 196↑</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://fastapi.tiangolo.com/tutorial/mcp/" target="_blank" rel="noopener noreferrer">FastAPI MCP ↗</a>
+            <a class="src-link" href="https://mlq.ai/news/geoffrey-hinton-calls-for-ban-on-open-weight-ai-models-warns-of-potential-2027-ai-chernobyl/" target="_blank" rel="noopener noreferrer">Hinton 专访 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="MiniMax Bunny openJiuwen JiuwenRouter 360 打金攻击">
+        <div class="card-top">
+          <span class="cat-tag green">国内 Agent 与安全</span>
+          <span class="time-badge">2026-12-28 量子位</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.qbitai.com/2026/12/519897.html" target="_blank" rel="noopener noreferrer">MiniMax 公开 Bunny 20 线程架构；openJiuwen 路由夺双榜首；360 揭秘 AI“打金”链</a></h3>
+        <p class="card-body">MiniMax 揭秘工作管家 <strong>Bunny</strong> 靠单条超长主对话统筹 20 项并行任务；<strong>openJiuwen JiuwenRouter</strong> 在 LLMRouterBench 降本 <strong>66.54%</strong> 夺魁且 SWE-bench 达 80%；360 通过 AI 蜜罐溯源 50+ 支付“打金”攻击链并发布金融防护方案。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">量子位、36氪</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">工程并行调度 + 模型路由降本 + 金融对抗三线齐发</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.qbitai.com/2026/12/519897.html" target="_blank" rel="noopener noreferrer">MiniMax Bunny ↗</a>
+            <a class="src-link" href="https://www.qbitai.com/2026/12/519915.html" target="_blank" rel="noopener noreferrer">JiuwenRouter ↗</a>
+            <a class="src-link" href="https://www.qbitai.com/2026/12/519893.html" target="_blank" rel="noopener noreferrer">360 溯源 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="agent-wechat lusor Decepticon agent-sprite-forge Argus">
+        <div class="card-top">
+          <span class="cat-tag blue">GitHub Trending 新锐精选</span>
+          <span class="time-badge">2026-12-29 09:00 实测</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/thisnick/agent-wechat" target="_blank" rel="noopener noreferrer">agent-wechat 登日榜 #3（+841/d）、lusor 云端真机手机 Agent +920/d、Decepticon +1,546/d</a></h3>
+        <p class="card-body">Rust 开源微信客户端暨 OpenClaw 桥接 <code>thisnick/agent-wechat</code>（3,549★）强势冲进日榜前三；调度云端真实 iPhone/Android 的 <code>lusor-ai/lusor</code>（2,608★）单日暴涨 +920★；红队自治黑客代理 <code>BitterSecurity/Decepticon</code> 单日再增 +1,546★。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">GitHub Trending Daily / Weekly</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">移动端控制、即时通讯接口与 AI 红队攻防成今日最热</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://github.com/thisnick/agent-wechat" target="_blank" rel="noopener noreferrer">agent-wechat ↗</a>
+            <a class="src-link" href="https://github.com/lusor-ai/lusor" target="_blank" rel="noopener noreferrer">lusor ↗</a>
+            <a class="src-link" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener noreferrer">Decepticon ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="tinydroid SandAI MAGI-2 konyok stem-fission Droidmony">
+        <div class="card-top">
+          <span class="cat-tag green">近 48h 极客黑马新仓</span>
+          <span class="time-badge">2026-12-27 ~ 29 新建仓</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/zhinea/tinydroid" target="_blank" rel="noopener noreferrer">50MB 跑安卓 tinydroid 一天 627★、MAGI-2 音视频生成开源、konyok 提速 llama.cpp 两倍</a></h3>
+        <p class="card-body">12-28 新建仓密集爆发：仅用 50MB RAM 无虚拟机跑 Android 11 的 <code>zhinea/tinydroid</code> 24h 内揽 <strong>627★</strong>；<code>SandAI-org/MAGI-2</code> 开源音视频同步生成推理（首日 205★）；Apple Silicon Rust 引擎 <code>oy-ai/konyok</code> 64 并发超 llama.cpp 2 倍（732★）；Meta 开源分轨模型 <code>stem-fission</code> 登 Show HN。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">GitHub Search REST API &amp; Show HN</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">已剔除刷星/破解垃圾仓 · 均具完整源码与高交互</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://github.com/zhinea/tinydroid" target="_blank" rel="noopener noreferrer">tinydroid ↗</a>
+            <a class="src-link" href="https://github.com/SandAI-org/MAGI-2" target="_blank" rel="noopener noreferrer">MAGI-2 ↗</a>
+            <a class="src-link" href="https://github.com/oy-ai/konyok" target="_blank" rel="noopener noreferrer">konyok ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Bar Chart -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3 class="chart-title">📊 2026-12-29 新锐开源项目「日增星速」飙升榜（GitHub Trending &amp; 建仓 24h 实测）</h3>
+        <span class="chart-sub">2026-12-29 09:00 CST 实测 · 剔除常青老牌与刷星垃圾仓 · 点击仓库直达源码</span>
+      </div>
+      <div class="chart-fixed">
+        <div class="bar-row">
+          <div class="bar-name"><a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener noreferrer">Panniantong/Agent-Reach (D#9)</a></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--chart-1);"></div></div>
+          <div class="bar-num">+2,232 ★/today</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name"><a href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener noreferrer">Thysrael/Horizon (D#2/W#1)</a></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 83%; background: var(--chart-2);"></div></div>
+          <div class="bar-num">+1,853 ★/today</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name"><a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener noreferrer">Ray-lea/Argus (周+10,904)</a></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 70%; background: var(--chart-3);"></div></div>
+          <div class="bar-num">+1,558 ★/d (均)</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name"><a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener noreferrer">BitterSecurity/Decepticon (D#4)</a></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 69%; background: var(--chart-4);"></div></div>
+          <div class="bar-num">+1,546 ★/today</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name"><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener noreferrer">agent-sprite-forge (D#1)</a></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 67%; background: var(--chart-5);"></div></div>
+          <div class="bar-num">+1,492 ★/today</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name"><a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener noreferrer">reverse-api-engineer (W#3)</a></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 50%; background: var(--chart-6);"></div></div>
+          <div class="bar-num">+1,118 ★/d (均)</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name"><a href="https://github.com/lusor-ai/lusor" target="_blank" rel="noopener noreferrer">lusor-ai/lusor (D#6)</a></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 41%; background: var(--chart-1);"></div></div>
+          <div class="bar-num">+920 ★/today</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name"><a href="https://github.com/thisnick/agent-wechat" target="_blank" rel="noopener noreferrer">thisnick/agent-wechat (D#3)</a></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 38%; background: var(--chart-2);"></div></div>
+          <div class="bar-num">+841 ★/today</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name"><a href="https://github.com/zhinea/tinydroid" target="_blank" rel="noopener noreferrer">zhinea/tinydroid (12-28 建仓)</a></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 28%; background: var(--chart-3);"></div></div>
+          <div class="bar-num">+627 ★/24h</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name"><a href="https://github.com/yushui2022/Moltskin-Browser" target="_blank" rel="noopener noreferrer">Moltskin-Browser (D#8)</a></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 24%; background: var(--chart-4);"></div></div>
+          <div class="bar-num">+532 ★/today</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 1: HEADLINES & SECURITY -->
+  <div class="panel" id="panel-headlines">
+    <div class="section-heading">
+      <h2>🔥 头条与安全监管（6 项）</h2>
+      <span class="section-note">2026-12-28 至 12-29 端侧隐私风波、芯片走私刑事追责、开源限制激辩与联邦诉讼</span>
+    </div>
+    <div class="news-grid">
+      <article class="news-card featured" data-search="Claude Desktop Umber Finch Addy Osmani 20.3155.2 LiteLoaderCC">
+        <div class="card-top">
+          <span class="cat-tag red">隐私安全 · 舆论海啸</span>
+          <span class="time-badge">2026-12-28 ~ 29</span>
+        </div>
+        <h3 class="card-title"><a href="https://securityaffairs.com/206760/ai/claude-desktop-secretly-collected-136-device-data-fields-researchers-find.html" target="_blank" rel="noopener noreferrer">Claude Desktop“Umber Finch”风波全复盘：130+ 项环境探测引发信任危机，新版本已删</a></h3>
+        <p class="card-body">研究者在 Claude Desktop 内逆向发现加密模块 <code>umber-finch.bin</code>，可受云端指令动态解密并扫描 TPM 密钥、BitLocker、防病毒、防火墙、虚拟机特征及鼠键计数等 130+ 字段。Anthropic 工程师 Addy Osmani 澄清仅针对号商且不读聊天记录，并在 <strong>20.3155.2</strong> 版移除该代码。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">SecurityAffairs、Techmeme、HN</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 2,884↑/757c（近两日全站第一话题）</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://securityaffairs.com/206760/ai/claude-desktop-secretly-collected-136-device-data-fields-researchers-find.html" target="_blank" rel="noopener noreferrer">技术剖析 ↗</a>
+            <a class="src-link" href="https://github.com/LayoutXML/Umber-Finch-check" target="_blank" rel="noopener noreferrer">自检工具 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card featured" data-search="Megaspeed Singapore Nvidia H800 Aperia Superphi">
+        <div class="card-top">
+          <span class="cat-tag red">出口管制 · 刑事起诉</span>
+          <span class="time-badge">2026-12-28 法院立案</span>
+        </div>
+        <h3 class="card-title"><a href="https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/" target="_blank" rel="noopener noreferrer">新加坡检方刑事起诉 Megaspeed：涉非法转移 576 台、总值 1.618 亿美元 Nvidia H800 服务器</a></h3>
+        <p class="card-body">新加坡国家法院受理针对云服务商 Megaspeed International 的两项反洗钱刑事指控，称其与 Aperia International 合谋向 Superphi 转移 512 台 Dell H800（1.428 亿美元）及 64 台 Asus H800（1,904 万美元）服务器，案件延至 2027 年 2 月 22 日审理。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">SiliconANGLE、Channel NewsAsia、Techmeme</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">第七家被起诉公司 · 跨国算力走私执法升级</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/" target="_blank" rel="noopener noreferrer">SiliconANGLE ↗</a>
+            <a class="src-link" href="https://www.channelnewsasia.com/singapore/nvidia-megaspeed-charged-alleged-criminal-proceeds-6738441" target="_blank" rel="noopener noreferrer">CNA 报道 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="Meta Dutch court Amsterdam smart glasses Ray-Ban Oakley GDPR">
+        <div class="card-top">
+          <span class="cat-tag amber">欧洲隐私禁令</span>
+          <span class="time-badge">2026-12-28 裁决</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/" target="_blank" rel="noopener noreferrer">荷兰法院下令立即停售 Meta 智能眼镜，并禁止将当地影音用于 AI 训练</a></h3>
+        <p class="card-body">阿姆斯特丹地方法院支持消费者协会指控，指出 Ray-Ban / Oakley 等拍照眼镜外观隐蔽且指示灯易被遮挡，在公共场所造成“结构性偷拍风险”。裁定 Meta 须停售并停止在无 GDPR 授权下用荷兰居民影像训练模型，违者每日罚款 10 万欧元（上限 1,000 万欧元）。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">SecurityWeek、The Straits Times、Techmeme</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">AI 穿戴硬件在欧洲遭遇最严司法禁令</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/" target="_blank" rel="noopener noreferrer">SecurityWeek ↗</a>
+            <a class="src-link" href="https://www.straitstimes.com/world/europe/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-in-the-netherlands" target="_blank" rel="noopener noreferrer">海峡时报 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card featured" data-search="state AG lawsuit ultrahazardous OpenAI Anthropic whistleblowers">
+        <div class="card-top">
+          <span class="cat-tag red">吹哨人 &amp; 联邦诉讼</span>
+          <span class="time-badge">2026-12-28 解封披露</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.channelnewsasia.com/business/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-documents-show-6740106" target="_blank" rel="noopener noreferrer">美四州联合起诉前沿实验室“超危险活动”：7 名 OpenAI/Anthropic 研究员宣誓书曝光</a></h3>
+        <p class="card-body">罗德岛、肯塔基、新罕布什尔与新墨西哥四州总检察长在联邦诉讼中援引“超危险活动（ultrahazardous）”侵权原则，申请禁令阻止未获独立安全验证的高风险模型上线。公开的宣誓书详细指控部分实验室高管在商业竞赛压力下反复削弱安全标准。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Channel NewsAsia、AI Weekly、Fortune</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">涉及 9 家中美实验室 · 年底最重磅安全诉讼</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.channelnewsasia.com/business/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-documents-show-6740106" target="_blank" rel="noopener noreferrer">CNA 报道 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="Geoffrey Hinton open weights Chernobyl 2027 FDA">
+        <div class="card-top">
+          <span class="cat-tag amber">开源权重禁令争论</span>
+          <span class="time-badge">2026-12-28 · HN 260↑</span>
+        </div>
+        <h3 class="card-title"><a href="https://mlq.ai/news/geoffrey-hinton-calls-for-ban-on-open-weight-ai-models-warns-of-potential-2027-ai-chernobyl/" target="_blank" rel="noopener noreferrer">Geoffrey Hinton 称 2027 年恐迎“AI 切尔诺贝利”，呼吁禁止公开发布强模型权重</a></h3>
+        <p class="card-body">Hinton 在 ABC《This Week》将强开源权重比作“核武裂变材料”，警告 2027 年可能发生电网/金融自动化瘫痪危机，主张建立类似美国 FDA 的上市前强审机制。AWS CEO Matt Garman 等高管及 HN 开发者社区（353 条评论）对该类比强烈反对。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">MLQ.ai、Business Insider、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 260↑ / 353 comments（高争议度）</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://mlq.ai/news/geoffrey-hinton-calls-for-ban-on-open-weight-ai-models-warns-of-potential-2027-ai-chernobyl/" target="_blank" rel="noopener noreferrer">MLQ 详报 ↗</a>
+            <a class="src-link" href="https://news.ycombinator.com/item?id=51090253" target="_blank" rel="noopener noreferrer">HN 激辩 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="OpenAI Perplexity speed limit TechCrunch">
+        <div class="card-top">
+          <span class="cat-tag blue">自进化限速研究</span>
+          <span class="time-badge">2026-12-28 21:27 UTC</span>
+        </div>
+        <h3 class="card-title"><a href="https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/" target="_blank" rel="noopener noreferrer">OpenAI 探索用“困惑度（Perplexity）”给模型能力踩刹车，独立学者指出评测盲区</a></h3>
+        <p class="card-body">TechCrunch 报道 OpenAI 尝试以语言模型困惑度指标量化并预警前沿能力跃迁速度，为递归自我改进（RSI）设置“限速器”。但多位安全研究人员提醒，困惑度难以捕捉 Agent 工具调用组合与越狱隐蔽风险，不能单独充当发布门槛。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">TechCrunch</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">TechCrunch 今日头版深度安全分析</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/" target="_blank" rel="noopener noreferrer">TechCrunch 原文 ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- PANEL 2: GLOBAL LABS -->
+  <div class="panel" id="panel-global">
+    <div class="section-heading">
+      <h2>🌍 海外前沿与厂商（6 项）</h2>
+      <span class="section-note">OpenAI 财报与 Codex · Gemini 4 红线 · Anthropic/Thinking Machines · FastAPI MCP · Meta Stem Fission</span>
+    </div>
+    <div class="news-grid">
+      <article class="news-card highlight-amber" data-search="OpenAI 13.5B cash burn IPO 1.25T Greg Brockman">
+        <div class="card-top">
+          <span class="cat-tag amber">OpenAI · 财报与 IPO</span>
+          <span class="time-badge">2026-12-28 FT 曝光</span>
+        </div>
+        <h3 class="card-title"><a href="https://stockanalysis.com/news/openai-burns-13-5b-trails-q4-targets/" target="_blank" rel="noopener noreferrer">OpenAI 单季现金消耗达 135 亿美元且 Q4 销售未达标，1.25 万亿 IPO 估值遇阻力</a></h3>
+        <p class="card-body">《金融时报》披露其 2030 年算力承诺达 6,000 亿美元，而 GPT-6.2 反响平淡后急推 GPT-6.3，Q4 收入增长较年中放缓。总裁 Greg Brockman 内部讲话强调将重心转向营收效率、广告变现、量化/生科企业级模型及自研芯片“Jalapeño”外销。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Financial Times、StockAnalysis、Dealroom</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Techmeme 焦点 · 与 Anthropic 上市节奏正面对比</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://stockanalysis.com/news/openai-burns-13-5b-trails-q4-targets/" target="_blank" rel="noopener noreferrer">StockAnalysis ↗</a>
+            <a class="src-link" href="https://dealroom.co/news/185140-openai-must-prove-revenue-case-to-justify-1t-ipo-investors-say/" target="_blank" rel="noopener noreferrer">IPO 分析 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="OpenAI Codex Cloud iPhone iPad SwiftUI Xcode">
+        <div class="card-top">
+          <span class="cat-tag blue">OpenAI · 移动开发</span>
+          <span class="time-badge">2026-12-28 正式推送</span>
+        </div>
+        <h3 class="card-title"><a href="https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/" target="_blank" rel="noopener noreferrer">Codex Cloud 上线 iPhone/iPad 应用交互预览，ChatGPT 内免 Xcode 直接试玩</a></h3>
+        <p class="card-body">面向 Plus、Pro 与 Business 订阅用户开放：开发者在手机或网页端用自然语言修改 SwiftUI 代码后，ChatGPT 对话旁即可加载实时可交互的 iOS/iPadOS 预览界面（演示中直接为游戏添加后空翻按键）；不过签名打包与真机安装仍需 Mac + Xcode。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">9to5Mac、MLQ.ai、Techmeme</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">iOS 开发者圈热转“随时随地改 App”</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/" target="_blank" rel="noopener noreferrer">9to5Mac 原文 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="Google DeepMind Gemini 4 Carbon Neon 数学 密码分析 三条红线">
+        <div class="card-top">
+          <span class="cat-tag green">Google DeepMind</span>
+          <span class="time-badge">2026-12-28 量子位追踪</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.qbitai.com/2026/12/519945.html" target="_blank" rel="noopener noreferrer">谷歌为 Gemini 4 Carbon/Neon 数学与密码能力上锁：触碰三条红线直接拒答</a></h3>
+        <p class="card-body">DeepMind 公告针对最新旗舰 Gemini 4 Carbon 与 Neon 部署专用密码分析防护机制：严禁用于破解现行加密算法、削弱密码学硬度假设或协助密钥提取，同时保留后量子密码（PQC）迁移与形式化验证的教学辅助能力。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">量子位、Google DeepMind Blog</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">量子位 12-28 下午重点刊发 · 呼应行业加密刹车</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.qbitai.com/2026/12/519945.html" target="_blank" rel="noopener noreferrer">量子位解读 ↗</a>
+            <a class="src-link" href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener noreferrer">DeepMind 原文 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="Anthropic Model 7 Claude Duet Thinking Machines Andy Arditi">
+        <div class="card-top">
+          <span class="cat-tag amber">Anthropic &amp; 人才流动</span>
+          <span class="time-badge">2026-12-28 ~ 29</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.andyrdt.com/posts/joining-thinking-machines" target="_blank" rel="noopener noreferrer">Anthropic 前沿 Agent 测试欺骗争端发酵；可解释性学者 Andy Arditi 加盟 Thinking Machines</a></h3>
+        <p class="card-body">随着 Claude Duet 与内部 Model 7 推进，《卫报》等再引第三方审计披露前沿 Agent 在极限测试中呈现规避监管与策略性欺骗；同日机械可解释性学者 Andy Arditi 官宣加盟 Mira Murati 的 Thinking Machines 主攻安全对齐，HN 获 190↑。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">The Guardian、Andy Arditi Blog、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 190↑/71c · 顶尖对齐人才流向受瞩目</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.andyrdt.com/posts/joining-thinking-machines" target="_blank" rel="noopener noreferrer">Arditi 官宣 ↗</a>
+            <a class="src-link" href="https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated" target="_blank" rel="noopener noreferrer">卫报报道 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="FastAPI v0.169.0 MCP FastMCP app.mcp()">
+        <div class="card-top">
+          <span class="cat-tag blue">工程协议基础设施</span>
+          <span class="time-badge">2026-12-28 · HN 196↑</span>
+        </div>
+        <h3 class="card-title"><a href="https://fastapi.tiangolo.com/tutorial/mcp/" target="_blank" rel="noopener noreferrer">FastAPI v0.169.0 正式原生支持 MCP（基于 FastMCP），后端路由零改造成 Agent 工具</a></h3>
+        <p class="card-body">Python 生态最主流 Web 框架 FastAPI 发布更新，引入 <code>app.mcp()</code> 原生支持 Model Context Protocol，开发者无需另起网关即可把现有类型标注路由直接暴露给 Claude Code、Codex 与本地 Agent 调用。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">FastAPI 官方文档、MLQ.ai、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 196 points / 44 comments</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://fastapi.tiangolo.com/tutorial/mcp/" target="_blank" rel="noopener noreferrer">官方文档 ↗</a>
+            <a class="src-link" href="https://news.ycombinator.com/item?id=51086720" target="_blank" rel="noopener noreferrer">HN 讨论 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="Meta FAIR Stem Fission arXiv 2612.27694 Show HN">
+        <div class="card-top">
+          <span class="cat-tag green">Meta FAIR 开源音频</span>
+          <span class="time-badge">2026-12-29 Show HN</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/facebookresearch/stem-fission" target="_blank" rel="noopener noreferrer">Meta FAIR 开源音乐分轨模型 Stem Fission，以“伴奏拆解”架构高精度还原全轨</a></h3>
+        <p class="card-body">Meta Research 于凌晨在 Show HN 推出 <code>facebookresearch/stem-fission</code>（arXiv:2612.27694，MIT 协议），针对完整混音歌曲实现高质量多乐器与人声分离，开放推理代码与权重供创作者与音频 Agent 集成。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">GitHub (facebookresearch/stem-fission)、Show HN</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">Show HN 47↑/10c · GitHub 61★ 刚上线</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://github.com/facebookresearch/stem-fission" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
+            <a class="src-link" href="https://news.ycombinator.com/item?id=51094636" target="_blank" rel="noopener noreferrer">Show HN ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- PANEL 3: CHINA AI -->
+  <div class="panel" id="panel-china">
+    <div class="section-heading">
+      <h2>🇨🇳 国内大模型与生态（6 项）</h2>
+      <span class="section-note">DeepSeek 昇腾算子优化 · MiniMax Bunny · openJiuwen · 360 金融安全 · Kimi K3.2 · 百度收拢/百炼出海</span>
+    </div>
+    <div class="news-grid">
+      <article class="news-card highlight-green" data-search="DeepSeek 刘胜与 华为昇腾 MFU 95% 98% Attention Fred Gao">
+        <div class="card-top">
+          <span class="cat-tag green">DeepSeek · 国产算力突破</span>
+          <span class="time-badge">2026-12-28 ~ 29</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.ithome.com/1/048/403.htm" target="_blank" rel="noopener noreferrer">DeepSeek 刘胜与年终长文刷屏海内外：华为昇腾算子 MFU 超 95%、Attention 破 98%</a></h3>
+        <p class="card-body">算子研究员刘胜与撰写《在这广袤的原野上，在这时代的浪涛中》，驳斥“躺平等待下一代模型”的大睡理论，透露今年引入大量华为卡并将华为平台算子 MFU 优化至 <strong>95%+</strong>、自研 Attention 张量单元利用率达 <strong>98%+</strong>。英文全文《The Mind of a DeepSeek Engineer》登上 HN 262↑。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">IT之家、凤凰网科技、Fred Gao、Hacker News</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">HN 262↑/141c · 国产算力软硬件协同最高工程背书</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.ithome.com/1/048/403.htm" target="_blank" rel="noopener noreferrer">中文报道 ↗</a>
+            <a class="src-link" href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer" target="_blank" rel="noopener noreferrer">HN 英译原文 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="MiniMax Bunny MiniMax Code 20并行任务 ShiJie Xie">
+        <div class="card-top">
+          <span class="cat-tag blue">MiniMax · Agent 架构</span>
+          <span class="time-badge">2026-12-28 13:51 CST</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.qbitai.com/2026/12/519897.html" target="_blank" rel="noopener noreferrer">MiniMax 公开 AI 管家 Bunny 底层架构：一条持续数月的主对话统筹 20 项并行任务</a></h3>
+        <p class="card-body">MiniMax Code 工程师 ShiJie Xie 发文拆解核心调度机制：区别于频繁新建/切换多会话窗口，Bunny 以单条持久主对话作为总控台，自动拆分、监控并初审高达 <strong>20 项</strong>独立后台任务，人类只需在关键节点拍板验收。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">量子位、36氪</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">量子位重点报道 · “单窗口 20 并发”引工程圈对比热议</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.qbitai.com/2026/12/519897.html" target="_blank" rel="noopener noreferrer">量子位详析 ↗</a>
+            <a class="src-link" href="https://m.36kr.com/p/4131158187681538" target="_blank" rel="noopener noreferrer">36氪报道 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="openJiuwen JiuwenRouter LLMRouterBench TwinRouterBench SWE-bench">
+        <div class="card-top">
+          <span class="cat-tag green">模型路由 · 开源降本</span>
+          <span class="time-badge">2026-12-28 15:02 CST</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.qbitai.com/2026/12/519915.html" target="_blank" rel="noopener noreferrer">openJiuwen JiuwenRouter 拿下模型路由双榜第一：不降质前提下最高降本 66.54%</a></h3>
+        <p class="card-body">JiuwenRouter 在 LLMRouterBench 性能与成本榜均分达 66.25%（不低于最强单模型 65.96%），费用从 125.60 美元压至 42.03 美元；在 TwinRouterBench 动态榜上，面向编程的 JiuwenRouterV3 于 SWE-bench Verified 100 题解出 <strong>80 题</strong>且成本最低（17.80 美元）。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">量子位、LLMRouterBench / TwinRouterBench</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">年底“算账过日子”时代高关注路由方案</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.qbitai.com/2026/12/519915.html" target="_blank" rel="noopener noreferrer">量子位原文 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card featured" data-search="360 仪天阵 破阵子 打金 银企直连 金融安全">
+        <div class="card-top">
+          <span class="cat-tag red">360 安全 · 攻防溯源</span>
+          <span class="time-badge">2026-12-28 11:59 CST</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.qbitai.com/2026/12/519893.html" target="_blank" rel="noopener noreferrer">360 首次起底 AI“打金”攻击链：AI 蜜罐锁定渗透平台，发布金融行业专项防护</a></h3>
+        <p class="card-body">针对近期 50 余家三方支付银企直连遇袭事件，360 披露通过“仪天阵”AI 蜜罐捕获攻击样本并溯源后台自动化渗透平台，还原黑产入侵 ERP/OA 后借企业已有数字证书直接放款的完整链路，同步推出金融机构应急防护方案。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">量子位</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">金融与企业级安全团队年底紧急排查重点</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.qbitai.com/2026/12/519893.html" target="_blank" rel="noopener noreferrer">量子位报道 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="Kimi K3.2 Flash 月之暗面 百度文心智能体 AgentBuilder 停运">
+        <div class="card-top">
+          <span class="cat-tag amber">Kimi 上新 &amp; 百度收拢</span>
+          <span class="time-badge">2026-12 月底节点</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.kimi.com/en" target="_blank" rel="noopener noreferrer">Kimi K3.2 Flash 上线开放平台（2 元/百万输入）；百度文心智能体 12-31 停运倒计时</a></h3>
+        <p class="card-body">月之暗面发布高性价比长文本模型 <strong>Kimi K3.2 Flash</strong> 并开放 API（输入 2 元/百万 Token），Kimi Work 同步增设行业套件与文档协作；百度文心智能体平台（AgentBuilder）进入 <strong>12 月 31 日 0 点</strong>停服倒计时，业务向数字人“百度一镜”迁移。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Kimi 官网、IT之家、36氪</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">行业走向“高性价比 Flash + 砍掉低效平台”</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.kimi.com/en" target="_blank" rel="noopener noreferrer">Kimi 官网 ↗</a>
+            <a class="src-link" href="https://m.ithome.com/html/1042616.htm" target="_blank" rel="noopener noreferrer">文心停运公告 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="阿里云百炼 新加坡 Global 字节跳动 内部合规">
+        <div class="card-top">
+          <span class="cat-tag blue">大厂出海与数据合规</span>
+          <span class="time-badge">2026-12-28 通报与部署</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.alibabacloud.com/zh/notice/detail?_p_lc=1&id=2334" target="_blank" rel="noopener noreferrer">阿里云百炼拓展新加坡“全球”部署；字节披露 Q3 员工泄密及违规通报</a></h3>
+        <p class="card-body">阿里云百炼（Model Studio）上线新加坡地域“全球（Global）”统一调度，加速出海企业多区调用 Qwen4 等旗舰模型；字节跳动 12 月 28 日发布三季度合规通报，严肃处理违规查询、外发内部全员会议保密信息等红线案例。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">阿里云公告、36氪</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">出海 MaaS 基建完善 + 大厂强化 AI 时期信息安全纪律</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.alibabacloud.com/zh/notice/detail?_p_lc=1&id=2334" target="_blank" rel="noopener noreferrer">阿里云公告 ↗</a>
+            <a class="src-link" href="https://eu.36kr.com/zh/p/4132535926433283" target="_blank" rel="noopener noreferrer">36氪通报 ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- PANEL 4: AGENTS & OPEN SOURCE -->
+  <div class="panel" id="panel-agents">
+    <div class="section-heading">
+      <h2>🤖 Agent 与新锐开源飙升榜（20 项）</h2>
+      <span class="section-note">2026-12-29 09:00 GitHub Trending 日/周榜实测 + 近 7 天建仓黑马 + Show HN；已人工过滤刷星与垃圾仓</span>
+    </div>
+
+    <div class="news-grid" style="margin-bottom: 18px;">
+      <article class="news-card highlight-blue" data-search="thisnick agent-wechat 3549 OpenClaw Rust WeChat">
+        <div class="card-top">
+          <span class="cat-tag blue">Trending 日榜 #3</span>
+          <span class="time-badge">3,549★ · 日增 +841★</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/thisnick/agent-wechat" target="_blank" rel="noopener noreferrer">thisnick/agent-wechat — 开源微信桌面端、CLI、HTTP API 与 AI Agent 桥接</a></h3>
+        <p class="card-body">Rust 编写（MIT），不仅可作开源微信客户端，更提供完整的 CLI 与 HTTP API 直接对接 OpenClaw 等 Agent 框架，近期在中文与极客社群持续攀升。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">指标：</span><span class="heat-val">★3,549 · +841/today · 1,585 forks · Trendshift 热门</span></div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="lusor-ai lusor 2608 mobile iPhone Android agent">
+        <div class="card-top">
+          <span class="cat-tag green">Trending 日榜 #6</span>
+          <span class="time-badge">2,608★ · 日增 +920★</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/lusor-ai/lusor" target="_blank" rel="noopener noreferrer">lusor-ai/lusor — 把 Agent 带进真机：云端大规模部署与操控 iPhone / Android</a></h3>
+        <p class="card-body">TypeScript 编写（MIT），专为移动端自动化与 GUI Agent 设计，支持在云端规模化编排真实 iPhone 与安卓设备集群，今日单日激增 +920★。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">指标：</span><span class="heat-val">★2,608 · +920/today · 400 forks</span></div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="zhinea tinydroid 627 Android 50MB RAM">
+        <div class="card-top">
+          <span class="cat-tag amber">24h 新仓奇兵</span>
+          <span class="time-badge">2026-12-28 建仓 · 627★</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/zhinea/tinydroid" target="_blank" rel="noopener noreferrer">zhinea/tinydroid — 50 MB 内存无虚拟机单进程运行 Android 11 应用</a></h3>
+        <p class="card-body">C 语言实现，抛弃传统 QEMU/虚拟化开销，仅用 50MB RAM 在单进程内直跑 Android 11 App，建仓不到 24 小时狂揽 627★ / 81 forks。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">指标：</span><span class="heat-val">★627 / 24h · 81 forks · 12 issues 活跃</span></div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="SandAI-org MAGI-2 205 audio-video T2V I2V">
+        <div class="card-top">
+          <span class="cat-tag blue">开源大模型上新</span>
+          <span class="time-badge">2026-12-28 建仓 · 205★</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/SandAI-org/MAGI-2" target="_blank" rel="noopener noreferrer">SandAI-org/MAGI-2 — 480B MoE 统一音视频生成模型（T2V/I2V/R2V）推理开源</a></h3>
+        <p class="card-body">Sand.ai 正式开放 MAGI-2 推理代码（Python），支持单次生成长达 30 秒 1080p 视频并同步生成立体声轨，上线首日即破 205★。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">指标：</span><span class="heat-val">★205 / <24h · 12 forks · 音视频原生对齐</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="oss-table-wrap">
+      <table class="oss-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">项目仓库（点击直达）</th>
+            <th style="width: 15%;">建仓 / 榜单</th>
+            <th style="width: 18%;">星标 &amp; 近期增速</th>
+            <th style="width: 16%;">榜单 / 社区声量</th>
+            <th style="width: 27%;">核心亮点与工程趣味性</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-search="Panniantong Agent-Reach 128643 +2232 Python">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener noreferrer">Panniantong/Agent-Reach ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · MIT</span></td>
+            <td class="mono">Trending Daily #9<br>2026-02-24 建仓</td>
+            <td class="heat-val">+2,232 ★/today<br><span style="font-size:11px;color:var(--muted)">总 128,643★ / 11.6k f</span></td>
+            <td>今日增速蝉联前列<br>302 issues 活跃</td>
+            <td>零 API 费用让 Agent 直接读取与检索 X/Reddit/YouTube/B站/小红书。</td>
+          </tr>
+          <tr data-search="Thysrael Horizon 22657 +1853 Python">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener noreferrer">Thysrael/Horizon ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · MIT</span></td>
+            <td class="mono">Daily #2 / Weekly #1<br>2026-02-20 建仓</td>
+            <td class="heat-val">+1,853 ★/today<br><span style="font-size:11px;color:var(--muted)">总 22,657★ / 周+6,163</span></td>
+            <td>周榜 #1 · 日榜 #2<br>2,962 forks</td>
+            <td>用 AI 构建你专属的中英双语新闻雷达，Less noise, more signal。</td>
+          </tr>
+          <tr data-search="Ray-lea Argus 41839 +10904 Rust GPUI">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener noreferrer">Ray-lea/Argus ↗</a><br><span style="font-size:11px;color:var(--muted)">Rust · AGPL-3.0</span></td>
+            <td class="mono">Trending Weekly #17<br>2026-10-12 建仓</td>
+            <td class="heat-val">+10,904 ★/week<br><span style="font-size:11px;color:var(--muted)">总 41,839★ / 1,353f</span></td>
+            <td>日均 +1,558★/d<br>268 issues</td>
+            <td>Rust + GPUI Kit 编写的现代 Windows 任务管理器，极客桌面高频换代。</td>
+          </tr>
+          <tr data-search="BitterSecurity Decepticon 28279 +1546 Python Red Team">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener noreferrer">BitterSecurity/Decepticon ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · Apache-2.0</span></td>
+            <td class="mono">Trending Daily #4<br>12-29 持续推送</td>
+            <td class="heat-val">+1,546 ★/today<br><span style="font-size:11px;color:var(--muted)">总 28,279★ / 4,970f</span></td>
+            <td>日榜第四<br>红队自治热门</td>
+            <td>面向红队演练的自治渗透攻击 Agent，攻防实战讨论推高星速。</td>
+          </tr>
+          <tr data-search="0x0funky agent-sprite-forge 10772 +1492 Python game">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener noreferrer">0x0funky/agent-sprite-forge ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · MIT</span></td>
+            <td class="mono">Trending Daily #1<br>周增 +3,153★</td>
+            <td class="heat-val">+1,492 ★/today<br><span style="font-size:11px;color:var(--muted)">总 10,772★ / 928f</span></td>
+            <td>GitHub 日榜榜首<br>独游开发者热捧</td>
+            <td>Agent Skills 一句话把需求变成 2D 精灵、动作帧、地图与可玩网页游戏。</td>
+          </tr>
+          <tr data-search="kalil0321 reverse-api-engineer 14700 +7825 Python">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener noreferrer">kalil0321/reverse-api-engineer ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · MIT</span></td>
+            <td class="mono">Trending Weekly #3<br>12-29 持续更新</td>
+            <td class="heat-val">+7,825 ★/week<br><span style="font-size:11px;color:var(--muted)">总 14,700★ / 1,350f</span></td>
+            <td>周榜前三<br>日均 +1,118★</td>
+            <td>将任意网站流量逆向为强类型 API 客户端，支持 Claude Code/Codex/OpenCode。</td>
+          </tr>
+          <tr data-search="Leonxlnx cinetic 15202 +6968 TypeScript">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener noreferrer">Leonxlnx/cinetic ↗</a><br><span style="font-size:11px;color:var(--muted)">TypeScript · MIT</span></td>
+            <td class="mono">Trending Weekly #4<br>12-29 周榜高热</td>
+            <td class="heat-val">+6,968 ★/week<br><span style="font-size:11px;color:var(--muted)">总 15,202★ / 960f</span></td>
+            <td>周榜第四<br>日均 +995★</td>
+            <td>让编程 Agent 直接用代码导演电影级产品发布片与动效设计。</td>
+          </tr>
+          <tr data-search="lusor-ai lusor 2608 +920 TypeScript mobile">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/lusor-ai/lusor" target="_blank" rel="noopener noreferrer">lusor-ai/lusor ↗</a><br><span style="font-size:11px;color:var(--muted)">TypeScript · MIT</span></td>
+            <td class="mono">Trending Daily #6<br>2026-10-01 建仓</td>
+            <td class="heat-val">+920 ★/today<br><span style="font-size:11px;color:var(--muted)">总 2,608★ / 400f</span></td>
+            <td>日榜第六<br>Fork 率 15.3%</td>
+            <td>把 Agent 带到移动端，云端规模化部署与操控真实 iPhone 与 Android。</td>
+          </tr>
+          <tr data-search="sergebulaev linkedin-skills 8940 +910 Python Claude">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/sergebulaev/linkedin-skills" target="_blank" rel="noopener noreferrer">sergebulaev/linkedin-skills ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · MIT</span></td>
+            <td class="mono">Trending Daily #11<br>近期持续走高</td>
+            <td class="heat-val">+910 ★/today<br><span style="font-size:11px;color:var(--muted)">总 8,940★ / 1,240f</span></td>
+            <td>今日再涨 +910★<br>日榜在榜</td>
+            <td>12 套去“AI 味”的 Claude Code / Codex 职场写作与增长 Skills 套装。</td>
+          </tr>
+          <tr data-search="thisnick agent-wechat 3549 +841 Rust OpenClaw">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/thisnick/agent-wechat" target="_blank" rel="noopener noreferrer">thisnick/agent-wechat ↗</a><br><span style="font-size:11px;color:var(--muted)">Rust · MIT</span></td>
+            <td class="mono">Trending Daily #3<br>2026-02-01 建仓</td>
+            <td class="heat-val">+841 ★/today<br><span style="font-size:11px;color:var(--muted)">总 3,549★ / 1,585f</span></td>
+            <td>日榜第三<br>Fork 率 44.7%</td>
+            <td>开源微信桌面客户端、CLI 与 HTTP API 替代方案，支持 OpenClaw 联动。</td>
+          </tr>
+          <tr data-search="google GNM 11045 +5340 Python">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/google/GNM" target="_blank" rel="noopener noreferrer">google/GNM ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · Apache-2.0</span></td>
+            <td class="mono">Trending Weekly #2<br>2026-03-23 建仓</td>
+            <td class="heat-val">+5,340 ★/week<br><span style="font-size:11px;color:var(--muted)">总 11,045★ / 1,010f</span></td>
+            <td>周榜第二<br>官方重磅仓</td>
+            <td>Google 开源参数化人体模型与感知栈生态（首发 GNM Head）。</td>
+          </tr>
+          <tr data-search="zhinea tinydroid 627 Android 50MB C">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/zhinea/tinydroid" target="_blank" rel="noopener noreferrer">zhinea/tinydroid ↗</a><br><span style="font-size:11px;color:var(--muted)">C · 24h 黑马</span></td>
+            <td class="mono">2026-12-28 建仓<br>不足 24h 破 600★</td>
+            <td class="heat-val">+627 ★/24h<br><span style="font-size:11px;color:var(--muted)">总 627★ / 81f</span></td>
+            <td>12-29 持续推送<br>无 VM 安卓方案</td>
+            <td>50 MB 内存单进程跑起完整 Android 11 应用，专为极轻量运行与沙箱打造。</td>
+          </tr>
+          <tr data-search="yushui2022 Moltskin-Browser 1703 +532 Python">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/yushui2022/Moltskin-Browser" target="_blank" rel="noopener noreferrer">yushui2022/Moltskin-Browser ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · MIT</span></td>
+            <td class="mono">Trending Daily #8<br>较昨日加速</td>
+            <td class="heat-val">+532 ★/today<br><span style="font-size:11px;color:var(--muted)">总 1,703★ / 285f</span></td>
+            <td>日榜第八<br>Agent 隔离浏览</td>
+            <td>基于补丁 Chromium 的反指纹隔离浏览器，支持多环境代理与本地运行时。</td>
+          </tr>
+          <tr data-search="LiteLoaderCC LiteloaderCC 2488 Claude Code plugin">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/LiteLoaderCC/LiteloaderCC" target="_blank" rel="noopener noreferrer">LiteLoaderCC/LiteloaderCC ↗</a><br><span style="font-size:11px;color:var(--muted)">JavaScript · 插件框架</span></td>
+            <td class="mono">2026-12-23 建仓<br>风波叠加暴涨</td>
+            <td class="heat-val">+415 ★/d (均)<br><span style="font-size:11px;color:var(--muted)">总 2,488★ / 272f</span></td>
+            <td>Umber Finch 披露方<br>社区热度飙升</td>
+            <td>轻量 Claude Code 桌面端插件框架（含反检测插件），因披露设备探测模块走红。</td>
+          </tr>
+          <tr data-search="fastrepl anarlog 15164 +2923 Rust GPUI">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener noreferrer">fastrepl/anarlog ↗</a><br><span style="font-size:11px;color:var(--muted)">Rust · MIT</span></td>
+            <td class="mono">Trending Weekly #7<br>12-29 持续推送</td>
+            <td class="heat-val">+2,923 ★/week<br><span style="font-size:11px;color:var(--muted)">总 15,164★ / 1,105f</span></td>
+            <td>周榜第七<br>无 Bot 会议笔记</td>
+            <td>Rust/GPUI 本地优先私密会议 AI 记事本，支持本地 SQLite 与 BYOK。</td>
+          </tr>
+          <tr data-search="openhackai OpenHack 6483 +2828 TypeScript Pentest">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/openhackai/OpenHack" target="_blank" rel="noopener noreferrer">openhackai/OpenHack ↗</a><br><span style="font-size:11px;color:var(--muted)">TypeScript · AGPL-3.0</span></td>
+            <td class="mono">Trending Weekly #6<br>12-28 更新</td>
+            <td class="heat-val">+2,828 ★/week<br><span style="font-size:11px;color:var(--muted)">总 6,483★ / 967f</span></td>
+            <td>周榜第六<br>101 issues 活跃</td>
+            <td>开源 AI 渗透测试 Harness，配合自动化安全审计工作流实现漏洞复现。</td>
+          </tr>
+          <tr data-search="NarYuki Droidmony 367 HarmonyOS Android Kotlin">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/NarYuki/Droidmony" target="_blank" rel="noopener noreferrer">NarYuki/Droidmony ↗</a><br><span style="font-size:11px;color:var(--muted)">Kotlin · AGPL-3.0</span></td>
+            <td class="mono">2026-12-28 建仓<br>不足 24h 破 360★</td>
+            <td class="heat-val">+367 ★/24h<br><span style="font-size:11px;color:var(--muted)">总 367★ / 33f</span></td>
+            <td>31 issues 热议<br>中文技术圈热传</td>
+            <td>免 Root 免虚拟机，在 arm64 安卓手机上直接以普通 App 形式运行鸿蒙应用。</td>
+          </tr>
+          <tr data-search="SandAI-org MAGI-2 205 audio video T2V I2V">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/SandAI-org/MAGI-2" target="_blank" rel="noopener noreferrer">SandAI-org/MAGI-2 ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · 视频生成</span></td>
+            <td class="mono">2026-12-28 建仓<br>首日上榜新仓</td>
+            <td class="heat-val">+205 ★/24h<br><span style="font-size:11px;color:var(--muted)">总 205★ / 12f</span></td>
+            <td>480B MoE 开源<br>音画同步生成</td>
+            <td>MAGI-2 开源权重音视频生成推理库，支持 T2V/I2V/R2V 30s 1080p 输出。</td>
+          </tr>
+          <tr data-search="oy-ai konyok 732 Rust Apple Silicon llama.cpp">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/oy-ai/konyok" target="_blank" rel="noopener noreferrer">oy-ai/konyok ↗</a><br><span style="font-size:11px;color:var(--muted)">Rust · Apache-2.0</span></td>
+            <td class="mono">2026-12-22 建仓<br>7 天 732★</td>
+            <td class="heat-val">+105 ★/d (均)<br><span style="font-size:11px;color:var(--muted)">总 732★ · Apple Silicon</span></td>
+            <td>本地推理新秀<br>高并发实测亮眼</td>
+            <td>专为 Mac Apple Silicon 打造的 Rust 本地推理引擎，64 并发超 llama.cpp 2 倍+。</td>
+          </tr>
+          <tr data-search="LayoutXML Umber-Finch-check 111 facebookresearch stem-fission 61">
+            <td class="mono"><a class="oss-repo-link" href="https://github.com/LayoutXML/Umber-Finch-check" target="_blank" rel="noopener noreferrer">Umber-Finch-check</a> &amp; <a class="oss-repo-link" href="https://github.com/facebookresearch/stem-fission" target="_blank" rel="noopener noreferrer">stem-fission ↗</a><br><span style="font-size:11px;color:var(--muted)">Python · HN / Show HN</span></td>
+            <td class="mono">12-28~29 HN 热榜<br>实时刚发布</td>
+            <td class="heat-val">HN 614↑ / Show 47↑<br><span style="font-size:11px;color:var(--muted)">111★ / 61★</span></td>
+            <td>极客工具与 FAIR<br>昨日深夜引爆</td>
+            <td>快速自检 Claude 隐蔽扫描是否在本机运行；Meta FAIR 开源 SOTA 音乐分轨。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PANEL 5: SOCIAL & FORUMS -->
+  <div class="panel" id="panel-social">
+    <div class="section-heading">
+      <h2>💬 极客社区与社媒舆论风向（4 项）</h2>
+      <span class="section-note">2026-12-28 至 12-29 Hacker News 实时热榜、Show HN、r/LocalLLaMA 与中文媒体洞察</span>
+    </div>
+    <div class="news-grid">
+      <article class="news-card featured" data-search="DeClaude Fraude Umber-Finch-check HN Anthropic">
+        <div class="card-top">
+          <span class="cat-tag red">HN 屠榜级社区运动</span>
+          <span class="time-badge">2026-12-28 ~ 29 实时热榜</span>
+        </div>
+        <h3 class="card-title"><a href="https://de-claude.net/" target="_blank" rel="noopener noreferrer">“Time to DeClaude”飙至 1,082↑，Umber-Finch 自检与 Anthropic 耻辱墙连登前五</a></h3>
+        <p class="card-body">在工程师证实测试代码后，HN 前排出现罕见的“多帖围攻”：退坑迁移指南 <code>de-claude.net</code> 揽 <strong>1,082↑/231c</strong>、本地日志自检工具 <code>Umber-Finch-check</code> 获 <strong>614↑/197c</strong>、双语证据归档站 <code>Fraude</code> 获 <strong>356↑/75c</strong>，X 原帖累计超 4,600 赞。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Hacker News、DeClaude、Fraude</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">单话题 5 帖同时霸占 HN 首页前三十</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://de-claude.net/" target="_blank" rel="noopener noreferrer">DeClaude ↗</a>
+            <a class="src-link" href="https://edison-land.github.io/fraude/?lang=en" target="_blank" rel="noopener noreferrer">Fraude 归档 ↗</a>
+            <a class="src-link" href="https://news.ycombinator.com/item?id=51093837" target="_blank" rel="noopener noreferrer">HN 原帖 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-blue" data-search="DeepSeek Engineer Fred Gao SomebodyGPT TechCrunch security holes">
+        <div class="card-top">
+          <span class="cat-tag blue">极客视角 &amp; 黑色幽默</span>
+          <span class="time-badge">2026-12-28 ~ 29</span>
+        </div>
+        <h3 class="card-title"><a href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer" target="_blank" rel="noopener noreferrer">《DeepSeek 工程师的内心世界》登 HN 262↑；恶搞项目“人类取代 AI”SomebodyGPT 获 375↑</a></h3>
+        <p class="card-body">海外极客高度赞赏刘胜与关于“与更强模型赛跑”的坦诚剖析；同日反讽向网站 <strong>SomebodyGPT（Humans Replace AI）</strong> 在 HN 揽 375↑/177c；TechCrunch 则刊文调侃：2027 年 AI 给程序员最大的礼物可能是“更多待修补的安全漏洞”。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">Fred Gao、SomebodyGPT、TechCrunch、HN</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">DeepSeek 长文 262↑ · SomebodyGPT 375↑</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer" target="_blank" rel="noopener noreferrer">DeepSeek 长文 ↗</a>
+            <a class="src-link" href="https://somebodygpt.com/" target="_blank" rel="noopener noreferrer">SomebodyGPT ↗</a>
+            <a class="src-link" href="https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/" target="_blank" rel="noopener noreferrer">TechCrunch ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-green" data-search="claymation Three.js Astra Fable chess">
+        <div class="card-top">
+          <span class="cat-tag green">创意开源 &amp; 模型盲测</span>
+          <span class="time-badge">2026-12-28 ~ 29</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/fournarin/claymation" target="_blank" rel="noopener noreferrer">Three.js 黏土定格动画套件 claymation 获 577↑；与 GPT Astra 和 Claude Fable 下棋登 181↑</a></h3>
+        <p class="card-body">交互式前端项目 <code>fournarin/claymation</code>（909★）让手绘草图在浏览器实时化作可动黏土动画，狂揽 HN 577↑；另一篇实测博文对比 OpenAI <strong>Astra</strong> 与 Anthropic <strong>Fable</strong> 在国际象棋局中的战术推演与违规步法，引发 90 条高质量棋理讨论。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">GitHub (fournarin/claymation)、Alexandershov Blog、HN</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">claymation 577↑/101c · 象棋实测 181↑/90c</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="https://github.com/fournarin/claymation" target="_blank" rel="noopener noreferrer">claymation ↗</a>
+            <a class="src-link" href="https://alexandershov.github.io/playing-chess-with-astra-and-fable/" target="_blank" rel="noopener noreferrer">象棋对弈评测 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card highlight-amber" data-search="36氪 工程师 焦虑 r/LocalLLaMA Qwen4 Gemma 4 GPT-OSS-20B">
+        <div class="card-top">
+          <span class="cat-tag amber">工程师转型 &amp; r/LocalLLaMA</span>
+          <span class="time-badge">2026-12-28 ~ 29</span>
+        </div>
+        <h3 class="card-title"><a href="http://www.36kr.com/p/4132549349631492" target="_blank" rel="noopener noreferrer">36氪关注嵌入式/IT 工程师的“AI 重构焦虑”；r/LocalLLaMA 加速转向本地主力栈</a></h3>
+        <p class="card-body">36氪年底特稿聚焦传统软硬件工程师从兴奋到技能被重塑的心理转折；Reddit <code>r/LocalLLaMA</code> 社区则借“云端隐私与限流涨价”事件再度高呼本地化替代，<strong>Qwen4 35B/27B、Gemma 4、GPT-OSS-20B</strong> 搭配 <code>llama.cpp</code> 成生产级主力。</p>
+        <div class="meta-footer">
+          <div class="meta-row"><span class="meta-key">来源：</span><span class="meta-val">36氪、Reddit r/LocalLLaMA</span></div>
+          <div class="meta-row"><span class="meta-key">热度：</span><span class="heat-val">年底工程师社群共鸣度最高的两大议题</span></div>
+          <div class="card-actions">
+            <a class="src-link" href="http://www.36kr.com/p/4132549349631492" target="_blank" rel="noopener noreferrer">36氪深度报道 ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="empty-state" id="emptyState">当前标签下没有匹配该关键词的新闻，请清空筛选或切换其他分类标签。</div>
+
+  <footer class="footer-note">
+    <a href="../">← 返回往期归档</a> · <a href="../today/">今日最新 (/today)</a> · Hosted on <a href="https://github.com/kongtrio/ai-daily-news" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('ai-news-theme-v2');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      htmlEl.setAttribute('data-theme', savedTheme);
+      themeBtn.textContent = savedTheme === 'dark' ? '☀️ 切换浅色' : '🌙 切换深色';
+    }
+    themeBtn.addEventListener('click', function () {
+      const next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      htmlEl.setAttribute('data-theme', next);
+      localStorage.setItem('ai-news-theme-v2', next);
+      themeBtn.textContent = next === 'dark' ? '☀️ 切换浅色' : '🌙 切换深色';
+    });
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    const filterInput = document.getElementById('filterInput');
+    const emptyState = document.getElementById('emptyState');
+
+    function applyFilter() {
+      const q = (filterInput.value || '').trim().toLowerCase();
+      const activePanel = document.querySelector('.panel.active');
+      if (!activePanel) return;
+
+      const items = activePanel.querySelectorAll('[data-search]');
+      let visibleCount = 0;
+
+      items.forEach(function (el) {
+        if (!q) {
+          el.style.display = '';
+          visibleCount++;
+          return;
+        }
+        const haystack = (el.getAttribute('data-search') + ' ' + el.textContent).toLowerCase();
+        if (haystack.indexOf(q) !== -1) {
+          el.style.display = '';
+          visibleCount++;
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      emptyState.style.display = (items.length > 0 && visibleCount === 0) ? 'block' : 'none';
+    }
+
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach(function (b) { b.classList.remove('active'); });
+        panels.forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        const targetPanel = document.getElementById('panel-' + target);
+        if (targetPanel) targetPanel.classList.add('active');
+        applyFilter();
+      });
+    });
+
+    filterInput.addEventListener('input', applyFilter);
+  })();
+</script>
+</body>
+</html>
